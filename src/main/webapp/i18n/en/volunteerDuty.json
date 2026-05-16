@@ -1,0 +1,37 @@
+{
+  "gnsgappApp": {
+    "volunteerDuty": {
+      "home": {
+        "title": "Volunteer Duties",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Volunteer Duty",
+        "createOrEditLabel": "Create or edit a Volunteer Duty",
+        "notFound": "No Volunteer Duties found"
+      },
+      "created": "A new Volunteer Duty is created with identifier {{ param }}",
+      "updated": "A Volunteer Duty is updated with identifier {{ param }}",
+      "deleted": "A Volunteer Duty is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Volunteer Duty {{ id }}?"
+      },
+      "detail": {
+        "title": "Volunteer Duty"
+      },
+      "id": "ID",
+      "dutyDate": "Duty Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "volunteerName": "Volunteer Name",
+      "phone": "Phone",
+      "email": "Email",
+      "dutyName": "Duty Name",
+      "dutyArea": "Duty Area",
+      "status": "Status",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "booking": "Booking",
+      "anandKarajBooking": "Anand Karaj Booking"
+    }
+  }
+}

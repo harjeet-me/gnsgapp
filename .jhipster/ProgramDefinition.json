@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054419"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "category",
+      "fieldType": "BookingCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "AKHAND_PATH,SEHAJ_PATH,SUKHMANI_SAHIB,SEHAJ_PATH_BHOG,FUNERAL,KIRTAN,KATHA,SPECIAL_DIWAN,OTHER"
+    },
+    {
+      "fieldName": "nameEnglish",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "namePunjabi",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "defaultDurationMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "defaultRate",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProgramDefinition",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

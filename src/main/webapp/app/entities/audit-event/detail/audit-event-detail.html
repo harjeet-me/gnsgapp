@@ -1,0 +1,90 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (auditEvent(); as auditEventRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="auditEventDetailsHeading">
+            <span jhiTranslate="gnsgappApp.auditEvent.detail.title">Audit Event</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ auditEventRef.entityName }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.entityName">Entity Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.entityName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.entityId">Entity Id</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.entityId }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.action">Action</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.action }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.oldValue">Old Value</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.oldValue }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.newValue">New Value</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.newValue }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.changedBy">Changed By</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.changedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.changedAt">Changed At</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.changedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.ipAddress">Ip Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.ipAddress }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.auditEvent.userAgent">User Agent</span></span>
+              <span class="app-detail-value">
+                <span>{{ auditEventRef.userAgent }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/audit-event', auditEventRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

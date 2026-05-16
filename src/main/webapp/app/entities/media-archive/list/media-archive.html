@@ -1,0 +1,216 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="MediaArchiveHeading">
+      <span jhiTranslate="gnsgappApp.mediaArchive.home.title">Media Archives</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.mediaArchive.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-media-archive"
+        [routerLink]="['/media-archive/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.mediaArchive.home.createLabel">Create a new Media Archive</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (mediaArchives().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.mediaArchive.home.notFound">No Media Archives found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="uploadableMediaType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.uploadableMediaType">Uploadable Media Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mediaDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.mediaDate">Media Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceType" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.referenceType">Reference Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fileUrl" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.fileUrl">File Url</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="thumbnailUrl" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.thumbnailUrl">Thumbnail Url</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="speakerOrJathaName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.speakerOrJathaName">Speaker Or Jatha Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tags" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.tags">Tags</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="published">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.published">Published</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.mediaArchive.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (mediaArchive of mediaArchives(); track trackId(mediaArchive)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/media-archive', mediaArchive.id, 'view']">{{ mediaArchive.id }}</a>
+              </td>
+              <td>{{ mediaArchive.title }}</td>
+              <td [jhiTranslate]="'gnsgappApp.UploadableMediaType.' + (mediaArchive.uploadableMediaType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PHOTO: 'PHOTO',
+                    VIDEO: 'VIDEO',
+                    AUDIO: 'AUDIO',
+                    POSTER: 'POSTER',
+                    PDF: 'PDF',
+                    DOCUMENT: 'DOCUMENT',
+                    OTHER: 'OTHER',
+                  }[mediaArchive.uploadableMediaType ?? 'null']
+                }}
+              </td>
+              <td>{{ mediaArchive.mediaDate | formatMediumDate }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.referenceType }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.referenceNo }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.fileUrl }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.thumbnailUrl }}</td>
+              <td>{{ mediaArchive.speakerOrJathaName }}</td>
+              <td>{{ mediaArchive.description }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.tags }}</td>
+              <td>{{ mediaArchive.published }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ mediaArchive.createdBy }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/media-archive', mediaArchive.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/media-archive', mediaArchive.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(mediaArchive)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (mediaArchives().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

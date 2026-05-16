@@ -1,0 +1,12 @@
+{
+  "gnsgappApp": {
+    "CalendarViewType": {
+      "null": "",
+      "DAY": "DAY",
+      "WEEK": "WEEK",
+      "MONTH": "MONTH",
+      "AGENDA": "AGENDA",
+      "LIST": "LIST"
+    }
+  }
+}

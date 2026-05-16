@@ -1,0 +1,32 @@
+{
+  "gnsgappApp": {
+    "auditEvent": {
+      "home": {
+        "title": "Audit Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Audit Event",
+        "createOrEditLabel": "Create or edit a Audit Event",
+        "notFound": "No Audit Events found"
+      },
+      "created": "A new Audit Event is created with identifier {{ param }}",
+      "updated": "A Audit Event is updated with identifier {{ param }}",
+      "deleted": "A Audit Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Audit Event {{ id }}?"
+      },
+      "detail": {
+        "title": "Audit Event"
+      },
+      "id": "ID",
+      "entityName": "Entity Name",
+      "entityId": "Entity Id",
+      "action": "Action",
+      "oldValue": "Old Value",
+      "newValue": "New Value",
+      "changedBy": "Changed By",
+      "changedAt": "Changed At",
+      "ipAddress": "Ip Address",
+      "userAgent": "User Agent"
+    }
+  }
+}

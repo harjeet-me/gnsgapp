@@ -1,0 +1,137 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (paymentBatch(); as paymentBatchRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="paymentBatchDetailsHeading">
+            <span jhiTranslate="gnsgappApp.paymentBatch.detail.title">Payment Batch</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ paymentBatchRef.batchNo }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.batchNo">Batch No</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.batchNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.periodStartDate">Period Start Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.periodStartDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.periodEndDate">Period End Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.periodEndDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.totalLines">Total Lines</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.totalLines }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.totalDuties">Total Duties</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.totalDuties }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.totalAmount">Total Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.totalAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.PaymentStatus.' + (paymentBatchRef.status ?? 'null')">{{
+                  { null: '', DRAFT: 'DRAFT', UPCOMING: 'UPCOMING', APPROVED: 'APPROVED', PAID: 'PAID', CANCELLED: 'CANCELLED' }[
+                    paymentBatchRef.status ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.approvedBy">Approved By</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.approvedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.approvedDate">Approved Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.approvedDate | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.paidDate">Paid Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.paidDate | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.paymentMethod">Payment Method</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.paymentMethod }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentBatch.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentBatchRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ paymentBatchRef.createdBy }}</span></strong
+              >
+              on <span>{{ paymentBatchRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by
+              <strong
+                ><span>{{ paymentBatchRef.lastModifiedBy }}</span></strong
+              >
+              on <span>{{ paymentBatchRef.lastModifiedDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Archived:
+              <strong
+                ><span>{{ paymentBatchRef.archived }}</span></strong
+              ></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/payment-batch', paymentBatchRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

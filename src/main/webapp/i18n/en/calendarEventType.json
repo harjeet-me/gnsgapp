@@ -1,0 +1,14 @@
+{
+  "gnsgappApp": {
+    "CalendarEventType": {
+      "null": "",
+      "PROGRAM_BOOKING": "PROGRAM_BOOKING",
+      "ANAND_KARAJ": "ANAND_KARAJ",
+      "ROSTER_DUTY": "ROSTER_DUTY",
+      "VOLUNTEER_DUTY": "VOLUNTEER_DUTY",
+      "PALKI_DISPATCH": "PALKI_DISPATCH",
+      "RECURRING_PROGRAM": "RECURRING_PROGRAM",
+      "OTHER": "OTHER"
+    }
+  }
+}

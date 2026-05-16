@@ -1,0 +1,175 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="GranthiPortalPreferenceHeading">
+      <span jhiTranslate="gnsgappApp.granthiPortalPreference.home.title">Granthi Portal Preferences</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.granthiPortalPreference.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-granthi-portal-preference"
+        [routerLink]="['/granthi-portal-preference/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.granthiPortalPreference.home.createLabel">Create a new Granthi Portal Preference</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (granthiPortalPreferences().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.granthiPortalPreference.home.notFound">No Granthi Portal Preferences found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="loginEmail">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.loginEmail">Login Email</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="allowEmailNotification">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.allowEmailNotification">Allow Email Notification</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="allowSmsNotification">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.allowSmsNotification">Allow Sms Notification</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="allowWhatsappNotification">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.allowWhatsappNotification">Allow Whatsapp Notification</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showUpcomingPayments">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.showUpcomingPayments">Show Upcoming Payments</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="granthi.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiPortalPreference.granthi">Granthi</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (granthiPortalPreference of granthiPortalPreferences(); track trackId(granthiPortalPreference)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/granthi-portal-preference', granthiPortalPreference.id, 'view']">{{ granthiPortalPreference.id }}</a>
+              </td>
+              <td>{{ granthiPortalPreference.loginEmail }}</td>
+              <td>{{ granthiPortalPreference.allowEmailNotification }}</td>
+              <td>{{ granthiPortalPreference.allowSmsNotification }}</td>
+              <td>{{ granthiPortalPreference.allowWhatsappNotification }}</td>
+              <td>{{ granthiPortalPreference.showUpcomingPayments }}</td>
+              <td class="app-secondary-field">{{ granthiPortalPreference.notes }}</td>
+              <td>
+                @if (granthiPortalPreference.granthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', granthiPortalPreference.granthi.id, 'view']">{{
+                      granthiPortalPreference.granthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a
+                    [routerLink]="['/granthi-portal-preference', granthiPortalPreference.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/granthi-portal-preference', granthiPortalPreference.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button
+                    type="submit"
+                    (click)="delete(granthiPortalPreference)"
+                    class="btn btn-danger btn-sm"
+                    data-cy="entityDeleteButton"
+                  >
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (granthiPortalPreferences().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

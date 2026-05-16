@@ -1,0 +1,1181 @@
+@import 'bootstrap-variables';
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+
+/* ==============================================================
+Bootstrap tweaks
+===============================================================*/
+
+body,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+}
+
+/* Increase contrast of links to get 100% on Lighthouse Accessibility Audit. Override this color if you want to change the link color, or use a Bootswatch theme */
+a {
+  color: #533f03;
+  font-weight: bold;
+}
+
+/* override hover color for dropdown-item forced by bootstrap to all a:not([href]):not([tabindex]) elements in _reboot.scss */
+a:not([href]):not([tabindex]):hover.dropdown-item {
+  color: $dropdown-link-hover-color;
+}
+
+/* override .dropdown-item.active background-color on hover */
+.dropdown-item.active:hover {
+  background-color: mix($dropdown-link-hover-bg, $dropdown-link-active-bg, 50%);
+}
+
+a:hover {
+  color: #533f03;
+  /* make sure browsers use the pointer cursor for anchors, even with no href */
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  color: $dropdown-link-hover-color;
+}
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+.browserupgrade {
+  margin: 0.2em 0;
+  background: #ccc;
+  color: #000;
+  padding: 0.2em 0;
+}
+
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* Error highlight on input fields */
+.ng-valid[required],
+.ng-valid.required {
+  border-left: 5px solid green;
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid red;
+}
+
+/* other generic styles */
+
+.jh-card {
+  padding: 1.5%;
+  margin-top: 20px;
+  border: none;
+}
+
+.error {
+  color: white;
+  background-color: red;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.form-control {
+  background-color: #fff;
+}
+
+.readonly {
+  background-color: #eee;
+  opacity: 1;
+}
+
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+Custom alerts for notification
+========================================================================== */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+  .jhi-toast {
+    position: fixed;
+    width: 100%;
+    &.left {
+      left: 5px;
+    }
+    &.right {
+      right: 5px;
+    }
+    &.top {
+      top: 55px;
+    }
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .jhi-toast {
+    width: 50%;
+  }
+}
+
+/* ==========================================================================
+entity list page css
+========================================================================== */
+
+.app-entity-page {
+  --app-primary: #0b5ed7;
+  --app-primary-dark: #084298;
+  --app-primary-soft: #e7f1ff;
+  --app-accent: #ffc107;
+  --app-accent-soft: #fff4cc;
+  --app-border: #d9e2f2;
+  --app-text: #1f2937;
+  --app-muted: #6b7280;
+
+  color: var(--app-text);
+}
+
+.app-entity-page .app-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+  border-bottom: 4px solid var(--app-accent);
+  border-radius: 0.35rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(8, 66, 152, 0.14);
+}
+
+.app-entity-page .app-page-title {
+  margin: 0;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.app-entity-page .app-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.app-entity-page .app-btn-primary,
+.app-entity-page .btn-primary {
+  color: #08214a;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+  font-weight: 700;
+}
+
+.app-entity-page .app-btn-primary:hover,
+.app-entity-page .btn-primary:hover {
+  color: #061633;
+  background-color: #ffcd39;
+  border-color: #ffcd39;
+}
+
+.app-entity-page .app-btn-secondary {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  font-weight: 600;
+}
+
+.app-entity-page .app-btn-secondary:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.64);
+}
+
+.app-entity-page .app-empty-state {
+  margin-top: 1rem;
+  color: #6b4e00;
+  background-color: var(--app-accent-soft);
+  border-color: #ffe08a;
+}
+
+.app-entity-table-wrap {
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 0.375rem 1rem rgba(15, 23, 42, 0.08);
+}
+
+.app-entity-table {
+  margin-bottom: 0;
+  min-width: 860px;
+  vertical-align: middle;
+}
+
+.app-entity-table thead th {
+  color: #fff;
+  background-color: var(--app-primary);
+  border-color: var(--app-primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.app-entity-table tbody td {
+  color: var(--app-text);
+  border-color: #edf2f7;
+  font-size: 0.92rem;
+}
+
+.app-entity-table tbody tr:hover {
+  background-color: var(--app-primary-soft);
+}
+
+.app-entity-table .app-primary-link {
+  color: var(--app-primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-entity-table .app-primary-link:hover {
+  color: var(--app-primary);
+  text-decoration: underline;
+}
+
+.app-entity-table .app-cell-muted {
+  color: var(--app-muted);
+}
+
+.app-entity-table .app-cell-clip {
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.2rem 0.55rem;
+  color: var(--app-primary-dark);
+  background-color: var(--app-accent-soft);
+  border: 1px solid #ffe08a;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.app-entity-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.app-entity-actions .btn-info {
+  color: #fff;
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.app-entity-actions .btn-info:hover {
+  color: #fff;
+  background-color: var(--app-primary-dark);
+  border-color: var(--app-primary-dark);
+}
+
+.app-entity-actions .btn-danger {
+  color: #fff;
+}
+
+.app-secondary-field {
+  display: none;
+}
+
+.app-form-page {
+  --app-primary: #0b5ed7;
+  --app-primary-dark: #084298;
+  --app-primary-soft: #e7f1ff;
+  --app-accent: #ffc107;
+  --app-accent-soft: #fff4cc;
+  --app-border: #d9e2f2;
+  --app-text: #1f2937;
+  --app-muted: #6b7280;
+
+  display: flex;
+  justify-content: center;
+  color: var(--app-text);
+}
+
+.app-form-card {
+  width: min(100%, 1180px);
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.app-booking-form-page .app-form-card {
+  width: min(100%, 1680px);
+}
+
+.app-booking-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.app-booking-editor-layout-with-pane {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-booking-main-form {
+  min-width: 0;
+}
+
+.app-booking-day-pane {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  margin: 0 1.25rem 1.25rem;
+  padding: 1.1rem 1rem 1rem 1.7rem;
+  background:
+    linear-gradient(90deg, rgba(8, 66, 152, 0.12) 0 1px, transparent 1px 100%) 2.9rem 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 2.05rem, rgba(11, 94, 215, 0.1) 2.05rem 2.12rem),
+    linear-gradient(180deg, #fffef8, #fff);
+  border: 1px solid rgba(217, 226, 242, 0.95);
+  border-left: 0;
+  border-radius: 0.4rem 0.25rem 0.25rem 0.4rem;
+  box-shadow: -0.45rem 0.75rem 1.6rem rgba(15, 23, 42, 0.12);
+  transform-origin: right center;
+  animation: appNotebookPageIn 360ms ease-out both;
+}
+
+.app-booking-compact-section {
+  padding-top: 0;
+}
+
+.app-booking-sheet-top {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background-color: var(--app-primary);
+  border-bottom: 4px solid var(--app-accent);
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+
+.app-booking-sheet-top h3 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.app-booking-sheet-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  color: #08214a;
+  background-color: var(--app-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.app-booking-inline-table {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1.15fr) minmax(7rem, 0.8fr) minmax(7rem, 0.8fr) minmax(10rem, 1fr) minmax(12rem, 1.25fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 0 0 0.35rem 0.35rem;
+}
+
+.app-booking-cell {
+  min-width: 0;
+  padding: 0.55rem;
+  background-color: #fff;
+  border-right: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-booking-cell:nth-child(5n) {
+  border-right: 0;
+}
+
+.app-booking-cell label {
+  display: block;
+  margin-bottom: 0.28rem;
+  color: var(--app-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.app-booking-cell .form-control,
+.app-booking-cell select,
+.app-booking-cell .input-group .form-control {
+  min-height: 2.1rem;
+  padding: 0.32rem 0.5rem;
+  border-color: #cfd9ea;
+  border-radius: 0.25rem;
+  font-size: 0.88rem;
+}
+
+.app-booking-cell .input-group .btn {
+  min-height: 2.1rem;
+  padding: 0.32rem 0.55rem;
+  color: #08214a;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+}
+
+.app-booking-cell-description {
+  grid-column: span 2;
+}
+
+.app-booking-cell-phone {
+  grid-column: span 1;
+}
+
+.app-booking-day-pane::before {
+  position: absolute;
+  inset: -1px auto -1px 0;
+  z-index: -1;
+  width: 0.75rem;
+  content: '';
+  background: linear-gradient(180deg, var(--app-primary-dark), var(--app-primary));
+  border-radius: 0.4rem 0 0 0.4rem;
+  box-shadow: inset -2px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.app-booking-day-pane::after {
+  position: absolute;
+  inset: 1.7rem auto auto 0.34rem;
+  width: 0.32rem;
+  height: calc(100% - 3.4rem);
+  content: '';
+  background:
+    radial-gradient(circle, #fff 0 0.13rem, transparent 0.14rem) center top / 0.32rem 2.2rem repeat-y,
+    linear-gradient(180deg, rgba(255, 193, 7, 0.65), rgba(255, 193, 7, 0.2));
+  border-radius: 999px;
+  opacity: 0.95;
+}
+
+.app-booking-day-pane-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(255, 193, 7, 0.75);
+}
+
+.app-booking-day-pane-header h3 {
+  margin: 0;
+  color: var(--app-primary-dark);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.app-booking-day-pane-header p {
+  margin: 0.2rem 0 0;
+  color: var(--app-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.app-booking-day-count {
+  min-width: 2rem;
+  padding: 0.2rem 0.45rem;
+  color: var(--app-primary-dark);
+  background-color: var(--app-accent-soft);
+  border: 1px solid rgba(255, 193, 7, 0.5);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.app-booking-day-state {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  color: var(--app-muted);
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px dashed rgba(11, 94, 215, 0.3);
+  border-radius: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  animation: appNotebookItemIn 260ms ease-out both;
+}
+
+.app-booking-day-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.app-booking-day-item {
+  padding: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--app-border);
+  border-left: 4px solid var(--app-accent);
+  border-radius: 0.35rem;
+  box-shadow: 0 0.35rem 0.8rem rgba(15, 23, 42, 0.06);
+  animation: appNotebookItemIn 260ms ease-out both;
+}
+
+.app-booking-day-row {
+  display: grid;
+  grid-template-columns: 0.75fr 1.2fr 1fr 0.85fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.app-booking-day-row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-booking-day-row-head {
+  padding: 0 0.75rem 0.25rem;
+  color: var(--app-primary-dark);
+  border-bottom: 2px solid rgba(255, 193, 7, 0.7);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.app-booking-day-item:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.app-booking-day-item:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.app-booking-day-item:nth-child(n + 4) {
+  animation-delay: 120ms;
+}
+
+.app-booking-day-time {
+  color: var(--app-primary-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.app-booking-day-title {
+  color: var(--app-text);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.app-booking-day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  color: var(--app-muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.app-booking-day-meta span {
+  padding: 0.12rem 0.35rem;
+  background-color: var(--app-primary-soft);
+  border-radius: 999px;
+}
+
+.app-booking-day-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.2rem;
+  color: var(--app-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.app-booking-day-divider::before,
+.app-booking-day-divider::after {
+  flex: 1;
+  height: 1px;
+  content: '';
+  background: var(--app-border);
+}
+
+.app-booking-day-item-other {
+  opacity: 0.65;
+  border-left-color: var(--app-border);
+}
+
+.app-booking-day-item-other:hover {
+  opacity: 1;
+}
+
+@keyframes appNotebookPageIn {
+  from {
+    opacity: 0;
+    transform: translateX(1rem) rotateY(-4deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes appNotebookItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-booking-day-pane,
+  .app-booking-day-state,
+  .app-booking-day-item {
+    animation: none;
+  }
+}
+
+.app-form-header {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+  border-bottom: 4px solid var(--app-accent);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.app-form-body {
+  padding: 1.25rem;
+}
+
+.app-form-section {
+  padding: 1rem 0;
+  border-top: 1px solid var(--app-border);
+}
+
+.app-form-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.app-form-section-title {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.85rem;
+  padding: 0.25rem 0.65rem;
+  color: var(--app-primary-dark);
+  background-color: var(--app-accent-soft);
+  border-left: 4px solid var(--app-accent);
+  border-radius: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.app-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.app-form-field {
+  grid-column: span 4;
+  margin-bottom: 0 !important;
+}
+
+.app-form-field-wide {
+  grid-column: span 8;
+}
+
+.app-form-field-compact {
+  grid-column: span 3;
+}
+
+.app-form-field-half {
+  grid-column: span 6;
+}
+
+.app-form-field-full {
+  grid-column: 1 / -1;
+}
+
+.app-form-field label {
+  color: var(--app-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.app-form-field .form-control,
+.app-form-field .form-select,
+.app-form-field select,
+.app-form-field textarea {
+  border-color: var(--app-border);
+  border-radius: 0.3rem;
+  box-shadow: none;
+}
+
+.app-form-field .form-control:focus,
+.app-form-field .form-select:focus,
+.app-form-field select:focus,
+.app-form-field textarea:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 0.2rem rgba(11, 94, 215, 0.12);
+}
+
+.app-form-field textarea {
+  min-height: 6rem;
+}
+
+.app-form-hidden-field {
+  display: none;
+}
+
+.app-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: #f8fafc;
+  border-top: 1px solid var(--app-border);
+}
+
+.app-form-actions .btn-primary {
+  color: #08214a;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+  font-weight: 700;
+}
+
+.app-form-actions .btn-primary:hover {
+  color: #061633;
+  background-color: #ffcd39;
+  border-color: #ffcd39;
+}
+
+.app-detail-page {
+  --app-primary: #0b5ed7;
+  --app-primary-dark: #084298;
+  --app-primary-soft: #e7f1ff;
+  --app-accent: #ffc107;
+  --app-accent-soft: #fff4cc;
+  --app-border: #d9e2f2;
+  --app-text: #1f2937;
+  --app-muted: #6b7280;
+
+  display: flex;
+  justify-content: center;
+  color: var(--app-text);
+}
+
+.app-detail-card {
+  width: min(100%, 1180px);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08);
+}
+
+.app-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+  border-bottom: 4px solid var(--app-accent);
+}
+
+.app-detail-title {
+  margin: 0;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.app-detail-subtitle {
+  margin-top: 0.25rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.app-detail-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  color: #08214a;
+  background-color: var(--app-accent);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.app-detail-body {
+  padding: 1.25rem;
+}
+
+.app-detail-section {
+  padding: 1rem 0;
+  border-top: 1px solid var(--app-border);
+}
+
+.app-detail-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.app-detail-section-title {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.85rem;
+  padding: 0.25rem 0.65rem;
+  color: var(--app-primary-dark);
+  background-color: var(--app-accent-soft);
+  border-left: 4px solid var(--app-accent);
+  border-radius: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.app-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.9rem;
+}
+
+.app-detail-field {
+  grid-column: span 4;
+  min-width: 0;
+  padding: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 0.3rem;
+}
+
+.app-detail-field-wide {
+  grid-column: span 8;
+}
+
+.app-detail-field-full {
+  grid-column: 1 / -1;
+}
+
+.app-detail-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--app-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.app-detail-value {
+  display: block;
+  color: var(--app-text);
+  font-size: 0.96rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.app-detail-value a {
+  color: var(--app-primary-dark);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.app-detail-value a:hover {
+  color: var(--app-primary);
+  text-decoration: underline;
+}
+
+.app-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: #f8fafc;
+  border-top: 1px solid var(--app-border);
+}
+
+.app-detail-actions .btn-info {
+  color: #fff;
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+  font-weight: 700;
+}
+
+.app-detail-actions .btn-info:hover {
+  color: #fff;
+  background-color: var(--app-primary-dark);
+  border-color: var(--app-primary-dark);
+}
+
+.app-detail-actions .btn-primary {
+  color: #08214a;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+  font-weight: 700;
+}
+
+.app-detail-actions .btn-primary:hover {
+  color: #061633;
+  background-color: #ffcd39;
+  border-color: #ffcd39;
+}
+
+.app-detail-audit .app-detail-field {
+  background-color: #fffdf3;
+  border-color: #ffe8a3;
+}
+
+.app-detail-audit .app-detail-value {
+  color: #5f4b00;
+  font-size: 0.9rem;
+}
+
+.app-detail-audit-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  color: #5f4b00;
+  background-color: #fffdf3;
+  border: 1px solid #ffe8a3;
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.app-detail-audit-line strong {
+  color: var(--app-primary-dark);
+  font-weight: 800;
+}
+
+@media screen and (max-width: 767.98px) {
+  .app-entity-page .app-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .app-entity-page .app-page-actions {
+    justify-content: stretch;
+  }
+
+  .app-entity-page .app-page-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .app-form-card {
+    border-radius: 0;
+  }
+
+  .app-booking-editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-booking-editor-layout-with-pane {
+    grid-template-columns: 1fr;
+  }
+
+  .app-booking-day-pane {
+    position: static;
+    order: -1;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--app-border);
+    border-left: 0;
+  }
+
+  .app-booking-sheet-top {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .app-booking-sheet-status {
+    justify-content: flex-start;
+  }
+
+  .app-booking-inline-table {
+    grid-template-columns: 1fr;
+  }
+
+  .app-booking-cell,
+  .app-booking-cell:nth-child(5n),
+  .app-booking-cell-description {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+
+  .app-form-field,
+  .app-form-field-compact,
+  .app-form-field-half,
+  .app-form-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .app-form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .app-detail-card {
+    border-radius: 0;
+  }
+
+  .app-detail-header,
+  .app-detail-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .app-detail-field,
+  .app-detail-field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.table-entities thead th .d-flex > * {
+  margin: auto 0;
+}
+
+/* ==========================================================================
+entity detail page css
+========================================================================== */
+.row-md.jh-entity-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 768px) {
+  .row-md.jh-entity-details > {
+    dt {
+      float: left;
+      overflow: hidden;
+      clear: left;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0.5em 0;
+    }
+    dd {
+      border-bottom: 1px solid #eee;
+      padding: 0.5em 0;
+      margin-left: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ui bootstrap tweaks
+========================================================================== */
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-menu {
+  padding-left: 0;
+}
+
+/* ==========================================================================
+angular-cli removes postcss-rtl processed inline css, processed rules must be added here instead
+========================================================================== */
+/* page-ribbon.scss */
+.ribbon {
+  left: -3.5em;
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+}
+
+/* navbar.scss */
+.navbar {
+  ul.navbar-nav {
+    .nav-item {
+      margin-left: 0.5em;
+    }
+  }
+}
+/* jhipster-needle-scss-add-main JHipster will add new css style */

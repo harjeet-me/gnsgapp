@@ -1,0 +1,123 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (announcement(); as announcementRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="announcementDetailsHeading">
+            <span jhiTranslate="gnsgappApp.announcement.detail.title">Announcement</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ announcementRef.title }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.title">Title</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.title }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.language">Language</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.language }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.announcementDate">Announcement Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.announcementDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.publishAt">Publish At</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.publishAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.expireAt">Expire At</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.expireAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.channel">Channel</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.channel }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.AnnouncementStatus.' + (announcementRef.status ?? 'null')">{{
+                  {
+                    null: '',
+                    DRAFT: 'DRAFT',
+                    SCHEDULED: 'SCHEDULED',
+                    PUBLISHED: 'PUBLISHED',
+                    ARCHIVED: 'ARCHIVED',
+                    CANCELLED: 'CANCELLED',
+                  }[announcementRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.message">Message</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.message }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.announcement.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ announcementRef.referenceNo }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ announcementRef.createdBy }}</span></strong
+              >
+              on <span>{{ announcementRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/announcement', announcementRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,30 @@
+{
+  "gnsgappApp": {
+    "granthiPortalPreference": {
+      "home": {
+        "title": "Granthi Portal Preferences",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Granthi Portal Preference",
+        "createOrEditLabel": "Create or edit a Granthi Portal Preference",
+        "notFound": "No Granthi Portal Preferences found"
+      },
+      "created": "A new Granthi Portal Preference is created with identifier {{ param }}",
+      "updated": "A Granthi Portal Preference is updated with identifier {{ param }}",
+      "deleted": "A Granthi Portal Preference is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Granthi Portal Preference {{ id }}?"
+      },
+      "detail": {
+        "title": "Granthi Portal Preference"
+      },
+      "id": "ID",
+      "loginEmail": "Login Email",
+      "allowEmailNotification": "Allow Email Notification",
+      "allowSmsNotification": "Allow Sms Notification",
+      "allowWhatsappNotification": "Allow Whatsapp Notification",
+      "showUpcomingPayments": "Show Upcoming Payments",
+      "notes": "Notes",
+      "granthi": "Granthi"
+    }
+  }
+}

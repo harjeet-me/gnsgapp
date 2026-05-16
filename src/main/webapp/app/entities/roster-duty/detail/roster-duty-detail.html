@@ -1,0 +1,236 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (rosterDuty(); as rosterDutyRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="rosterDutyDetailsHeading">
+            <span jhiTranslate="gnsgappApp.rosterDuty.detail.title">Roster Duty</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ rosterDutyRef.dutyDate | formatMediumDate }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.dutyDate">Duty Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.dutyDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.startTime">Start Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.startTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.endTime">End Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.endTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.dutyName">Duty Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.dutyName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.dutyCategory">Duty Category</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.BookingCategory.' + (rosterDutyRef.dutyCategory ?? 'null')">{{
+                  {
+                    null: '',
+                    AKHAND_PATH: 'AKHAND_PATH',
+                    SEHAJ_PATH: 'SEHAJ_PATH',
+                    SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                    SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                    FUNERAL: 'FUNERAL',
+                    KIRTAN: 'KIRTAN',
+                    KATHA: 'KATHA',
+                    SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                    OTHER: 'OTHER',
+                  }[rosterDutyRef.dutyCategory ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.locationText">Location Text</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.locationText }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.DutyStatus.' + (rosterDutyRef.status ?? 'null')">{{
+                  {
+                    null: '',
+                    DRAFT: 'DRAFT',
+                    ASSIGNED: 'ASSIGNED',
+                    ACCEPTED: 'ACCEPTED',
+                    DECLINED: 'DECLINED',
+                    COMPLETED: 'COMPLETED',
+                    ABSENT: 'ABSENT',
+                    CANCELLED: 'CANCELLED',
+                  }[rosterDutyRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.attendanceStatus">Attendance Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.AttendanceStatus.' + (rosterDutyRef.attendanceStatus ?? 'null')">{{
+                  {
+                    null: '',
+                    NOT_MARKED: 'NOT_MARKED',
+                    PRESENT: 'PRESENT',
+                    LATE: 'LATE',
+                    ABSENT: 'ABSENT',
+                    EXCUSED: 'EXCUSED',
+                    COMPLETED: 'COMPLETED',
+                  }[rosterDutyRef.attendanceStatus ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.assignedAt">Assigned At</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.assignedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.respondedAt">Responded At</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.respondedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.declineReason">Decline Reason</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.declineReason }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.rateAmount">Rate Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.rateAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.calculatedAmount">Calculated Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.calculatedAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.paymentEligible">Payment Eligible</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.paymentEligible }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.paymentGenerated">Payment Generated</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.paymentGenerated }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.notes }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.completionNotes">Completion Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ rosterDutyRef.completionNotes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.assignedGranthi">Assigned Granthi</span></span>
+              <span class="app-detail-value">
+                @if (rosterDutyRef.assignedGranthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', rosterDutyRef.assignedGranthi.id, 'view']">{{
+                      rosterDutyRef.assignedGranthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.booking">Booking</span></span>
+              <span class="app-detail-value">
+                @if (rosterDutyRef.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', rosterDutyRef.booking.id, 'view']">{{ rosterDutyRef.booking.referenceNo }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.rosterDuty.anandKarajBooking">Anand Karaj Booking</span></span>
+              <span class="app-detail-value">
+                @if (rosterDutyRef.anandKarajBooking) {
+                  <div>
+                    <a [routerLink]="['/anand-karaj-booking', rosterDutyRef.anandKarajBooking.id, 'view']">{{
+                      rosterDutyRef.anandKarajBooking.referenceNo
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ rosterDutyRef.createdBy }}</span></strong
+              >
+              on <span>{{ rosterDutyRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by
+              <strong
+                ><span>{{ rosterDutyRef.lastModifiedBy }}</span></strong
+              >
+              on <span>{{ rosterDutyRef.lastModifiedDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Archived:
+              <strong
+                ><span>{{ rosterDutyRef.archived }}</span></strong
+              ></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/roster-duty', rosterDutyRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

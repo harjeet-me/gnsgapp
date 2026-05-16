@@ -1,0 +1,49 @@
+{
+  "gnsgappApp": {
+    "rosterDuty": {
+      "home": {
+        "title": "Roster Duties",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Roster Duty",
+        "createOrEditLabel": "Create or edit a Roster Duty",
+        "notFound": "No Roster Duties found"
+      },
+      "created": "A new Roster Duty is created with identifier {{ param }}",
+      "updated": "A Roster Duty is updated with identifier {{ param }}",
+      "deleted": "A Roster Duty is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Roster Duty {{ id }}?"
+      },
+      "detail": {
+        "title": "Roster Duty"
+      },
+      "id": "ID",
+      "dutyDate": "Duty Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "dutyName": "Duty Name",
+      "dutyCategory": "Duty Category",
+      "locationText": "Location Text",
+      "status": "Status",
+      "attendanceStatus": "Attendance Status",
+      "assignedAt": "Assigned At",
+      "respondedAt": "Responded At",
+      "declineReason": "Decline Reason",
+      "rateAmount": "Rate Amount",
+      "calculatedAmount": "Calculated Amount",
+      "paymentEligible": "Payment Eligible",
+      "paymentGenerated": "Payment Generated",
+      "notes": "Notes",
+      "completionNotes": "Completion Notes",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "lastModifiedDate": "Last Modified Date",
+      "lastModifiedBy": "Last Modified By",
+      "archived": "Archived",
+      "assignedGranthi": "Assigned Granthi",
+      "booking": "Booking",
+      "anandKarajBooking": "Anand Karaj Booking"
+    }
+  }
+}

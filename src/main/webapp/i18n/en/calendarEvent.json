@@ -1,0 +1,44 @@
+{
+  "gnsgappApp": {
+    "calendarEvent": {
+      "home": {
+        "title": "Calendar Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Calendar Event",
+        "createOrEditLabel": "Create or edit a Calendar Event",
+        "notFound": "No Calendar Events found"
+      },
+      "created": "A new Calendar Event is created with identifier {{ param }}",
+      "updated": "A Calendar Event is updated with identifier {{ param }}",
+      "deleted": "A Calendar Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Calendar Event {{ id }}?"
+      },
+      "detail": {
+        "title": "Calendar Event"
+      },
+      "id": "ID",
+      "eventType": "Event Type",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "title": "Title",
+      "description": "Description",
+      "startDateTime": "Start Date Time",
+      "endDateTime": "End Date Time",
+      "allDay": "All Day",
+      "locationText": "Location Text",
+      "status": "Status",
+      "colorCode": "Color Code",
+      "displayOrder": "Display Order",
+      "isPrivate": "Is Private",
+      "visibleToPublic": "Visible To Public",
+      "visibleToGranthi": "Visible To Granthi",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "lastModifiedDate": "Last Modified Date",
+      "booking": "Booking",
+      "anandKarajBooking": "Anand Karaj Booking",
+      "rosterDuty": "Roster Duty"
+    }
+  }
+}

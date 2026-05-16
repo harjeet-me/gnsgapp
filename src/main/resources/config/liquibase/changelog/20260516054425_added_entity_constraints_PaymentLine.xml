@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity PaymentLine.
+    -->
+    <changeSet id="20260516054425-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="payment_batch_id"
+                                 baseTableName="payment_line"
+                                 constraintName="fk_payment_line__payment_batch_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="payment_batch"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="granthi_id"
+                                 baseTableName="payment_line"
+                                 constraintName="fk_payment_line__granthi_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="granthi_singh"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="roster_duty_id"
+                                 baseTableName="payment_line"
+                                 constraintName="fk_payment_line__roster_duty_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="roster_duty"
+                                 />
+    </changeSet>
+</databaseChangeLog>

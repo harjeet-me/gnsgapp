@@ -1,0 +1,131 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (dutyAttendance(); as dutyAttendanceRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="dutyAttendanceDetailsHeading">
+            <span jhiTranslate="gnsgappApp.dutyAttendance.detail.title">Duty Attendance</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ dutyAttendanceRef.attendanceDate | formatMediumDate }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.attendanceDate">Attendance Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.attendanceDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.checkInTime">Check In Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.checkInTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.checkOutTime">Check Out Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.checkOutTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.AttendanceStatus.' + (dutyAttendanceRef.status ?? 'null')">{{
+                  {
+                    null: '',
+                    NOT_MARKED: 'NOT_MARKED',
+                    PRESENT: 'PRESENT',
+                    LATE: 'LATE',
+                    ABSENT: 'ABSENT',
+                    EXCUSED: 'EXCUSED',
+                    COMPLETED: 'COMPLETED',
+                  }[dutyAttendanceRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.markedBy">Marked By</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.markedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.gpsLocation">Gps Location</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.gpsLocation }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ dutyAttendanceRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.rosterDuty">Roster Duty</span></span>
+              <span class="app-detail-value">
+                @if (dutyAttendanceRef.rosterDuty) {
+                  <div>
+                    <a [routerLink]="['/roster-duty', dutyAttendanceRef.rosterDuty.id, 'view']">{{ dutyAttendanceRef.rosterDuty.id }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.dutyAttendance.granthi">Granthi</span></span>
+              <span class="app-detail-value">
+                @if (dutyAttendanceRef.granthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', dutyAttendanceRef.granthi.id, 'view']">{{ dutyAttendanceRef.granthi.fullName }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ dutyAttendanceRef.createdBy }}</span></strong
+              >
+              on <span>{{ dutyAttendanceRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/duty-attendance', dutyAttendanceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

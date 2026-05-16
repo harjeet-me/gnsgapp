@@ -1,0 +1,155 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="ActivityLogHeading">
+      <span jhiTranslate="gnsgappApp.activityLog.home.title">Activity Logs</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.activityLog.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-activity-log"
+        [routerLink]="['/activity-log/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.activityLog.home.createLabel">Create a new Activity Log</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (activityLogs().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.activityLog.home.notFound">No Activity Logs found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceType" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.referenceType">Reference Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activityType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.activityType">Activity Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="performedBy">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.performedBy">Performed By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="performedAt">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.performedAt">Performed At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.activityLog.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (activityLog of activityLogs(); track trackId(activityLog)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/activity-log', activityLog.id, 'view']">{{ activityLog.id }}</a>
+              </td>
+              <td class="app-secondary-field">{{ activityLog.referenceType }}</td>
+              <td>{{ activityLog.referenceNo }}</td>
+              <td>{{ activityLog.activityType }}</td>
+              <td>{{ activityLog.description }}</td>
+              <td>{{ activityLog.performedBy }}</td>
+              <td>{{ activityLog.performedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ activityLog.createdDate | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/activity-log', activityLog.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/activity-log', activityLog.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(activityLog)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (activityLogs().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

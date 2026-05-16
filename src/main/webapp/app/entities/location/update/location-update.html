@@ -1,0 +1,97 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-location-heading"
+        data-cy="LocationCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.location.home.createOrEditLabel"
+      >
+        Create or edit a Location
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let categoryRef = editForm.get('category')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_category" jhiTranslate="gnsgappApp.location.category">Category</label>
+              <select class="form-control" name="category" formControlName="category" id="field_category" data-cy="category">
+                <option [ngValue]="null">{{ 'gnsgappApp.LocationCategory.null' | translate }}</option>
+                @for (locationCategory of locationCategoryValues; track $index) {
+                  <option [value]="locationCategory">{{ 'gnsgappApp.LocationCategory.' + locationCategory | translate }}</option>
+                }
+              </select>
+              @if (categoryRef.invalid && (categoryRef.dirty || categoryRef.touched)) {
+                <div>
+                  @if (editForm.get('category')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let nameRef = editForm.get('name')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_name" jhiTranslate="gnsgappApp.location.name">Name</label>
+              <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+              @if (nameRef.invalid && (nameRef.dirty || nameRef.touched)) {
+                <div>
+                  @if (editForm.get('name')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('name')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_address" jhiTranslate="gnsgappApp.location.address">Address</label>
+              <textarea class="form-control" name="address" id="field_address" data-cy="address" formControlName="address"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_active" jhiTranslate="gnsgappApp.location.active">Active</label>
+              <input type="checkbox" class="form-check" name="active" id="field_active" data-cy="active" formControlName="active" />
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.location.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

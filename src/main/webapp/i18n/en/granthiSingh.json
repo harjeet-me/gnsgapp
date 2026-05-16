@@ -1,0 +1,43 @@
+{
+  "gnsgappApp": {
+    "granthiSingh": {
+      "home": {
+        "title": "Granthi Singhs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Granthi Singh",
+        "createOrEditLabel": "Create or edit a Granthi Singh",
+        "notFound": "No Granthi Singhs found"
+      },
+      "created": "A new Granthi Singh is created with identifier {{ param }}",
+      "updated": "A Granthi Singh is updated with identifier {{ param }}",
+      "deleted": "A Granthi Singh is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Granthi Singh {{ id }}?"
+      },
+      "detail": {
+        "title": "Granthi Singh"
+      },
+      "id": "ID",
+      "granthiType": "Granthi Type",
+      "employeeNo": "Employee No",
+      "fullName": "Full Name",
+      "displayName": "Display Name",
+      "phone": "Phone",
+      "email": "Email",
+      "emergencyContactName": "Emergency Contact Name",
+      "emergencyContactPhone": "Emergency Contact Phone",
+      "address": "Address",
+      "skills": "Skills",
+      "defaultHourlyRate": "Default Hourly Rate",
+      "defaultProgramRate": "Default Program Rate",
+      "paymentMethod": "Payment Method",
+      "bankOrPaymentNote": "Bank Or Payment Note",
+      "notes": "Notes",
+      "status": "Status",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "lastModifiedDate": "Last Modified Date",
+      "lastModifiedBy": "Last Modified By"
+    }
+  }
+}

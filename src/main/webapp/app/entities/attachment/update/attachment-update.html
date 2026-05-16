@@ -1,0 +1,188 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-attachment-heading"
+        data-cy="AttachmentCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.attachment.home.createOrEditLabel"
+      >
+        Create or edit a Attachment
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let fileNameRef = editForm.get('fileName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_fileName" jhiTranslate="gnsgappApp.attachment.fileName">File Name</label>
+              <input type="text" class="form-control" name="fileName" id="field_fileName" data-cy="fileName" formControlName="fileName" />
+              @if (fileNameRef.invalid && (fileNameRef.dirty || fileNameRef.touched)) {
+                <div>
+                  @if (editForm.get('fileName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('fileName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                      >This field cannot be longer than 255 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let fileTypeRef = editForm.get('fileType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_fileType" jhiTranslate="gnsgappApp.attachment.fileType">File Type</label>
+              <input type="text" class="form-control" name="fileType" id="field_fileType" data-cy="fileType" formControlName="fileType" />
+              @if (fileTypeRef.invalid && (fileTypeRef.dirty || fileTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('fileType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let fileUrlRef = editForm.get('fileUrl')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_fileUrl" jhiTranslate="gnsgappApp.attachment.fileUrl">File Url</label>
+              <input type="text" class="form-control" name="fileUrl" id="field_fileUrl" data-cy="fileUrl" formControlName="fileUrl" />
+              @if (fileUrlRef.invalid && (fileUrlRef.dirty || fileUrlRef.touched)) {
+                <div>
+                  @if (editForm.get('fileUrl')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('fileUrl')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+                      >This field cannot be longer than 500 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_fileSize" jhiTranslate="gnsgappApp.attachment.fileSize">File Size</label>
+              <input type="number" class="form-control" name="fileSize" id="field_fileSize" data-cy="fileSize" formControlName="fileSize" />
+            </div>
+
+            @let referenceTypeRef = editForm.get('referenceType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceType" jhiTranslate="gnsgappApp.attachment.referenceType">Reference Type</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceType"
+                id="field_referenceType"
+                data-cy="referenceType"
+                formControlName="referenceType"
+              />
+              @if (referenceTypeRef.invalid && (referenceTypeRef.dirty || referenceTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceNoRef = editForm.get('referenceNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceNo" jhiTranslate="gnsgappApp.attachment.referenceNo">Reference No</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceNo"
+                id="field_referenceNo"
+                data-cy="referenceNo"
+                formControlName="referenceNo"
+              />
+              @if (referenceNoRef.invalid && (referenceNoRef.dirty || referenceNoRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_uploadedAt" jhiTranslate="gnsgappApp.attachment.uploadedAt">Uploaded At</label>
+              <div class="d-flex">
+                <input
+                  id="field_uploadedAt"
+                  data-cy="uploadedAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="uploadedAt"
+                  formControlName="uploadedAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let uploadedByRef = editForm.get('uploadedBy')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_uploadedBy" jhiTranslate="gnsgappApp.attachment.uploadedBy">Uploaded By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="uploadedBy"
+                id="field_uploadedBy"
+                data-cy="uploadedBy"
+                formControlName="uploadedBy"
+              />
+              @if (uploadedByRef.invalid && (uploadedByRef.dirty || uploadedByRef.touched)) {
+                <div>
+                  @if (editForm.get('uploadedBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.attachment.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

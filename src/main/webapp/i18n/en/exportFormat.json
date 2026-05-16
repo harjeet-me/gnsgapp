@@ -1,0 +1,12 @@
+{
+  "gnsgappApp": {
+    "ExportFormat": {
+      "null": "",
+      "PDF": "PDF",
+      "EXCEL": "EXCEL",
+      "CSV": "CSV",
+      "PRINT": "PRINT",
+      "JSON": "JSON"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (location(); as locationRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="locationDetailsHeading">
+            <span jhiTranslate="gnsgappApp.location.detail.title">Location</span>
+          </h2>
+          <div class="app-detail-subtitle">
+            {{
+              {
+                null: '',
+                MAIN_HALL: 'MAIN_HALL',
+                SIDE_HALL: 'SIDE_HALL',
+                HOME: 'HOME',
+                FUNERAL_HOME: 'FUNERAL_HOME',
+                OUTSIDE: 'OUTSIDE',
+                OTHER: 'OTHER',
+              }[locationRef.category ?? 'null']
+            }}
+          </div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.location.category">Category</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.LocationCategory.' + (locationRef.category ?? 'null')">{{
+                  {
+                    null: '',
+                    MAIN_HALL: 'MAIN_HALL',
+                    SIDE_HALL: 'SIDE_HALL',
+                    HOME: 'HOME',
+                    FUNERAL_HOME: 'FUNERAL_HOME',
+                    OUTSIDE: 'OUTSIDE',
+                    OTHER: 'OTHER',
+                  }[locationRef.category ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.location.name">Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ locationRef.name }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.location.address">Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ locationRef.address }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.location.active">Active</span></span>
+              <span class="app-detail-value">
+                <span>{{ locationRef.active }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.location.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ locationRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/location', locationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

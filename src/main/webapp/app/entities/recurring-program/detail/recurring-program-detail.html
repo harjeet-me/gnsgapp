@@ -1,0 +1,174 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (recurringProgram(); as recurringProgramRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="recurringProgramDetailsHeading">
+            <span jhiTranslate="gnsgappApp.recurringProgram.detail.title">Recurring Program</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ recurringProgramRef.name }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.name">Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.name }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.category">Category</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.BookingCategory.' + (recurringProgramRef.category ?? 'null')">{{
+                  {
+                    null: '',
+                    AKHAND_PATH: 'AKHAND_PATH',
+                    SEHAJ_PATH: 'SEHAJ_PATH',
+                    SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                    SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                    FUNERAL: 'FUNERAL',
+                    KIRTAN: 'KIRTAN',
+                    KATHA: 'KATHA',
+                    SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                    OTHER: 'OTHER',
+                  }[recurringProgramRef.category ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.frequency">Frequency</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.RecurrenceFrequency.' + (recurringProgramRef.frequency ?? 'null')">{{
+                  { null: '', DAILY: 'DAILY', WEEKLY: 'WEEKLY', MONTHLY: 'MONTHLY', YEARLY: 'YEARLY', CUSTOM: 'CUSTOM' }[
+                    recurringProgramRef.frequency ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.startDate">Start Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.startDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.endDate">End Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.endDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.startTime">Start Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.startTime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.endTime">End Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.endTime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.locationText">Location Text</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.locationText }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.recurringProgram.autoCreateBooking">Auto Create Booking</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.autoCreateBooking }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.nextRunDate">Next Run Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.nextRunDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.active">Active</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.active }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ recurringProgramRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.recurringProgram.programDefinition">Program Definition</span></span
+              >
+              <span class="app-detail-value">
+                @if (recurringProgramRef.programDefinition) {
+                  <div>
+                    <a [routerLink]="['/program-definition', recurringProgramRef.programDefinition.id, 'view']">{{
+                      recurringProgramRef.programDefinition.nameEnglish
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.recurringProgram.location">Location</span></span>
+              <span class="app-detail-value">
+                @if (recurringProgramRef.location) {
+                  <div>
+                    <a [routerLink]="['/location', recurringProgramRef.location.id, 'view']">{{ recurringProgramRef.location.name }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ recurringProgramRef.createdBy }}</span></strong
+              >
+              on <span>{{ recurringProgramRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/recurring-program', recurringProgramRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

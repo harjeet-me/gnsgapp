@@ -1,0 +1,97 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (granthiPortalPreference(); as granthiPortalPreferenceRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="granthiPortalPreferenceDetailsHeading">
+            <span jhiTranslate="gnsgappApp.granthiPortalPreference.detail.title">Granthi Portal Preference</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ granthiPortalPreferenceRef.loginEmail }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiPortalPreference.loginEmail">Login Email</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.loginEmail }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiPortalPreference.allowEmailNotification">Allow Email Notification</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.allowEmailNotification }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiPortalPreference.allowSmsNotification">Allow Sms Notification</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.allowSmsNotification }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiPortalPreference.allowWhatsappNotification">Allow Whatsapp Notification</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.allowWhatsappNotification }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiPortalPreference.showUpcomingPayments">Show Upcoming Payments</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.showUpcomingPayments }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiPortalPreference.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiPortalPreferenceRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiPortalPreference.granthi">Granthi</span></span>
+              <span class="app-detail-value">
+                @if (granthiPortalPreferenceRef.granthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', granthiPortalPreferenceRef.granthi.id, 'view']">{{
+                      granthiPortalPreferenceRef.granthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/granthi-portal-preference', granthiPortalPreferenceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

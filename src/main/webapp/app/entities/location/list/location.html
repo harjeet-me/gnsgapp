@@ -1,0 +1,151 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="LocationHeading">
+      <span jhiTranslate="gnsgappApp.location.home.title">Locations</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.location.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-location"
+        [routerLink]="['/location/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.location.home.createLabel">Create a new Location</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (locations().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.location.home.notFound">No Locations found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="category">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.location.category">Category</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.location.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.location.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="active">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.location.active">Active</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.location.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (location of locations(); track trackId(location)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/location', location.id, 'view']">{{ location.id }}</a>
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.LocationCategory.' + (location.category ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    MAIN_HALL: 'MAIN_HALL',
+                    SIDE_HALL: 'SIDE_HALL',
+                    HOME: 'HOME',
+                    FUNERAL_HOME: 'FUNERAL_HOME',
+                    OUTSIDE: 'OUTSIDE',
+                    OTHER: 'OTHER',
+                  }[location.category ?? 'null']
+                }}
+              </td>
+              <td>{{ location.name }}</td>
+              <td class="app-secondary-field">{{ location.address }}</td>
+              <td>{{ location.active }}</td>
+              <td class="app-secondary-field">{{ location.notes }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/location', location.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/location', location.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(location)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (locations().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

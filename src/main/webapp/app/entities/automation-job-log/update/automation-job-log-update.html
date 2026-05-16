@@ -1,0 +1,324 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-automation-job-log-heading"
+        data-cy="AutomationJobLogCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.automationJobLog.home.createOrEditLabel"
+      >
+        Create or edit a Automation Job Log
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let jobNameRef = editForm.get('jobName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_jobName" jhiTranslate="gnsgappApp.automationJobLog.jobName">Job Name</label>
+              <input type="text" class="form-control" name="jobName" id="field_jobName" data-cy="jobName" formControlName="jobName" />
+              @if (jobNameRef.invalid && (jobNameRef.dirty || jobNameRef.touched)) {
+                <div>
+                  @if (editForm.get('jobName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('jobName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let jobTypeRef = editForm.get('jobType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_jobType" jhiTranslate="gnsgappApp.automationJobLog.jobType">Job Type</label>
+              <input type="text" class="form-control" name="jobType" id="field_jobType" data-cy="jobType" formControlName="jobType" />
+              @if (jobTypeRef.invalid && (jobTypeRef.dirty || jobTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('jobType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceTypeRef = editForm.get('referenceType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceType" jhiTranslate="gnsgappApp.automationJobLog.referenceType"
+                >Reference Type</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="referenceType"
+                id="field_referenceType"
+                data-cy="referenceType"
+                formControlName="referenceType"
+              />
+              @if (referenceTypeRef.invalid && (referenceTypeRef.dirty || referenceTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceNoRef = editForm.get('referenceNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceNo" jhiTranslate="gnsgappApp.automationJobLog.referenceNo">Reference No</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceNo"
+                id="field_referenceNo"
+                data-cy="referenceNo"
+                formControlName="referenceNo"
+              />
+              @if (referenceNoRef.invalid && (referenceNoRef.dirty || referenceNoRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let statusRef = editForm.get('status')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.automationJobLog.status">Status</label>
+              <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+                <option [ngValue]="null">{{ 'gnsgappApp.AutomationStatus.null' | translate }}</option>
+                @for (automationStatus of automationStatusValues; track $index) {
+                  <option [value]="automationStatus">{{ 'gnsgappApp.AutomationStatus.' + automationStatus | translate }}</option>
+                }
+              </select>
+              @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                <div>
+                  @if (editForm.get('status')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_startedAt" jhiTranslate="gnsgappApp.automationJobLog.startedAt">Started At</label>
+              <div class="d-flex">
+                <input
+                  id="field_startedAt"
+                  data-cy="startedAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="startedAt"
+                  formControlName="startedAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_finishedAt" jhiTranslate="gnsgappApp.automationJobLog.finishedAt">Finished At</label>
+              <div class="d-flex">
+                <input
+                  id="field_finishedAt"
+                  data-cy="finishedAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="finishedAt"
+                  formControlName="finishedAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let recordsProcessedRef = editForm.get('recordsProcessed')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_recordsProcessed" jhiTranslate="gnsgappApp.automationJobLog.recordsProcessed"
+                >Records Processed</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="recordsProcessed"
+                id="field_recordsProcessed"
+                data-cy="recordsProcessed"
+                formControlName="recordsProcessed"
+              />
+              @if (recordsProcessedRef.invalid && (recordsProcessedRef.dirty || recordsProcessedRef.touched)) {
+                <div>
+                  @if (editForm.get('recordsProcessed')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('recordsProcessed')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let successCountRef = editForm.get('successCount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_successCount" jhiTranslate="gnsgappApp.automationJobLog.successCount"
+                >Success Count</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="successCount"
+                id="field_successCount"
+                data-cy="successCount"
+                formControlName="successCount"
+              />
+              @if (successCountRef.invalid && (successCountRef.dirty || successCountRef.touched)) {
+                <div>
+                  @if (editForm.get('successCount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('successCount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let failureCountRef = editForm.get('failureCount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_failureCount" jhiTranslate="gnsgappApp.automationJobLog.failureCount"
+                >Failure Count</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="failureCount"
+                id="field_failureCount"
+                data-cy="failureCount"
+                formControlName="failureCount"
+              />
+              @if (failureCountRef.invalid && (failureCountRef.dirty || failureCountRef.touched)) {
+                <div>
+                  @if (editForm.get('failureCount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('failureCount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_errorMessage" jhiTranslate="gnsgappApp.automationJobLog.errorMessage"
+                >Error Message</label
+              >
+              <textarea
+                class="form-control"
+                name="errorMessage"
+                id="field_errorMessage"
+                data-cy="errorMessage"
+                formControlName="errorMessage"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_extraData" jhiTranslate="gnsgappApp.automationJobLog.extraData">Extra Data</label>
+              <textarea
+                class="form-control"
+                name="extraData"
+                id="field_extraData"
+                data-cy="extraData"
+                formControlName="extraData"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.automationJobLog.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.automationJobLog.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

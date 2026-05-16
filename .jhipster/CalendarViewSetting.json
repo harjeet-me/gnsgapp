@@ -1,0 +1,114 @@
+{
+  "annotations": {
+    "changelogDate": "20260516071901"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "viewName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "viewType",
+      "fieldType": "CalendarViewType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DAY,WEEK,MONTH,AGENDA,LIST"
+    },
+    {
+      "fieldName": "isDefault",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showProgramBookings",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showAnandKarajBookings",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showRosterDuties",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showVolunteerDuties",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showPalkiDispatch",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showCancelledEvents",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "defaultStartHour",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "23",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "defaultEndHour",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "23",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "slotDurationMinutes",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "5"
+    },
+    {
+      "fieldName": "colorProgramBooking",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "colorAnandKaraj",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "colorRosterDuty",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "colorVolunteerDuty",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "colorPalkiDispatch",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "CalendarViewSetting",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,415 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-calendar-view-setting-heading"
+        data-cy="CalendarViewSettingCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.calendarViewSetting.home.createOrEditLabel"
+      >
+        Create or edit a Calendar View Setting
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let viewNameRef = editForm.get('viewName')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_viewName" jhiTranslate="gnsgappApp.calendarViewSetting.viewName">View Name</label>
+          <input type="text" class="form-control" name="viewName" id="field_viewName" data-cy="viewName" formControlName="viewName" />
+          @if (viewNameRef.invalid && (viewNameRef.dirty || viewNameRef.touched)) {
+            <div>
+              @if (editForm.get('viewName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('viewName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                  >This field cannot be longer than 150 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let viewTypeRef = editForm.get('viewType')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_viewType" jhiTranslate="gnsgappApp.calendarViewSetting.viewType">View Type</label>
+          <select class="form-control" name="viewType" formControlName="viewType" id="field_viewType" data-cy="viewType">
+            <option [ngValue]="null">{{ 'gnsgappApp.CalendarViewType.null' | translate }}</option>
+            @for (calendarViewType of calendarViewTypeValues; track $index) {
+              <option [value]="calendarViewType">{{ 'gnsgappApp.CalendarViewType.' + calendarViewType | translate }}</option>
+            }
+          </select>
+          @if (viewTypeRef.invalid && (viewTypeRef.dirty || viewTypeRef.touched)) {
+            <div>
+              @if (editForm.get('viewType')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_isDefault" jhiTranslate="gnsgappApp.calendarViewSetting.isDefault">Is Default</label>
+          <input type="checkbox" class="form-check" name="isDefault" id="field_isDefault" data-cy="isDefault" formControlName="isDefault" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showProgramBookings" jhiTranslate="gnsgappApp.calendarViewSetting.showProgramBookings"
+            >Show Program Bookings</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showProgramBookings"
+            id="field_showProgramBookings"
+            data-cy="showProgramBookings"
+            formControlName="showProgramBookings"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showAnandKarajBookings" jhiTranslate="gnsgappApp.calendarViewSetting.showAnandKarajBookings"
+            >Show Anand Karaj Bookings</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showAnandKarajBookings"
+            id="field_showAnandKarajBookings"
+            data-cy="showAnandKarajBookings"
+            formControlName="showAnandKarajBookings"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showRosterDuties" jhiTranslate="gnsgappApp.calendarViewSetting.showRosterDuties"
+            >Show Roster Duties</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showRosterDuties"
+            id="field_showRosterDuties"
+            data-cy="showRosterDuties"
+            formControlName="showRosterDuties"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showVolunteerDuties" jhiTranslate="gnsgappApp.calendarViewSetting.showVolunteerDuties"
+            >Show Volunteer Duties</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showVolunteerDuties"
+            id="field_showVolunteerDuties"
+            data-cy="showVolunteerDuties"
+            formControlName="showVolunteerDuties"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showPalkiDispatch" jhiTranslate="gnsgappApp.calendarViewSetting.showPalkiDispatch"
+            >Show Palki Dispatch</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showPalkiDispatch"
+            id="field_showPalkiDispatch"
+            data-cy="showPalkiDispatch"
+            formControlName="showPalkiDispatch"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_showCancelledEvents" jhiTranslate="gnsgappApp.calendarViewSetting.showCancelledEvents"
+            >Show Cancelled Events</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="showCancelledEvents"
+            id="field_showCancelledEvents"
+            data-cy="showCancelledEvents"
+            formControlName="showCancelledEvents"
+          />
+        </div>
+
+        @let defaultStartHourRef = editForm.get('defaultStartHour')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_defaultStartHour" jhiTranslate="gnsgappApp.calendarViewSetting.defaultStartHour"
+            >Default Start Hour</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="defaultStartHour"
+            id="field_defaultStartHour"
+            data-cy="defaultStartHour"
+            formControlName="defaultStartHour"
+          />
+          @if (defaultStartHourRef.invalid && (defaultStartHourRef.dirty || defaultStartHourRef.touched)) {
+            <div>
+              @if (editForm.get('defaultStartHour')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              @if (editForm.get('defaultStartHour')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: '23' }"
+                  >This field cannot be more than 23.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('defaultStartHour')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let defaultEndHourRef = editForm.get('defaultEndHour')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_defaultEndHour" jhiTranslate="gnsgappApp.calendarViewSetting.defaultEndHour"
+            >Default End Hour</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="defaultEndHour"
+            id="field_defaultEndHour"
+            data-cy="defaultEndHour"
+            formControlName="defaultEndHour"
+          />
+          @if (defaultEndHourRef.invalid && (defaultEndHourRef.dirty || defaultEndHourRef.touched)) {
+            <div>
+              @if (editForm.get('defaultEndHour')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              @if (editForm.get('defaultEndHour')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: '23' }"
+                  >This field cannot be more than 23.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('defaultEndHour')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let slotDurationMinutesRef = editForm.get('slotDurationMinutes')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_slotDurationMinutes" jhiTranslate="gnsgappApp.calendarViewSetting.slotDurationMinutes"
+            >Slot Duration Minutes</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="slotDurationMinutes"
+            id="field_slotDurationMinutes"
+            data-cy="slotDurationMinutes"
+            formControlName="slotDurationMinutes"
+          />
+          @if (slotDurationMinutesRef.invalid && (slotDurationMinutesRef.dirty || slotDurationMinutesRef.touched)) {
+            <div>
+              @if (editForm.get('slotDurationMinutes')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '5' }"
+                  >This field should be at least 5.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('slotDurationMinutes')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let colorProgramBookingRef = editForm.get('colorProgramBooking')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_colorProgramBooking" jhiTranslate="gnsgappApp.calendarViewSetting.colorProgramBooking"
+            >Color Program Booking</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="colorProgramBooking"
+            id="field_colorProgramBooking"
+            data-cy="colorProgramBooking"
+            formControlName="colorProgramBooking"
+          />
+          @if (colorProgramBookingRef.invalid && (colorProgramBookingRef.dirty || colorProgramBookingRef.touched)) {
+            <div>
+              @if (editForm.get('colorProgramBooking')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                  >This field cannot be longer than 30 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let colorAnandKarajRef = editForm.get('colorAnandKaraj')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_colorAnandKaraj" jhiTranslate="gnsgappApp.calendarViewSetting.colorAnandKaraj"
+            >Color Anand Karaj</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="colorAnandKaraj"
+            id="field_colorAnandKaraj"
+            data-cy="colorAnandKaraj"
+            formControlName="colorAnandKaraj"
+          />
+          @if (colorAnandKarajRef.invalid && (colorAnandKarajRef.dirty || colorAnandKarajRef.touched)) {
+            <div>
+              @if (editForm.get('colorAnandKaraj')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                  >This field cannot be longer than 30 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let colorRosterDutyRef = editForm.get('colorRosterDuty')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_colorRosterDuty" jhiTranslate="gnsgappApp.calendarViewSetting.colorRosterDuty"
+            >Color Roster Duty</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="colorRosterDuty"
+            id="field_colorRosterDuty"
+            data-cy="colorRosterDuty"
+            formControlName="colorRosterDuty"
+          />
+          @if (colorRosterDutyRef.invalid && (colorRosterDutyRef.dirty || colorRosterDutyRef.touched)) {
+            <div>
+              @if (editForm.get('colorRosterDuty')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                  >This field cannot be longer than 30 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let colorVolunteerDutyRef = editForm.get('colorVolunteerDuty')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_colorVolunteerDuty" jhiTranslate="gnsgappApp.calendarViewSetting.colorVolunteerDuty"
+            >Color Volunteer Duty</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="colorVolunteerDuty"
+            id="field_colorVolunteerDuty"
+            data-cy="colorVolunteerDuty"
+            formControlName="colorVolunteerDuty"
+          />
+          @if (colorVolunteerDutyRef.invalid && (colorVolunteerDutyRef.dirty || colorVolunteerDutyRef.touched)) {
+            <div>
+              @if (editForm.get('colorVolunteerDuty')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                  >This field cannot be longer than 30 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let colorPalkiDispatchRef = editForm.get('colorPalkiDispatch')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_colorPalkiDispatch" jhiTranslate="gnsgappApp.calendarViewSetting.colorPalkiDispatch"
+            >Color Palki Dispatch</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="colorPalkiDispatch"
+            id="field_colorPalkiDispatch"
+            data-cy="colorPalkiDispatch"
+            formControlName="colorPalkiDispatch"
+          />
+          @if (colorPalkiDispatchRef.invalid && (colorPalkiDispatchRef.dirty || colorPalkiDispatchRef.touched)) {
+            <div>
+              @if (editForm.get('colorPalkiDispatch')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                  >This field cannot be longer than 30 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let createdByRef = editForm.get('createdBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.calendarViewSetting.createdBy">Created By</label>
+          <input type="text" class="form-control" name="createdBy" id="field_createdBy" data-cy="createdBy" formControlName="createdBy" />
+          @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+            <div>
+              @if (editForm.get('createdBy')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >This field cannot be longer than 100 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.calendarViewSetting.createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

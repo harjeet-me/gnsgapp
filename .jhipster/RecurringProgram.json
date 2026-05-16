@@ -1,0 +1,105 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054433"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "BookingCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "AKHAND_PATH,SEHAJ_PATH,SUKHMANI_SAHIB,SEHAJ_PATH_BHOG,FUNERAL,KIRTAN,KATHA,SPECIAL_DIWAN,OTHER"
+    },
+    {
+      "fieldName": "frequency",
+      "fieldType": "RecurrenceFrequency",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DAILY,WEEKLY,MONTHLY,YEARLY,CUSTOM"
+    },
+    {
+      "fieldName": "startDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "endDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "startTime",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "locationText",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "autoCreateBooking",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "nextRunDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "extraData",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RecurringProgram",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nameEnglish",
+      "otherEntityName": "programDefinition",
+      "relationshipName": "programDefinition",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "location",
+      "relationshipName": "location",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

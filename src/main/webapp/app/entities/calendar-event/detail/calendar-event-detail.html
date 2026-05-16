@@ -1,0 +1,139 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (calendarEvent(); as calendarEventRef) {
+      <div>
+        <h2 data-cy="calendarEventDetailsHeading"><span jhiTranslate="gnsgappApp.calendarEvent.detail.title">Calendar Event</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.eventType">Event Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'gnsgappApp.CalendarEventType.' + (calendarEventRef.eventType ?? 'null')">{{
+              {
+                null: '',
+                PROGRAM_BOOKING: 'PROGRAM_BOOKING',
+                ANAND_KARAJ: 'ANAND_KARAJ',
+                ROSTER_DUTY: 'ROSTER_DUTY',
+                VOLUNTEER_DUTY: 'VOLUNTEER_DUTY',
+                PALKI_DISPATCH: 'PALKI_DISPATCH',
+                RECURRING_PROGRAM: 'RECURRING_PROGRAM',
+                OTHER: 'OTHER',
+              }[calendarEventRef.eventType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.referenceType">Reference Type</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.referenceType }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.referenceNo">Reference No</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.referenceNo }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.title">Title</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.description">Description</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.startDateTime">Start Date Time</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.startDateTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.endDateTime">End Date Time</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.endDateTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.allDay">All Day</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.allDay }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.locationText">Location Text</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.locationText }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.status">Status</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.status }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.colorCode">Color Code</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.colorCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.displayOrder">Display Order</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.displayOrder }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.isPrivate">Is Private</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.isPrivate }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.visibleToPublic">Visible To Public</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.visibleToPublic }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.visibleToGranthi">Visible To Granthi</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.visibleToGranthi }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.extraData">Extra Data</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.extraData }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ calendarEventRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.booking">Booking</span></dt>
+          <dd>
+            @if (calendarEvent()!.booking) {
+              <div>
+                <a [routerLink]="['/booking', calendarEvent()!.booking?.id, 'view']">{{ calendarEventRef.booking?.referenceNo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.anandKarajBooking">Anand Karaj Booking</span></dt>
+          <dd>
+            @if (calendarEvent()!.anandKarajBooking) {
+              <div>
+                <a [routerLink]="['/anand-karaj-booking', calendarEvent()!.anandKarajBooking?.id, 'view']">{{
+                  calendarEventRef.anandKarajBooking?.referenceNo
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarEvent.rosterDuty">Roster Duty</span></dt>
+          <dd>
+            @if (calendarEvent()!.rosterDuty) {
+              <div>
+                <a [routerLink]="['/roster-duty', calendarEvent()!.rosterDuty?.id, 'view']">{{ calendarEventRef.rosterDuty?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/calendar-event', calendarEventRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

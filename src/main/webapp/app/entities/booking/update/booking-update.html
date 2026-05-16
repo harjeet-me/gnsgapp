@@ -1,0 +1,851 @@
+<div class="app-form-page app-booking-form-page">
+  <div class="app-form-card">
+    <div class="app-booking-editor-layout" [class.app-booking-editor-layout-with-pane]="hasDailyBookingsSelection()">
+      <form class="app-form app-booking-main-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+        <h2
+          class="app-form-header"
+          id="jhi-booking-heading"
+          data-cy="BookingCreateUpdateHeading"
+          jhiTranslate="gnsgappApp.booking.home.createOrEditLabel"
+        >
+          Create or edit a Booking
+        </h2>
+
+        <div class="app-form-body">
+          <jhi-alert-error />
+
+          @if (slotAvailabilityMessage()) {
+            <div class="alert alert-warning" role="alert">{{ slotAvailabilityMessage() }}</div>
+          }
+
+          @if (editForm.controls.id.value !== null) {
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+              <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+            </div>
+          }
+
+          <section class="app-form-section app-booking-compact-section">
+            <div class="app-booking-sheet-top">
+              <h3>SELECT Booking Date</h3>
+              <div class="app-booking-sheet-status">
+                <span>Duration {{ editForm.get('durationMinutes')?.value || 60 }} min</span>
+                <span>Status - {{ editForm.get('status')?.value || 'CONFIRMED' }}</span>
+              </div>
+            </div>
+
+            <div class="app-booking-inline-table">
+              @let bookingDateRef = editForm.get('bookingDate')!;
+              <div class="app-booking-cell app-booking-cell-date">
+                <label class="form-label" for="field_bookingDate" jhiTranslate="gnsgappApp.booking.bookingDate">Booking Date</label>
+                <div class="input-group">
+                  <input
+                    id="field_bookingDate"
+                    data-cy="bookingDate"
+                    type="text"
+                    class="form-control"
+                    name="bookingDate"
+                    ngbDatepicker
+                    #bookingDateDp="ngbDatepicker"
+                    formControlName="bookingDate"
+                  />
+                  <button type="button" class="btn btn-secondary" (click)="bookingDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+                </div>
+                @if (bookingDateRef.invalid && (bookingDateRef.dirty || bookingDateRef.touched)) {
+                  <div>
+                    @if (editForm.get('bookingDate')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              @let startTimeRef = editForm.get('startTime')!;
+              <div class="app-booking-cell app-booking-cell-time">
+                <label class="form-label" for="field_startTime" jhiTranslate="gnsgappApp.booking.startTime">Start Time</label>
+                <select id="field_startTime" data-cy="startTime" class="form-control" name="startTime" formControlName="startTime">
+                  @for (timeSlot of bookingTimeSlots; track timeSlot.hour) {
+                    <option [value]="timeSlotValue(timeSlot.hour)">{{ timeSlot.label }}</option>
+                  }
+                </select>
+                @if (startTimeRef.invalid && (startTimeRef.dirty || startTimeRef.touched)) {
+                  <div>
+                    @if (editForm.get('startTime')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              @let endTimeRef = editForm.get('endTime')!;
+              <div class="app-booking-cell app-booking-cell-time">
+                <label class="form-label" for="field_endTime" jhiTranslate="gnsgappApp.booking.endTime">End Time</label>
+                <select id="field_endTime" data-cy="endTime" class="form-control" name="endTime" formControlName="endTime">
+                  @for (timeSlot of bookingTimeSlots; track timeSlot.hour) {
+                    <option [value]="timeSlotValue(timeSlot.hour)">{{ timeSlot.label }}</option>
+                  }
+                </select>
+                @if (endTimeRef.invalid && (endTimeRef.dirty || endTimeRef.touched)) {
+                  <div>
+                    @if (editForm.get('endTime')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              @let locationRef = editForm.get('location')!;
+              <div class="app-booking-cell">
+                <label class="form-label" for="field_location" jhiTranslate="gnsgappApp.booking.location">Location</label>
+                <select
+                  class="form-control"
+                  id="field_location"
+                  data-cy="location"
+                  name="location"
+                  formControlName="location"
+                  [compareWith]="compareLocation"
+                >
+                  <option [ngValue]="null"></option>
+                  @for (locationOption of locationsSharedCollection(); track $index) {
+                    <option [ngValue]="locationOption">{{ locationOption.name }}</option>
+                  }
+                </select>
+                @if (locationRef.invalid && (locationRef.dirty || locationRef.touched)) {
+                  <div>
+                    @if (editForm.get('location')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="app-booking-cell">
+                <label class="form-label" for="field_programDefinition" jhiTranslate="gnsgappApp.booking.programDefinition"
+                  >Program Definition</label
+                >
+                <select
+                  class="form-control"
+                  id="field_programDefinition"
+                  data-cy="programDefinition"
+                  name="programDefinition"
+                  formControlName="programDefinition"
+                  [compareWith]="compareProgramDefinition"
+                >
+                  <option [ngValue]="null"></option>
+                  @for (programDefinitionOption of programDefinitionsSharedCollection(); track $index) {
+                    <option [ngValue]="programDefinitionOption">{{ programDefinitionOption.nameEnglish }}</option>
+                  }
+                </select>
+              </div>
+
+              @let categoryRef = editForm.get('category')!;
+              <div class="app-booking-cell">
+                <label class="form-label" for="field_category">Program Type</label>
+                <select class="form-control" name="category" formControlName="category" id="field_category" data-cy="category">
+                  <option [ngValue]="null">{{ 'gnsgappApp.BookingCategory.null' | translate }}</option>
+                  @for (bookingCategory of bookingCategoryValues; track $index) {
+                    <option [value]="bookingCategory">{{ 'gnsgappApp.BookingCategory.' + bookingCategory | translate }}</option>
+                  }
+                </select>
+                @if (categoryRef.invalid && (categoryRef.dirty || categoryRef.touched)) {
+                  <div>
+                    @if (editForm.get('category')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              @let contactPersonRef = editForm.get('contactPerson')!;
+              <div class="app-booking-cell">
+                <label class="form-label" for="field_contactPerson" jhiTranslate="gnsgappApp.booking.contactPerson">Contact Person</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="contactPerson"
+                  id="field_contactPerson"
+                  data-cy="contactPerson"
+                  formControlName="contactPerson"
+                />
+                @if (contactPersonRef.invalid && (contactPersonRef.dirty || contactPersonRef.touched)) {
+                  <div>
+                    @if (editForm.get('contactPerson')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                        >This field cannot be longer than 150 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let phoneRef = editForm.get('phone')!;
+              <div class="app-booking-cell app-booking-cell-phone">
+                <label class="form-label" for="field_phone" jhiTranslate="gnsgappApp.booking.phone">Phone</label>
+                <input type="text" class="form-control" name="phone" id="field_phone" data-cy="phone" formControlName="phone" />
+                @if (phoneRef.invalid && (phoneRef.dirty || phoneRef.touched)) {
+                  <div>
+                    @if (editForm.get('phone')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                        >This field cannot be longer than 30 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let descriptionRef = editForm.get('externalRefNo')!;
+              <div class="app-booking-cell app-booking-cell-description">
+                <label class="form-label" for="field_externalRefNo">Description</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="externalRefNo"
+                  id="field_externalRefNo"
+                  data-cy="externalRefNo"
+                  formControlName="externalRefNo"
+                />
+                @if (descriptionRef.invalid && (descriptionRef.dirty || descriptionRef.touched)) {
+                  <div>
+                    @if (editForm.get('externalRefNo')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                        >This field cannot be longer than 80 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Booking Details</h3>
+            <div class="app-form-grid">
+              @let hiddenReferenceNoRef = editForm.get('referenceNo')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_referenceNo" jhiTranslate="gnsgappApp.booking.referenceNo">Reference No</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="referenceNo"
+                  id="field_referenceNo"
+                  data-cy="referenceNo"
+                  formControlName="referenceNo"
+                />
+                @if (hiddenReferenceNoRef.invalid && (hiddenReferenceNoRef.dirty || hiddenReferenceNoRef.touched)) {
+                  <div>
+                    @if (editForm.get('referenceNo')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                    @if (editForm.get('referenceNo')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                        >This field cannot be longer than 80 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let externalRefNoRef = editForm.get('externalRefNo')!;
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_externalRefNo" jhiTranslate="gnsgappApp.booking.externalRefNo">External Ref No</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="externalRefNo"
+                  id="field_externalRefNo"
+                  data-cy="externalRefNo"
+                  formControlName="externalRefNo"
+                />
+                @if (externalRefNoRef.invalid && (externalRefNoRef.dirty || externalRefNoRef.touched)) {
+                  <div>
+                    @if (editForm.get('externalRefNo')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                        >This field cannot be longer than 80 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let titleRef = editForm.get('title')!;
+              <div class="mb-3 app-form-field app-form-field-wide">
+                <label class="form-label" for="field_title" jhiTranslate="gnsgappApp.booking.title">Title</label>
+                <input type="text" class="form-control" name="title" id="field_title" data-cy="title" formControlName="title" />
+                @if (titleRef.invalid && (titleRef.dirty || titleRef.touched)) {
+                  <div>
+                    @if (editForm.get('title')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                    @if (editForm.get('title')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '180' }"
+                        >This field cannot be longer than 180 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Requester & Contact</h3>
+            <div class="app-form-grid">
+              @let requesterNameRef = editForm.get('requesterName')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_requesterName" jhiTranslate="gnsgappApp.booking.requesterName">Requester Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="requesterName"
+                  id="field_requesterName"
+                  data-cy="requesterName"
+                  formControlName="requesterName"
+                />
+                @if (requesterNameRef.invalid && (requesterNameRef.dirty || requesterNameRef.touched)) {
+                  <div>
+                    @if (editForm.get('requesterName')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                    @if (editForm.get('requesterName')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                        >This field cannot be longer than 150 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let hiddenContactPersonRef = editForm.get('contactPerson')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_contactPerson" jhiTranslate="gnsgappApp.booking.contactPerson">Contact Person</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="contactPerson"
+                  id="field_contactPerson"
+                  data-cy="contactPerson"
+                  formControlName="contactPerson"
+                />
+                @if (hiddenContactPersonRef.invalid && (hiddenContactPersonRef.dirty || hiddenContactPersonRef.touched)) {
+                  <div>
+                    @if (editForm.get('contactPerson')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                        >This field cannot be longer than 150 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let hiddenPhoneRef = editForm.get('phone')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_phone" jhiTranslate="gnsgappApp.booking.phone">Phone</label>
+                <input type="text" class="form-control" name="phone" id="field_phone" data-cy="phone" formControlName="phone" />
+                @if (hiddenPhoneRef.invalid && (hiddenPhoneRef.dirty || hiddenPhoneRef.touched)) {
+                  <div>
+                    @if (editForm.get('phone')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                        >This field cannot be longer than 30 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let emailRef = editForm.get('email')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_email" jhiTranslate="gnsgappApp.booking.email">Email</label>
+                <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+                @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+                  <div>
+                    @if (editForm.get('email')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '120' }"
+                        >This field cannot be longer than 120 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Schedule & Status</h3>
+            <div class="app-form-grid">
+              @let durationMinutesRef = editForm.get('durationMinutes')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_durationMinutes" jhiTranslate="gnsgappApp.booking.durationMinutes"
+                  >Duration Minutes</label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  name="durationMinutes"
+                  id="field_durationMinutes"
+                  data-cy="durationMinutes"
+                  formControlName="durationMinutes"
+                />
+                @if (durationMinutesRef.invalid && (durationMinutesRef.dirty || durationMinutesRef.touched)) {
+                  <div>
+                    @if (editForm.get('durationMinutes')?.errors?.min) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                        >This field should be at least 0.</small
+                      >
+                    }
+                    <small
+                      class="form-text text-danger"
+                      [hidden]="!editForm.get('durationMinutes')?.errors?.number"
+                      jhiTranslate="entity.validation.number"
+                      >This field should be a number.</small
+                    >
+                  </div>
+                }
+              </div>
+
+              @let statusRef = editForm.get('status')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.booking.status">Status</label>
+                <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+                  <option [ngValue]="null">{{ 'gnsgappApp.BookingStatus.null' | translate }}</option>
+                  @for (bookingStatus of bookingStatusValues; track $index) {
+                    <option [value]="bookingStatus">{{ 'gnsgappApp.BookingStatus.' + bookingStatus | translate }}</option>
+                  }
+                </select>
+                @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                  <div>
+                    @if (editForm.get('status')?.errors?.required) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Address</h3>
+            <div class="app-form-grid">
+              @let locationTextRef = editForm.get('locationText')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_locationText" jhiTranslate="gnsgappApp.booking.locationText">Location Text</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="locationText"
+                  id="field_locationText"
+                  data-cy="locationText"
+                  formControlName="locationText"
+                />
+                @if (locationTextRef.invalid && (locationTextRef.dirty || locationTextRef.touched)) {
+                  <div>
+                    @if (editForm.get('locationText')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                        >This field cannot be longer than 255 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3 app-form-field app-form-field-wide">
+                <label class="form-label" for="field_address" jhiTranslate="gnsgappApp.booking.address">Address</label>
+                <textarea class="form-control" name="address" id="field_address" data-cy="address" formControlName="address"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Payment</h3>
+            <div class="app-form-grid">
+              @let amountRef = editForm.get('amount')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_amount" jhiTranslate="gnsgappApp.booking.amount">Amount</label>
+                <input type="number" class="form-control" name="amount" id="field_amount" data-cy="amount" formControlName="amount" />
+                @if (amountRef.invalid && (amountRef.dirty || amountRef.touched)) {
+                  <div>
+                    @if (editForm.get('amount')?.errors?.min) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                        >This field should be at least 0.</small
+                      >
+                    }
+                    <small
+                      class="form-text text-danger"
+                      [hidden]="!editForm.get('amount')?.errors?.number"
+                      jhiTranslate="entity.validation.number"
+                      >This field should be a number.</small
+                    >
+                  </div>
+                }
+              </div>
+
+              @let depositPaidRef = editForm.get('depositPaid')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_depositPaid" jhiTranslate="gnsgappApp.booking.depositPaid">Deposit Paid</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  name="depositPaid"
+                  id="field_depositPaid"
+                  data-cy="depositPaid"
+                  formControlName="depositPaid"
+                />
+                @if (depositPaidRef.invalid && (depositPaidRef.dirty || depositPaidRef.touched)) {
+                  <div>
+                    @if (editForm.get('depositPaid')?.errors?.min) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                        >This field should be at least 0.</small
+                      >
+                    }
+                    <small
+                      class="form-text text-danger"
+                      [hidden]="!editForm.get('depositPaid')?.errors?.number"
+                      jhiTranslate="entity.validation.number"
+                      >This field should be a number.</small
+                    >
+                  </div>
+                }
+              </div>
+
+              @let balanceDueRef = editForm.get('balanceDue')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_balanceDue" jhiTranslate="gnsgappApp.booking.balanceDue">Balance Due</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  name="balanceDue"
+                  id="field_balanceDue"
+                  data-cy="balanceDue"
+                  formControlName="balanceDue"
+                />
+                @if (balanceDueRef.invalid && (balanceDueRef.dirty || balanceDueRef.touched)) {
+                  <div>
+                    @if (editForm.get('balanceDue')?.errors?.min) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                        >This field should be at least 0.</small
+                      >
+                    }
+                    <small
+                      class="form-text text-danger"
+                      [hidden]="!editForm.get('balanceDue')?.errors?.number"
+                      jhiTranslate="entity.validation.number"
+                      >This field should be a number.</small
+                    >
+                  </div>
+                }
+              </div>
+
+              @let paymentStatusRef = editForm.get('paymentStatus')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_paymentStatus" jhiTranslate="gnsgappApp.booking.paymentStatus">Payment Status</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="paymentStatus"
+                  id="field_paymentStatus"
+                  data-cy="paymentStatus"
+                  formControlName="paymentStatus"
+                />
+                @if (paymentStatusRef.invalid && (paymentStatusRef.dirty || paymentStatusRef.touched)) {
+                  <div>
+                    @if (editForm.get('paymentStatus')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                        >This field cannot be longer than 50 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              @let receiptNoRef = editForm.get('receiptNo')!;
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_receiptNo" jhiTranslate="gnsgappApp.booking.receiptNo">Receipt No</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="receiptNo"
+                  id="field_receiptNo"
+                  data-cy="receiptNo"
+                  formControlName="receiptNo"
+                />
+                @if (receiptNoRef.invalid && (receiptNoRef.dirty || receiptNoRef.touched)) {
+                  <div>
+                    @if (editForm.get('receiptNo')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                        >This field cannot be longer than 80 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Instructions</h3>
+            <div class="app-form-grid">
+              @let sourceChannelRef = editForm.get('sourceChannel')!;
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_sourceChannel" jhiTranslate="gnsgappApp.booking.sourceChannel">Source Channel</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="sourceChannel"
+                  id="field_sourceChannel"
+                  data-cy="sourceChannel"
+                  formControlName="sourceChannel"
+                />
+                @if (sourceChannelRef.invalid && (sourceChannelRef.dirty || sourceChannelRef.touched)) {
+                  <div>
+                    @if (editForm.get('sourceChannel')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                        >This field cannot be longer than 80 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3 app-form-field app-form-field-wide">
+                <label class="form-label" for="field_specialInstructions" jhiTranslate="gnsgappApp.booking.specialInstructions"
+                  >Special Instructions</label
+                >
+                <textarea
+                  class="form-control"
+                  name="specialInstructions"
+                  id="field_specialInstructions"
+                  data-cy="specialInstructions"
+                  formControlName="specialInstructions"
+                ></textarea>
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_internalNotes" jhiTranslate="gnsgappApp.booking.internalNotes">Internal Notes</label>
+                <textarea
+                  class="form-control"
+                  name="internalNotes"
+                  id="field_internalNotes"
+                  data-cy="internalNotes"
+                  formControlName="internalNotes"
+                ></textarea>
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_confirmationText" jhiTranslate="gnsgappApp.booking.confirmationText"
+                  >Confirmation Text</label
+                >
+                <textarea
+                  class="form-control"
+                  name="confirmationText"
+                  id="field_confirmationText"
+                  data-cy="confirmationText"
+                  formControlName="confirmationText"
+                ></textarea>
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_extraData" jhiTranslate="gnsgappApp.booking.extraData">Extra Data</label>
+                <textarea
+                  class="form-control"
+                  name="extraData"
+                  id="field_extraData"
+                  data-cy="extraData"
+                  formControlName="extraData"
+                ></textarea>
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.booking.createdDate">Created Date</label>
+                <div class="d-flex">
+                  <input
+                    id="field_createdDate"
+                    data-cy="createdDate"
+                    type="datetime-local"
+                    class="form-control"
+                    name="createdDate"
+                    formControlName="createdDate"
+                    placeholder="YYYY-MM-DD HH:mm"
+                  />
+                </div>
+              </div>
+
+              @let createdByRef = editForm.get('createdBy')!;
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.booking.createdBy">Created By</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="createdBy"
+                  id="field_createdBy"
+                  data-cy="createdBy"
+                  formControlName="createdBy"
+                />
+                @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                  <div>
+                    @if (editForm.get('createdBy')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                        >This field cannot be longer than 100 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_lastModifiedDate" jhiTranslate="gnsgappApp.booking.lastModifiedDate"
+                  >Last Modified Date</label
+                >
+                <div class="d-flex">
+                  <input
+                    id="field_lastModifiedDate"
+                    data-cy="lastModifiedDate"
+                    type="datetime-local"
+                    class="form-control"
+                    name="lastModifiedDate"
+                    formControlName="lastModifiedDate"
+                    placeholder="YYYY-MM-DD HH:mm"
+                  />
+                </div>
+              </div>
+
+              @let lastModifiedByRef = editForm.get('lastModifiedBy')!;
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_lastModifiedBy" jhiTranslate="gnsgappApp.booking.lastModifiedBy"
+                  >Last Modified By</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="lastModifiedBy"
+                  id="field_lastModifiedBy"
+                  data-cy="lastModifiedBy"
+                  formControlName="lastModifiedBy"
+                />
+                @if (lastModifiedByRef.invalid && (lastModifiedByRef.dirty || lastModifiedByRef.touched)) {
+                  <div>
+                    @if (editForm.get('lastModifiedBy')?.errors?.maxlength) {
+                      <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                        >This field cannot be longer than 100 characters.</small
+                      >
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3 app-form-field app-form-hidden-field">
+                <label class="form-label" for="field_archived" jhiTranslate="gnsgappApp.booking.archived">Archived</label>
+                <input
+                  type="checkbox"
+                  class="form-check"
+                  name="archived"
+                  id="field_archived"
+                  data-cy="archived"
+                  formControlName="archived"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="app-form-section app-form-hidden-field">
+            <h3 class="app-form-section-title">Assignment</h3>
+            <div class="app-form-grid">
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_programDefinition" jhiTranslate="gnsgappApp.booking.programDefinition"
+                  >Program Definition</label
+                >
+                <select
+                  class="form-control"
+                  id="field_programDefinition"
+                  data-cy="programDefinition"
+                  name="programDefinition"
+                  formControlName="programDefinition"
+                  [compareWith]="compareProgramDefinition"
+                >
+                  <option [ngValue]="null"></option>
+                  @for (programDefinitionOption of programDefinitionsSharedCollection(); track $index) {
+                    <option [ngValue]="programDefinitionOption">{{ programDefinitionOption.nameEnglish }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="mb-3 app-form-field">
+                <label class="form-label" for="field_assignedGranthi" jhiTranslate="gnsgappApp.booking.assignedGranthi"
+                  >Assigned Granthi</label
+                >
+                <select
+                  class="form-control"
+                  id="field_assignedGranthi"
+                  data-cy="assignedGranthi"
+                  name="assignedGranthi"
+                  formControlName="assignedGranthi"
+                  [compareWith]="compareGranthiSingh"
+                >
+                  <option [ngValue]="null"></option>
+                  @for (granthiSinghOption of granthiSinghsSharedCollection(); track $index) {
+                    <option [ngValue]="granthiSinghOption">{{ granthiSinghOption.fullName }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="app-form-actions">
+          <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+          </button>
+
+          <button
+            type="submit"
+            id="save-entity"
+            data-cy="entityCreateSaveButton"
+            [disabled]="editForm.invalid || isSaving()"
+            class="btn btn-primary"
+          >
+            <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+          </button>
+        </div>
+      </form>
+
+      @if (hasDailyBookingsSelection()) {
+        <aside class="app-booking-day-pane" aria-label="Scheduled programs">
+          <div class="app-booking-day-pane-header">
+            <div>
+              <h3>Programs on This Date</h3>
+              <p>{{ dailyBookings().length }} at selected location</p>
+            </div>
+            <span class="app-booking-day-count">{{ dailyBookings().length }}</span>
+          </div>
+
+          @if (isLoadingDailyBookings()) {
+            <div class="app-booking-day-state">Loading programs...</div>
+          } @else if (dailyBookings().length === 0) {
+            <div class="app-booking-day-state">{{ dailyBookingsMessage() || 'No programs scheduled for this date.' }}</div>
+          } @else {
+            <div class="app-booking-day-list">
+              <div class="app-booking-day-row app-booking-day-row-head">
+                <span>Start</span>
+                <span>Program Type</span>
+                <span>Requester</span>
+                <span>Phone</span>
+              </div>
+              @for (scheduledBooking of dailyBookings(); track scheduledBooking.id) {
+                <article class="app-booking-day-item app-booking-day-row">
+                  <span class="app-booking-day-time">{{ formatBookingTime(scheduledBooking) }}</span>
+                  <span class="app-booking-day-title">
+                    @if (scheduledBooking.category) {
+                      {{ 'gnsgappApp.BookingCategory.' + scheduledBooking.category | translate }}
+                    } @else {
+                      {{ getBookingProgramName(scheduledBooking) }}
+                    }
+                  </span>
+                  <span>{{ scheduledBooking.requesterName || '-' }}</span>
+                  <span>{{ scheduledBooking.phone || '-' }}</span>
+                </article>
+              }
+            </div>
+          }
+        </aside>
+      }
+    </div>
+  </div>
+</div>

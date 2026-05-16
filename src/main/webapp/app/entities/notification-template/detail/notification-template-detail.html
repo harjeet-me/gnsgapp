@@ -1,0 +1,104 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (notificationTemplate(); as notificationTemplateRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="notificationTemplateDetailsHeading">
+            <span jhiTranslate="gnsgappApp.notificationTemplate.detail.title">Notification Template</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ notificationTemplateRef.templateCode }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.templateCode">Template Code</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.templateCode }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.templateName">Template Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.templateName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.channel">Channel</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.channel }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.notificationTemplate.subjectTemplate">Subject Template</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.subjectTemplate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.bodyTemplate">Body Template</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.bodyTemplate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.language">Language</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.language }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.active">Active</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.active }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.notificationTemplate.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ notificationTemplateRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ notificationTemplateRef.createdBy }}</span></strong
+              >
+              on <span>{{ notificationTemplateRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/notification-template', notificationTemplateRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

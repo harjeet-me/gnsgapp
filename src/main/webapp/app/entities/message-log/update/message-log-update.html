@@ -1,0 +1,255 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-message-log-heading"
+        data-cy="MessageLogCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.messageLog.home.createOrEditLabel"
+      >
+        Create or edit a Message Log
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let referenceTypeRef = editForm.get('referenceType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceType" jhiTranslate="gnsgappApp.messageLog.referenceType">Reference Type</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceType"
+                id="field_referenceType"
+                data-cy="referenceType"
+                formControlName="referenceType"
+              />
+              @if (referenceTypeRef.invalid && (referenceTypeRef.dirty || referenceTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceNoRef = editForm.get('referenceNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceNo" jhiTranslate="gnsgappApp.messageLog.referenceNo">Reference No</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceNo"
+                id="field_referenceNo"
+                data-cy="referenceNo"
+                formControlName="referenceNo"
+              />
+              @if (referenceNoRef.invalid && (referenceNoRef.dirty || referenceNoRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let channelRef = editForm.get('channel')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_channel" jhiTranslate="gnsgappApp.messageLog.channel">Channel</label>
+              <input type="text" class="form-control" name="channel" id="field_channel" data-cy="channel" formControlName="channel" />
+              @if (channelRef.invalid && (channelRef.dirty || channelRef.touched)) {
+                <div>
+                  @if (editForm.get('channel')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('channel')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                      >This field cannot be longer than 40 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let recipientNameRef = editForm.get('recipientName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_recipientName" jhiTranslate="gnsgappApp.messageLog.recipientName">Recipient Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="recipientName"
+                id="field_recipientName"
+                data-cy="recipientName"
+                formControlName="recipientName"
+              />
+              @if (recipientNameRef.invalid && (recipientNameRef.dirty || recipientNameRef.touched)) {
+                <div>
+                  @if (editForm.get('recipientName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let recipientAddressRef = editForm.get('recipientAddress')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_recipientAddress" jhiTranslate="gnsgappApp.messageLog.recipientAddress"
+                >Recipient Address</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="recipientAddress"
+                id="field_recipientAddress"
+                data-cy="recipientAddress"
+                formControlName="recipientAddress"
+              />
+              @if (recipientAddressRef.invalid && (recipientAddressRef.dirty || recipientAddressRef.touched)) {
+                <div>
+                  @if (editForm.get('recipientAddress')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '180' }"
+                      >This field cannot be longer than 180 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let subjectRef = editForm.get('subject')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_subject" jhiTranslate="gnsgappApp.messageLog.subject">Subject</label>
+              <input type="text" class="form-control" name="subject" id="field_subject" data-cy="subject" formControlName="subject" />
+              @if (subjectRef.invalid && (subjectRef.dirty || subjectRef.touched)) {
+                <div>
+                  @if (editForm.get('subject')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                      >This field cannot be longer than 255 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_message" jhiTranslate="gnsgappApp.messageLog.message">Message</label>
+              <textarea class="form-control" name="message" id="field_message" data-cy="message" formControlName="message"></textarea>
+            </div>
+
+            @let statusRef = editForm.get('status')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.messageLog.status">Status</label>
+              <input type="text" class="form-control" name="status" id="field_status" data-cy="status" formControlName="status" />
+              @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                <div>
+                  @if (editForm.get('status')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('status')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                      >This field cannot be longer than 40 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_sentAt" jhiTranslate="gnsgappApp.messageLog.sentAt">Sent At</label>
+              <div class="d-flex">
+                <input
+                  id="field_sentAt"
+                  data-cy="sentAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="sentAt"
+                  formControlName="sentAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_errorMessage" jhiTranslate="gnsgappApp.messageLog.errorMessage">Error Message</label>
+              <textarea
+                class="form-control"
+                name="errorMessage"
+                id="field_errorMessage"
+                data-cy="errorMessage"
+                formControlName="errorMessage"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.messageLog.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.messageLog.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

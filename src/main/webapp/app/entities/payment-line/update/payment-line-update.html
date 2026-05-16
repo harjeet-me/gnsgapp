@@ -1,0 +1,328 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-payment-line-heading"
+        data-cy="PaymentLineCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.paymentLine.home.createOrEditLabel"
+      >
+        Create or edit a Payment Line
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let lineTypeRef = editForm.get('lineType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_lineType" jhiTranslate="gnsgappApp.paymentLine.lineType">Line Type</label>
+              <select class="form-control" name="lineType" formControlName="lineType" id="field_lineType" data-cy="lineType">
+                <option [ngValue]="null">{{ 'gnsgappApp.PaymentLineType.null' | translate }}</option>
+                @for (paymentLineType of paymentLineTypeValues; track $index) {
+                  <option [value]="paymentLineType">{{ 'gnsgappApp.PaymentLineType.' + paymentLineType | translate }}</option>
+                }
+              </select>
+              @if (lineTypeRef.invalid && (lineTypeRef.dirty || lineTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('lineType')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let lineDateRef = editForm.get('lineDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_lineDate" jhiTranslate="gnsgappApp.paymentLine.lineDate">Line Date</label>
+              <div class="input-group">
+                <input
+                  id="field_lineDate"
+                  data-cy="lineDate"
+                  type="text"
+                  class="form-control"
+                  name="lineDate"
+                  ngbDatepicker
+                  #lineDateDp="ngbDatepicker"
+                  formControlName="lineDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="lineDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+              @if (lineDateRef.invalid && (lineDateRef.dirty || lineDateRef.touched)) {
+                <div>
+                  @if (editForm.get('lineDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let descriptionRef = editForm.get('description')!;
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_description" jhiTranslate="gnsgappApp.paymentLine.description">Description</label>
+              <input
+                type="text"
+                class="form-control"
+                name="description"
+                id="field_description"
+                data-cy="description"
+                formControlName="description"
+              />
+              @if (descriptionRef.invalid && (descriptionRef.dirty || descriptionRef.touched)) {
+                <div>
+                  @if (editForm.get('description')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                      >This field cannot be longer than 255 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let quantityRef = editForm.get('quantity')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_quantity" jhiTranslate="gnsgappApp.paymentLine.quantity">Quantity</label>
+              <input type="number" class="form-control" name="quantity" id="field_quantity" data-cy="quantity" formControlName="quantity" />
+              @if (quantityRef.invalid && (quantityRef.dirty || quantityRef.touched)) {
+                <div>
+                  @if (editForm.get('quantity')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('quantity')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let rateRef = editForm.get('rate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_rate" jhiTranslate="gnsgappApp.paymentLine.rate">Rate</label>
+              <input type="number" class="form-control" name="rate" id="field_rate" data-cy="rate" formControlName="rate" />
+              @if (rateRef.invalid && (rateRef.dirty || rateRef.touched)) {
+                <div>
+                  @if (editForm.get('rate')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('rate')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let amountRef = editForm.get('amount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_amount" jhiTranslate="gnsgappApp.paymentLine.amount">Amount</label>
+              <input type="number" class="form-control" name="amount" id="field_amount" data-cy="amount" formControlName="amount" />
+              @if (amountRef.invalid && (amountRef.dirty || amountRef.touched)) {
+                <div>
+                  @if (editForm.get('amount')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('amount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('amount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let taxAmountRef = editForm.get('taxAmount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_taxAmount" jhiTranslate="gnsgappApp.paymentLine.taxAmount">Tax Amount</label>
+              <input
+                type="number"
+                class="form-control"
+                name="taxAmount"
+                id="field_taxAmount"
+                data-cy="taxAmount"
+                formControlName="taxAmount"
+              />
+              @if (taxAmountRef.invalid && (taxAmountRef.dirty || taxAmountRef.touched)) {
+                <div>
+                  @if (editForm.get('taxAmount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('taxAmount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let netAmountRef = editForm.get('netAmount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_netAmount" jhiTranslate="gnsgappApp.paymentLine.netAmount">Net Amount</label>
+              <input
+                type="number"
+                class="form-control"
+                name="netAmount"
+                id="field_netAmount"
+                data-cy="netAmount"
+                formControlName="netAmount"
+              />
+              @if (netAmountRef.invalid && (netAmountRef.dirty || netAmountRef.touched)) {
+                <div>
+                  @if (editForm.get('netAmount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('netAmount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_visibleToGranthi" jhiTranslate="gnsgappApp.paymentLine.visibleToGranthi"
+                >Visible To Granthi</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="visibleToGranthi"
+                id="field_visibleToGranthi"
+                data-cy="visibleToGranthi"
+                formControlName="visibleToGranthi"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.paymentLine.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Related Records</h3>
+          <div class="app-form-grid">
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_paymentBatch" jhiTranslate="gnsgappApp.paymentLine.paymentBatch">Payment Batch</label>
+              <select
+                class="form-control"
+                id="field_paymentBatch"
+                data-cy="paymentBatch"
+                name="paymentBatch"
+                formControlName="paymentBatch"
+                [compareWith]="comparePaymentBatch"
+              >
+                @if (!editForm.get('paymentBatch')!.value) {
+                  <option [ngValue]="null" selected></option>
+                }
+                @for (paymentBatchOption of paymentBatchesSharedCollection(); track $index) {
+                  <option [ngValue]="paymentBatchOption">{{ paymentBatchOption.batchNo }}</option>
+                }
+              </select>
+            </div>
+            @if (
+              editForm.get(['paymentBatch'])!.invalid && (editForm.get(['paymentBatch'])!.dirty || editForm.get(['paymentBatch'])!.touched)
+            ) {
+              <div>
+                @if (editForm.get(['paymentBatch'])?.errors?.required) {
+                  <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                }
+              </div>
+            }
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_granthi" jhiTranslate="gnsgappApp.paymentLine.granthi">Granthi</label>
+              <select
+                class="form-control"
+                id="field_granthi"
+                data-cy="granthi"
+                name="granthi"
+                formControlName="granthi"
+                [compareWith]="compareGranthiSingh"
+              >
+                @if (!editForm.get('granthi')!.value) {
+                  <option [ngValue]="null" selected></option>
+                }
+                @for (granthiSinghOption of granthiSinghsSharedCollection(); track $index) {
+                  <option [ngValue]="granthiSinghOption">{{ granthiSinghOption.fullName }}</option>
+                }
+              </select>
+            </div>
+            @if (editForm.get(['granthi'])!.invalid && (editForm.get(['granthi'])!.dirty || editForm.get(['granthi'])!.touched)) {
+              <div>
+                @if (editForm.get(['granthi'])?.errors?.required) {
+                  <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                }
+              </div>
+            }
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_rosterDuty" jhiTranslate="gnsgappApp.paymentLine.rosterDuty">Roster Duty</label>
+              <select
+                class="form-control"
+                id="field_rosterDuty"
+                data-cy="rosterDuty"
+                name="rosterDuty"
+                formControlName="rosterDuty"
+                [compareWith]="compareRosterDuty"
+              >
+                <option [ngValue]="null"></option>
+                @for (rosterDutyOption of rosterDutiesSharedCollection(); track $index) {
+                  <option [ngValue]="rosterDutyOption">{{ rosterDutyOption.id }}</option>
+                }
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

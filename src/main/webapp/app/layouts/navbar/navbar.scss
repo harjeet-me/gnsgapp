@@ -1,0 +1,133 @@
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+
+/* ==========================================================================
+Navbar
+========================================================================== */
+
+.navbar-version {
+  font-size: 0.65em;
+  color: $navbar-dark-color;
+}
+
+.profile-image {
+  height: 1.75em;
+  width: 1.75em;
+}
+
+.navbar {
+  padding: 0.2rem 1rem;
+
+  a.nav-link {
+    font-weight: 400;
+  }
+}
+
+.entity-root-menu {
+  --entity-primary: #0b5ed7;
+  --entity-primary-dark: #084298;
+  --entity-primary-soft: #e7f1ff;
+  --entity-accent: #ffc107;
+  --entity-accent-soft: #fff4cc;
+  --entity-border: #d9e2f2;
+  --entity-text: #1f2937;
+  --entity-muted: #6b7280;
+}
+
+.entity-root-toggle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  font-weight: 700 !important;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+}
+
+.entity-root-menu.show .entity-root-toggle,
+.entity-root-toggle:hover {
+  color: #fff;
+  background-color: rgba(255, 193, 7, 0.16);
+}
+
+.entity-root-panel {
+  width: min(300px, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 0.45rem;
+  border: 1px solid var(--entity-border);
+  border-radius: 0.35rem;
+  border-top: 4px solid var(--entity-accent);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.16);
+}
+
+.entity-root-panel-title {
+  margin: 0 0 0.35rem;
+  padding: 0.55rem 0.65rem;
+  list-style: none;
+  color: #fff;
+  background-color: var(--entity-primary-dark);
+  border-radius: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.entity-root-panel li {
+  list-style: none;
+}
+
+.entity-future-panel {
+  width: min(260px, calc(100vw - 2rem));
+}
+
+.entity-future-panel .entity-root-panel-title {
+  background-color: var(--entity-primary);
+}
+
+.entity-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  margin: 0.1rem 0;
+  padding: 0.45rem 0.55rem;
+  color: var(--entity-text);
+  border-left: 3px solid transparent;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.entity-menu-link:hover,
+.entity-menu-link.active {
+  color: var(--entity-primary-dark);
+  background-color: var(--entity-primary-soft);
+  border-left-color: var(--entity-accent);
+}
+
+@media screen and (max-width: 767.98px) {
+  .entity-root-panel {
+    width: 100%;
+    max-height: calc(100vh - 4rem);
+  }
+
+  .entity-root-toggle span {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+Logo styles
+========================================================================== */
+.logo-img {
+  height: 45px;
+  width: 45px;
+  display: inline-block;
+  vertical-align: middle;
+  background: url('/content/images/logo-jhipster.png') no-repeat center center;
+  background-size: contain;
+}

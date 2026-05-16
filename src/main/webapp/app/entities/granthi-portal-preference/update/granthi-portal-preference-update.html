@@ -1,0 +1,174 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-granthi-portal-preference-heading"
+        data-cy="GranthiPortalPreferenceCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.granthiPortalPreference.home.createOrEditLabel"
+      >
+        Create or edit a Granthi Portal Preference
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let loginEmailRef = editForm.get('loginEmail')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_loginEmail" jhiTranslate="gnsgappApp.granthiPortalPreference.loginEmail"
+                >Login Email</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="loginEmail"
+                id="field_loginEmail"
+                data-cy="loginEmail"
+                formControlName="loginEmail"
+              />
+              @if (loginEmailRef.invalid && (loginEmailRef.dirty || loginEmailRef.touched)) {
+                <div>
+                  @if (editForm.get('loginEmail')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '120' }"
+                      >This field cannot be longer than 120 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label
+                class="form-label"
+                for="field_allowEmailNotification"
+                jhiTranslate="gnsgappApp.granthiPortalPreference.allowEmailNotification"
+                >Allow Email Notification</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="allowEmailNotification"
+                id="field_allowEmailNotification"
+                data-cy="allowEmailNotification"
+                formControlName="allowEmailNotification"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label
+                class="form-label"
+                for="field_allowSmsNotification"
+                jhiTranslate="gnsgappApp.granthiPortalPreference.allowSmsNotification"
+                >Allow Sms Notification</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="allowSmsNotification"
+                id="field_allowSmsNotification"
+                data-cy="allowSmsNotification"
+                formControlName="allowSmsNotification"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label
+                class="form-label"
+                for="field_allowWhatsappNotification"
+                jhiTranslate="gnsgappApp.granthiPortalPreference.allowWhatsappNotification"
+                >Allow Whatsapp Notification</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="allowWhatsappNotification"
+                id="field_allowWhatsappNotification"
+                data-cy="allowWhatsappNotification"
+                formControlName="allowWhatsappNotification"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label
+                class="form-label"
+                for="field_showUpcomingPayments"
+                jhiTranslate="gnsgappApp.granthiPortalPreference.showUpcomingPayments"
+                >Show Upcoming Payments</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="showUpcomingPayments"
+                id="field_showUpcomingPayments"
+                data-cy="showUpcomingPayments"
+                formControlName="showUpcomingPayments"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.granthiPortalPreference.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Related Records</h3>
+          <div class="app-form-grid">
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_granthi" jhiTranslate="gnsgappApp.granthiPortalPreference.granthi">Granthi</label>
+              <select
+                class="form-control"
+                id="field_granthi"
+                data-cy="granthi"
+                name="granthi"
+                formControlName="granthi"
+                [compareWith]="compareGranthiSingh"
+              >
+                @if (!editForm.get('granthi')!.value) {
+                  <option [ngValue]="null" selected></option>
+                }
+                @for (granthiSinghOption of granthiSinghsSharedCollection(); track $index) {
+                  <option [ngValue]="granthiSinghOption">{{ granthiSinghOption.fullName }}</option>
+                }
+              </select>
+            </div>
+            @if (editForm.get(['granthi'])!.invalid && (editForm.get(['granthi'])!.dirty || editForm.get(['granthi'])!.touched)) {
+              <div>
+                @if (editForm.get(['granthi'])?.errors?.required) {
+                  <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

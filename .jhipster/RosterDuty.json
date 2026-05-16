@@ -1,0 +1,151 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054423"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dutyDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "startTime",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dutyName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "dutyCategory",
+      "fieldType": "BookingCategory",
+      "fieldValues": "AKHAND_PATH,SEHAJ_PATH,SUKHMANI_SAHIB,SEHAJ_PATH_BHOG,FUNERAL,KIRTAN,KATHA,SPECIAL_DIWAN,OTHER"
+    },
+    {
+      "fieldName": "locationText",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "DutyStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,ASSIGNED,ACCEPTED,DECLINED,COMPLETED,ABSENT,CANCELLED"
+    },
+    {
+      "fieldName": "attendanceStatus",
+      "fieldType": "AttendanceStatus",
+      "fieldValues": "NOT_MARKED,PRESENT,LATE,ABSENT,EXCUSED,COMPLETED"
+    },
+    {
+      "fieldName": "assignedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "respondedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "declineReason",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "rateAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "calculatedAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "paymentEligible",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "paymentGenerated",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "completionNotes",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "extraData",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "archived",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RosterDuty",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "granthiSingh",
+      "relationshipName": "assignedGranthi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "referenceNo",
+      "otherEntityName": "booking",
+      "relationshipName": "booking",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "referenceNo",
+      "otherEntityName": "anandKarajBooking",
+      "relationshipName": "anandKarajBooking",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

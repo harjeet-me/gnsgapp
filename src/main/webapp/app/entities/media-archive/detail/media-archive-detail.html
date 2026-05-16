@@ -1,0 +1,135 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (mediaArchive(); as mediaArchiveRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="mediaArchiveDetailsHeading">
+            <span jhiTranslate="gnsgappApp.mediaArchive.detail.title">Media Archive</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ mediaArchiveRef.title }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.title">Title</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.title }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.mediaArchive.uploadableMediaType">Uploadable Media Type</span></span
+              >
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.UploadableMediaType.' + (mediaArchiveRef.uploadableMediaType ?? 'null')">{{
+                  {
+                    null: '',
+                    PHOTO: 'PHOTO',
+                    VIDEO: 'VIDEO',
+                    AUDIO: 'AUDIO',
+                    POSTER: 'POSTER',
+                    PDF: 'PDF',
+                    DOCUMENT: 'DOCUMENT',
+                    OTHER: 'OTHER',
+                  }[mediaArchiveRef.uploadableMediaType ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.mediaDate">Media Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.mediaDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.fileUrl">File Url</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.fileUrl }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.thumbnailUrl">Thumbnail Url</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.thumbnailUrl }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.mediaArchive.speakerOrJathaName">Speaker Or Jatha Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.speakerOrJathaName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.description">Description</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.description }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.tags">Tags</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.tags }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.mediaArchive.published">Published</span></span>
+              <span class="app-detail-value">
+                <span>{{ mediaArchiveRef.published }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ mediaArchiveRef.createdBy }}</span></strong
+              >
+              on <span>{{ mediaArchiveRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/media-archive', mediaArchiveRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

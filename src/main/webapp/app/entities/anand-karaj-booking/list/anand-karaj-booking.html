@@ -1,0 +1,429 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="AnandKarajBookingHeading">
+      <span jhiTranslate="gnsgappApp.anandKarajBooking.home.title">Anand Karaj Bookings</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.anandKarajBooking.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-anand-karaj-booking"
+        [routerLink]="['/anand-karaj-booking/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.anandKarajBooking.home.createLabel">Create a new Anand Karaj Booking</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (anandKarajBookings().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.anandKarajBooking.home.notFound">No Anand Karaj Bookings found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="externalRefNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.externalRefNo">External Ref No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anandKarajDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.anandKarajDate">Anand Karaj Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.startTime">Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endTime" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.endTime">End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="durationMinutes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.durationMinutes">Duration Minutes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contactPerson">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.contactPerson">Contact Person</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locationText">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.locationText">Location Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="groomName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.groomName">Groom Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="groomFatherName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.groomFatherName">Groom Father Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="groomMotherName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.groomMotherName">Groom Mother Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="groomAddress" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.groomAddress">Groom Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="brideName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.brideName">Bride Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="brideFatherName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.brideFatherName">Bride Father Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="brideMotherName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.brideMotherName">Bride Mother Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="brideAddress" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.brideAddress">Bride Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="amount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.amount">Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="depositPaid" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.depositPaid">Deposit Paid</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="balanceDue" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.balanceDue">Balance Due</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentStatus">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.paymentStatus">Payment Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="receiptNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.receiptNo">Receipt No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sourceChannel" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.sourceChannel">Source Channel</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="specialInstructions" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.specialInstructions">Special Instructions</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="internalNotes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.internalNotes">Internal Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="confirmationText" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.confirmationText">Confirmation Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extraData" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.extraData">Extra Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.lastModifiedDate">Last Modified Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.lastModifiedBy">Last Modified By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="archived" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.archived">Archived</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="location.name" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.location">Location</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="assignedGranthi.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.anandKarajBooking.assignedGranthi">Assigned Granthi</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (anandKarajBooking of anandKarajBookings(); track trackId(anandKarajBooking)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/anand-karaj-booking', anandKarajBooking.id, 'view']">{{ anandKarajBooking.id }}</a>
+              </td>
+              <td>{{ anandKarajBooking.referenceNo }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.externalRefNo }}</td>
+              <td>{{ anandKarajBooking.title }}</td>
+              <td>{{ anandKarajBooking.anandKarajDate | formatMediumDate }}</td>
+              <td>{{ anandKarajBooking.startTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.endTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.durationMinutes }}</td>
+              <td [jhiTranslate]="'gnsgappApp.BookingStatus.' + (anandKarajBooking.status ?? 'null')">
+                {{
+                  { null: '', DRAFT: 'DRAFT', PENDING: 'PENDING', CONFIRMED: 'CONFIRMED', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+                    anandKarajBooking.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ anandKarajBooking.contactPerson }}</td>
+              <td>{{ anandKarajBooking.phone }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.email }}</td>
+              <td>{{ anandKarajBooking.locationText }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.address }}</td>
+              <td>{{ anandKarajBooking.groomName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.groomFatherName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.groomMotherName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.groomAddress }}</td>
+              <td>{{ anandKarajBooking.brideName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.brideFatherName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.brideMotherName }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.brideAddress }}</td>
+              <td>{{ anandKarajBooking.amount }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.depositPaid }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.balanceDue }}</td>
+              <td>{{ anandKarajBooking.paymentStatus }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.receiptNo }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.sourceChannel }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.specialInstructions }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.internalNotes }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.confirmationText }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.extraData }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.createdBy }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.lastModifiedBy }}</td>
+              <td class="app-secondary-field">{{ anandKarajBooking.archived }}</td>
+              <td class="app-secondary-field">
+                @if (anandKarajBooking.location) {
+                  <div>
+                    <a [routerLink]="['/location', anandKarajBooking.location.id, 'view']">{{ anandKarajBooking.location.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (anandKarajBooking.assignedGranthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', anandKarajBooking.assignedGranthi.id, 'view']">{{
+                      anandKarajBooking.assignedGranthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a
+                    [routerLink]="['/anand-karaj-booking', anandKarajBooking.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/anand-karaj-booking', anandKarajBooking.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(anandKarajBooking)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (anandKarajBookings().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

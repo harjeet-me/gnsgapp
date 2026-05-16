@@ -1,0 +1,220 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (booking(); as bookingRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="bookingDetailsHeading">
+            <span jhiTranslate="gnsgappApp.booking.detail.title">Booking</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ bookingRef.referenceNo }} - {{ bookingRef.title }}</div>
+        </div>
+
+        <span class="app-detail-status" [jhiTranslate]="'gnsgappApp.BookingStatus.' + (bookingRef.status ?? 'null')">{{
+          { null: '', DRAFT: 'DRAFT', PENDING: 'PENDING', CONFIRMED: 'CONFIRMED', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+            bookingRef.status ?? 'null'
+          ]
+        }}</span>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Booking Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.referenceNo">Reference No</span>
+              <span class="app-detail-value">{{ bookingRef.referenceNo }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.category">Category</span>
+              <span class="app-detail-value" [jhiTranslate]="'gnsgappApp.BookingCategory.' + (bookingRef.category ?? 'null')">{{
+                {
+                  null: '',
+                  AKHAND_PATH: 'AKHAND_PATH',
+                  SEHAJ_PATH: 'SEHAJ_PATH',
+                  SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                  SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                  FUNERAL: 'FUNERAL',
+                  KIRTAN: 'KIRTAN',
+                  KATHA: 'KATHA',
+                  SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                  OTHER: 'OTHER',
+                }[bookingRef.category ?? 'null']
+              }}</span>
+            </div>
+
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.title">Title</span>
+              <span class="app-detail-value">{{ bookingRef.title }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Requester & Contact</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.requesterName">Requester Name</span>
+              <span class="app-detail-value">{{ bookingRef.requesterName }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.contactPerson">Contact Person</span>
+              <span class="app-detail-value">{{ bookingRef.contactPerson }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.phone">Phone</span>
+              <span class="app-detail-value">{{ bookingRef.phone }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.email">Email</span>
+              <span class="app-detail-value">{{ bookingRef.email }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Schedule & Location</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.bookingDate">Booking Date</span>
+              <span class="app-detail-value">{{ bookingRef.bookingDate | formatMediumDate }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.startTime">Start Time</span>
+              <span class="app-detail-value">{{ bookingRef.startTime | formatMediumDatetime }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.endTime">End Time</span>
+              <span class="app-detail-value">{{ bookingRef.endTime | formatMediumDatetime }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.durationMinutes">Duration Minutes</span>
+              <span class="app-detail-value">{{ bookingRef.durationMinutes }}</span>
+            </div>
+
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.locationText">Location Text</span>
+              <span class="app-detail-value">{{ bookingRef.locationText }}</span>
+            </div>
+
+            <div class="app-detail-field app-detail-field-full">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.address">Address</span>
+              <span class="app-detail-value">{{ bookingRef.address }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Payment</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.amount">Amount</span>
+              <span class="app-detail-value">{{ bookingRef.amount }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.depositPaid">Deposit Paid</span>
+              <span class="app-detail-value">{{ bookingRef.depositPaid }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.balanceDue">Balance Due</span>
+              <span class="app-detail-value">{{ bookingRef.balanceDue }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.paymentStatus">Payment Status</span>
+              <span class="app-detail-value">{{ bookingRef.paymentStatus }}</span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.receiptNo">Receipt No</span>
+              <span class="app-detail-value">{{ bookingRef.receiptNo }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Instructions</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field app-detail-field-full">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.specialInstructions">Special Instructions</span>
+              <span class="app-detail-value">{{ bookingRef.specialInstructions }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.programDefinition">Program Definition</span>
+              <span class="app-detail-value">
+                @if (bookingRef.programDefinition) {
+                  <a [routerLink]="['/program-definition', bookingRef.programDefinition.id, 'view']">{{
+                    bookingRef.programDefinition.nameEnglish
+                  }}</a>
+                }
+              </span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.location">Location</span>
+              <span class="app-detail-value">
+                @if (bookingRef.location) {
+                  <a [routerLink]="['/location', bookingRef.location.id, 'view']">{{ bookingRef.location.name }}</a>
+                }
+              </span>
+            </div>
+
+            <div class="app-detail-field">
+              <span class="app-detail-label" jhiTranslate="gnsgappApp.booking.assignedGranthi">Assigned Granthi</span>
+              <span class="app-detail-value">
+                @if (bookingRef.assignedGranthi) {
+                  <a [routerLink]="['/granthi-singh', bookingRef.assignedGranthi.id, 'view']">{{ bookingRef.assignedGranthi.fullName }}</a>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by <strong>{{ bookingRef.createdBy || 'System' }}</strong> on
+              {{ bookingRef.createdDate | formatMediumDatetime }}</span
+            >
+            <span
+              >Updated by <strong>{{ bookingRef.lastModifiedBy || 'System' }}</strong> on
+              {{ bookingRef.lastModifiedDate | formatMediumDatetime }}</span
+            >
+            <span
+              >Archived: <strong>{{ bookingRef.archived ? 'Yes' : 'No' }}</strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/booking', bookingRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

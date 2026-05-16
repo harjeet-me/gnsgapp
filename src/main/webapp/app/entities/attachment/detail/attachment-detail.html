@@ -1,0 +1,90 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (attachment(); as attachmentRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="attachmentDetailsHeading">
+            <span jhiTranslate="gnsgappApp.attachment.detail.title">Attachment</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ attachmentRef.fileName }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.fileName">File Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.fileName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.fileType">File Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.fileType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.fileUrl">File Url</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.fileUrl }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.fileSize">File Size</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.fileSize }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.uploadedAt">Uploaded At</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.uploadedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.uploadedBy">Uploaded By</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.uploadedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.attachment.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ attachmentRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/attachment', attachmentRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

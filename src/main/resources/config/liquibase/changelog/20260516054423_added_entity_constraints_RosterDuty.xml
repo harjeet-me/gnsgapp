@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RosterDuty.
+    -->
+    <changeSet id="20260516054423-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="assigned_granthi_id"
+                                 baseTableName="roster_duty"
+                                 constraintName="fk_roster_duty__assigned_granthi_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="granthi_singh"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="booking_id"
+                                 baseTableName="roster_duty"
+                                 constraintName="fk_roster_duty__booking_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="booking"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="anand_karaj_booking_id"
+                                 baseTableName="roster_duty"
+                                 constraintName="fk_roster_duty__anand_karaj_booking_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="anand_karaj_booking"
+                                 />
+    </changeSet>
+</databaseChangeLog>

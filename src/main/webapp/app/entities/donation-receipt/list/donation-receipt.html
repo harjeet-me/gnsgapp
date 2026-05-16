@@ -1,0 +1,257 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="DonationReceiptHeading">
+      <span jhiTranslate="gnsgappApp.donationReceipt.home.title">Donation Receipts</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.donationReceipt.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-donation-receipt"
+        [routerLink]="['/donation-receipt/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.donationReceipt.home.createLabel">Create a new Donation Receipt</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (donationReceipts().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.donationReceipt.home.notFound">No Donation Receipts found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="receiptNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.receiptNo">Receipt No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donorName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donorName">Donor Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donorPhone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donorPhone">Donor Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donorEmail" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donorEmail">Donor Email</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donorAddress" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donorAddress">Donor Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donationDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donationDate">Donation Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="amount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.amount">Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="donationCategory">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.donationCategory">Donation Category</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentMethod">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.paymentMethod">Payment Method</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceType" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.referenceType">Reference Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="receiptText" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.receiptText">Receipt Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="emailedAt" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.emailedAt">Emailed At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="issuedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.issuedBy">Issued By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.donationReceipt.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (donationReceipt of donationReceipts(); track trackId(donationReceipt)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/donation-receipt', donationReceipt.id, 'view']">{{ donationReceipt.id }}</a>
+              </td>
+              <td>{{ donationReceipt.receiptNo }}</td>
+              <td>{{ donationReceipt.donorName }}</td>
+              <td>{{ donationReceipt.donorPhone }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.donorEmail }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.donorAddress }}</td>
+              <td>{{ donationReceipt.donationDate | formatMediumDate }}</td>
+              <td>{{ donationReceipt.amount }}</td>
+              <td>{{ donationReceipt.donationCategory }}</td>
+              <td>{{ donationReceipt.paymentMethod }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.referenceType }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.referenceNo }}</td>
+              <td [jhiTranslate]="'gnsgappApp.DonationReceiptStatus.' + (donationReceipt.status ?? 'null')">
+                {{
+                  { null: '', DRAFT: 'DRAFT', ISSUED: 'ISSUED', EMAILED: 'EMAILED', CANCELLED: 'CANCELLED' }[
+                    donationReceipt.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td class="app-secondary-field">{{ donationReceipt.receiptText }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.emailedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.issuedBy }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.notes }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ donationReceipt.createdBy }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a
+                    [routerLink]="['/donation-receipt', donationReceipt.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/donation-receipt', donationReceipt.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(donationReceipt)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (donationReceipts().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

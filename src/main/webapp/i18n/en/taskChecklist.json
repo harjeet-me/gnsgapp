@@ -1,0 +1,36 @@
+{
+  "gnsgappApp": {
+    "taskChecklist": {
+      "home": {
+        "title": "Task Checklists",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Task Checklist",
+        "createOrEditLabel": "Create or edit a Task Checklist",
+        "notFound": "No Task Checklists found"
+      },
+      "created": "A new Task Checklist is created with identifier {{ param }}",
+      "updated": "A Task Checklist is updated with identifier {{ param }}",
+      "deleted": "A Task Checklist is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Task Checklist {{ id }}?"
+      },
+      "detail": {
+        "title": "Task Checklist"
+      },
+      "id": "ID",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "taskName": "Task Name",
+      "taskCategory": "Task Category",
+      "dueDate": "Due Date",
+      "dueTime": "Due Time",
+      "assignedTo": "Assigned To",
+      "status": "Status",
+      "completedAt": "Completed At",
+      "completedBy": "Completed By",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "createdBy": "Created By"
+    }
+  }
+}

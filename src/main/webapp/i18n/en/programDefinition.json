@@ -1,0 +1,30 @@
+{
+  "gnsgappApp": {
+    "programDefinition": {
+      "home": {
+        "title": "Program Definitions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Program Definition",
+        "createOrEditLabel": "Create or edit a Program Definition",
+        "notFound": "No Program Definitions found"
+      },
+      "created": "A new Program Definition is created with identifier {{ param }}",
+      "updated": "A Program Definition is updated with identifier {{ param }}",
+      "deleted": "A Program Definition is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Program Definition {{ id }}?"
+      },
+      "detail": {
+        "title": "Program Definition"
+      },
+      "id": "ID",
+      "category": "Category",
+      "nameEnglish": "Name English",
+      "namePunjabi": "Name Punjabi",
+      "defaultDurationMinutes": "Default Duration Minutes",
+      "defaultRate": "Default Rate",
+      "active": "Active",
+      "notes": "Notes"
+    }
+  }
+}

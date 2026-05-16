@@ -1,0 +1,15 @@
+export enum DutyStatus {
+  DRAFT = 'DRAFT',
+
+  ASSIGNED = 'ASSIGNED',
+
+  ACCEPTED = 'ACCEPTED',
+
+  DECLINED = 'DECLINED',
+
+  COMPLETED = 'COMPLETED',
+
+  ABSENT = 'ABSENT',
+
+  CANCELLED = 'CANCELLED',
+}

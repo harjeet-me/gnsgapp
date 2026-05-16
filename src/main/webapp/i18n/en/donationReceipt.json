@@ -1,0 +1,41 @@
+{
+  "gnsgappApp": {
+    "donationReceipt": {
+      "home": {
+        "title": "Donation Receipts",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Donation Receipt",
+        "createOrEditLabel": "Create or edit a Donation Receipt",
+        "notFound": "No Donation Receipts found"
+      },
+      "created": "A new Donation Receipt is created with identifier {{ param }}",
+      "updated": "A Donation Receipt is updated with identifier {{ param }}",
+      "deleted": "A Donation Receipt is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Donation Receipt {{ id }}?"
+      },
+      "detail": {
+        "title": "Donation Receipt"
+      },
+      "id": "ID",
+      "receiptNo": "Receipt No",
+      "donorName": "Donor Name",
+      "donorPhone": "Donor Phone",
+      "donorEmail": "Donor Email",
+      "donorAddress": "Donor Address",
+      "donationDate": "Donation Date",
+      "amount": "Amount",
+      "donationCategory": "Donation Category",
+      "paymentMethod": "Payment Method",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "status": "Status",
+      "receiptText": "Receipt Text",
+      "emailedAt": "Emailed At",
+      "issuedBy": "Issued By",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "createdBy": "Created By"
+    }
+  }
+}

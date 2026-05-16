@@ -1,0 +1,152 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (volunteerDuty(); as volunteerDutyRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="volunteerDutyDetailsHeading">
+            <span jhiTranslate="gnsgappApp.volunteerDuty.detail.title">Volunteer Duty</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ volunteerDutyRef.dutyDate | formatMediumDate }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.dutyDate">Duty Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.dutyDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.startTime">Start Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.startTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.endTime">End Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.endTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.volunteerName">Volunteer Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.volunteerName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.phone">Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.phone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.email">Email</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.email }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.dutyName">Duty Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.dutyName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.dutyArea">Duty Area</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.dutyArea }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.VolunteerStatus.' + (volunteerDutyRef.status ?? 'null')">{{
+                  {
+                    null: '',
+                    ASSIGNED: 'ASSIGNED',
+                    CONFIRMED: 'CONFIRMED',
+                    COMPLETED: 'COMPLETED',
+                    ABSENT: 'ABSENT',
+                    CANCELLED: 'CANCELLED',
+                  }[volunteerDutyRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ volunteerDutyRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.volunteerDuty.booking">Booking</span></span>
+              <span class="app-detail-value">
+                @if (volunteerDutyRef.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', volunteerDutyRef.booking.id, 'view']">{{ volunteerDutyRef.booking.referenceNo }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.volunteerDuty.anandKarajBooking">Anand Karaj Booking</span></span
+              >
+              <span class="app-detail-value">
+                @if (volunteerDutyRef.anandKarajBooking) {
+                  <div>
+                    <a [routerLink]="['/anand-karaj-booking', volunteerDutyRef.anandKarajBooking.id, 'view']">{{
+                      volunteerDutyRef.anandKarajBooking.referenceNo
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ volunteerDutyRef.createdBy }}</span></strong
+              >
+              on <span>{{ volunteerDutyRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/volunteer-duty', volunteerDutyRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

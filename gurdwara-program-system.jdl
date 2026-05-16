@@ -1,0 +1,857 @@
+// Generalized Gurdwara Program Booking, Roster & Payment System
+// Simplified JHipster JDL with fewer entities and fewer relationships
+
+
+// --------------------
+// ENUMS
+// --------------------
+
+enum RecordStatus {
+  ACTIVE,
+  INACTIVE,
+  ARCHIVED
+}
+
+enum CalendarViewType {
+  DAY,
+  WEEK,
+  MONTH,
+  AGENDA,
+  LIST
+}
+
+enum CalendarEventType {
+  PROGRAM_BOOKING,
+  ANAND_KARAJ,
+  ROSTER_DUTY,
+  VOLUNTEER_DUTY,
+  PALKI_DISPATCH,
+  RECURRING_PROGRAM,
+  OTHER
+}
+
+enum BookingStatus {
+  DRAFT,
+  PENDING,
+  CONFIRMED,
+  COMPLETED,
+  CANCELLED
+}
+
+enum DutyStatus {
+  DRAFT,
+  ASSIGNED,
+  ACCEPTED,
+  DECLINED,
+  COMPLETED,
+  ABSENT,
+  CANCELLED
+}
+
+enum PaymentStatus {
+  DRAFT,
+  UPCOMING,
+  APPROVED,
+  PAID,
+  CANCELLED
+}
+
+enum GranthiSinghType {
+  GRANTHI,
+  PATHI,
+  RAGI,
+  FAMILY_CONTACT,
+  OFFICE_STAFF,
+  VOLUNTEER,
+  OTHER
+}
+
+enum BookingCategory {
+  AKHAND_PATH,
+  SEHAJ_PATH,
+  SUKHMANI_SAHIB,
+  SEHAJ_PATH_BHOG,
+  FUNERAL,
+  KIRTAN,
+  KATHA,
+  SPECIAL_DIWAN,
+  OTHER
+}
+
+enum LocationCategory {
+  MAIN_HALL,
+  SIDE_HALL,
+  HOME,
+  FUNERAL_HOME,
+  OUTSIDE,
+  OTHER
+}
+
+enum PaymentLineType {
+  DUTY,
+  PROGRAM,
+  ANAND_KARAJ,
+  FUNERAL,
+  BONUS,
+  DEDUCTION,
+  ADJUSTMENT,
+  OTHER
+}
+
+enum AutomationStatus {
+  PENDING,
+  RUNNING,
+  SUCCESS,
+  FAILED,
+  SKIPPED,
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  NOT_MARKED,
+  PRESENT,
+  LATE,
+  ABSENT,
+  EXCUSED,
+  COMPLETED
+}
+
+enum ReportType {
+  DAILY_PROGRAMS,
+  DAILY_PROGRAM_LIST,
+  DAILY_DUTY_LIST,
+  WEEKLY_PROGRAMS,
+  WEEKLY_ROSTER,
+  MONTHLY_BOOKINGS,
+  MONTHLY_PROGRAM_LIST,
+  PAYMENT_SUMMARY,
+  GRANTHI_PERFORMANCE,
+  LOCATION_USAGE,
+  DECLINED_DUTIES,
+  CUSTOM
+}
+
+enum ExportFormat {
+  PDF,
+  EXCEL,
+  CSV,
+  PRINT,
+  JSON
+}
+
+enum DonationReceiptStatus {
+  DRAFT,
+  ISSUED,
+  EMAILED,
+  CANCELLED
+}
+
+enum RecurrenceFrequency {
+  DAILY,
+  WEEKLY,
+  MONTHLY,
+  YEARLY,
+  CUSTOM
+}
+
+enum TaskStatus {
+  PENDING,
+  IN_PROGRESS,
+  COMPLETED,
+  CANCELLED
+}
+
+enum VolunteerStatus {
+  ASSIGNED,
+  CONFIRMED,
+  COMPLETED,
+  ABSENT,
+  CANCELLED
+}
+
+enum UploadableMediaType {
+  PHOTO,
+  VIDEO,
+  AUDIO,
+  POSTER,
+  PDF,
+  DOCUMENT,
+  OTHER
+}
+
+enum AnnouncementStatus {
+  DRAFT,
+  SCHEDULED,
+  PUBLISHED,
+  ARCHIVED,
+  CANCELLED
+}
+
+enum PalkiDispatchStatus {
+  REQUESTED,
+  APPROVED,
+  DISPATCHED,
+  IN_TRANSIT,
+  DELIVERED,
+  RETURNED,
+  CANCELLED
+}
+
+// --------------------
+// GENERAL MASTER / LOOKUP
+// --------------------
+
+entity GranthiSingh {
+  granthiType GranthiSinghType required
+  employeeNo String unique maxlength(80)
+  fullName String required maxlength(150)
+  displayName String maxlength(100)
+  phone String maxlength(30)
+  email String maxlength(120)
+  emergencyContactName String maxlength(150)
+  emergencyContactPhone String maxlength(30)
+  address TextBlob
+  skills TextBlob
+  defaultHourlyRate BigDecimal min(0)
+  defaultProgramRate BigDecimal min(0)
+  paymentMethod String maxlength(80)
+  bankOrPaymentNote String maxlength(255)
+  notes TextBlob
+  status RecordStatus required
+  createdDate Instant
+  createdBy String maxlength(100)
+  lastModifiedDate Instant
+  lastModifiedBy String maxlength(100)
+}
+
+entity ProgramDefinition {
+  category BookingCategory required
+  nameEnglish String required maxlength(150)
+  namePunjabi String maxlength(150)
+  defaultDurationMinutes Integer
+  defaultRate BigDecimal min(0)
+  active Boolean
+  notes TextBlob
+}
+
+entity Location {
+  category LocationCategory required
+  name String required maxlength(150)
+  address TextBlob
+  active Boolean
+  notes TextBlob
+}
+
+// --------------------
+// ONE GENERAL BOOKING ENTITY
+// Handles Akhand Path, Sehaj Path, Sukhmani Sahib, Funeral, Kirtan, Katha, etc.
+// Anand Karaj is handled separately in AnandKarajBooking.
+// --------------------
+
+entity Booking {
+  referenceNo String required unique maxlength(80)
+  externalRefNo String maxlength(80)
+  category BookingCategory required
+  title String required maxlength(180)
+  requesterName String required maxlength(150)
+  contactPerson String maxlength(150)
+  phone String maxlength(30)
+  email String maxlength(120)
+
+  bookingDate LocalDate required
+  startTime ZonedDateTime required
+  endTime ZonedDateTime required
+  durationMinutes Integer min(0)
+  status BookingStatus required
+
+  locationText String maxlength(255)
+  address TextBlob
+
+
+  amount BigDecimal min(0)
+  depositPaid BigDecimal min(0)
+  balanceDue BigDecimal min(0)
+  paymentStatus String maxlength(50)
+  receiptNo String maxlength(80)
+  sourceChannel String maxlength(80)
+
+  specialInstructions TextBlob
+  internalNotes TextBlob
+  confirmationText TextBlob
+
+  // Flexible JSON/text for future fields without changing JDL every time
+  extraData TextBlob
+
+  createdDate Instant
+  createdBy String maxlength(100)
+  lastModifiedDate Instant
+  lastModifiedBy String maxlength(100)
+  archived Boolean
+}
+
+// --------------------
+// ANAND KARAJ BOOKING
+// Separate entity because it has unique groom/bride/family fields and confirmation letter needs.
+// --------------------
+
+entity AnandKarajBooking {
+  referenceNo String required unique maxlength(80)
+  externalRefNo String maxlength(80)
+  title String required maxlength(180)
+
+  anandKarajDate LocalDate required
+  startTime ZonedDateTime required
+  endTime ZonedDateTime required
+  durationMinutes Integer min(0)
+  status BookingStatus required
+
+  contactPerson String maxlength(150)
+  phone String maxlength(30)
+  email String maxlength(120)
+  locationText String maxlength(255)
+  address TextBlob
+
+  groomName String required maxlength(150)
+  groomFatherName String maxlength(150)
+  groomMotherName String maxlength(150)
+  groomAddress TextBlob
+
+  brideName String required maxlength(150)
+  brideFatherName String maxlength(150)
+  brideMotherName String maxlength(150)
+  brideAddress TextBlob
+
+  amount BigDecimal min(0)
+  depositPaid BigDecimal min(0)
+  balanceDue BigDecimal min(0)
+  paymentStatus String maxlength(50)
+  receiptNo String maxlength(80)
+  sourceChannel String maxlength(80)
+
+  specialInstructions TextBlob
+  internalNotes TextBlob
+  confirmationText TextBlob
+  extraData TextBlob
+
+  createdDate Instant
+  createdBy String maxlength(100)
+  lastModifiedDate Instant
+  lastModifiedBy String maxlength(100)
+  archived Boolean
+}
+
+// --------------------
+// DAILY ROSTER / DUTIES
+// One duty can optionally point to one booking.
+// --------------------
+
+entity RosterDuty {
+  dutyDate LocalDate required
+  startTime ZonedDateTime required
+  endTime ZonedDateTime required
+  dutyName String required maxlength(150)
+  dutyCategory BookingCategory
+  locationText String maxlength(255)
+  status DutyStatus required
+  attendanceStatus AttendanceStatus
+  assignedAt Instant
+  respondedAt Instant
+  declineReason String maxlength(255)
+  rateAmount BigDecimal min(0)
+  calculatedAmount BigDecimal min(0)
+  paymentEligible Boolean
+  paymentGenerated Boolean
+  notes TextBlob
+  completionNotes TextBlob
+  extraData TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+  lastModifiedDate Instant
+  lastModifiedBy String maxlength(100)
+  archived Boolean
+}
+
+// --------------------
+// WEEKLY / PERIOD PAYMENT
+// Payment header + payment lines.
+// --------------------
+
+entity PaymentBatch {
+  batchNo String required unique maxlength(80)
+  periodStartDate LocalDate required
+  periodEndDate LocalDate required
+  totalLines Integer min(0)
+  totalDuties Integer min(0)
+  totalAmount BigDecimal min(0)
+  status PaymentStatus required
+  approvedBy String maxlength(100)
+  approvedDate Instant
+  paidDate Instant
+  paymentMethod String maxlength(100)
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+  lastModifiedDate Instant
+  lastModifiedBy String maxlength(100)
+  archived Boolean
+}
+
+entity PaymentLine {
+  lineType PaymentLineType required
+  lineDate LocalDate required
+  description String maxlength(255)
+  quantity BigDecimal min(0)
+  rate BigDecimal min(0)
+  amount BigDecimal required min(0)
+  taxAmount BigDecimal min(0)
+  netAmount BigDecimal min(0)
+  visibleToGranthi Boolean
+  notes TextBlob
+}
+
+// --------------------
+// ATTENDANCE / CHECK-IN
+// Used for automated reporting: present, late, completed, absent.
+// --------------------
+
+entity DutyAttendance {
+  attendanceDate LocalDate required
+  checkInTime Instant
+  checkOutTime Instant
+  status AttendanceStatus required
+  markedBy String maxlength(100)
+  gpsLocation String maxlength(255)
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// AUTOMATION / REPORTING
+// Tracks automated jobs, report snapshots, and audit history.
+// --------------------
+
+entity AutomationJobLog {
+  jobName String required maxlength(150)
+  jobType String maxlength(80)
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  status AutomationStatus required
+  startedAt Instant
+  finishedAt Instant
+  recordsProcessed Integer min(0)
+  successCount Integer min(0)
+  failureCount Integer min(0)
+  errorMessage TextBlob
+  extraData TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+entity ReportSnapshot {
+  reportType ReportType required
+  reportName String required maxlength(150)
+  periodStartDate LocalDate
+  periodEndDate LocalDate
+  generatedFor String maxlength(100)
+  exportFormat ExportFormat
+  totalBookings Integer min(0)
+  totalDuties Integer min(0)
+  totalCompletedDuties Integer min(0)
+  totalDeclinedDuties Integer min(0)
+  totalAbsentDuties Integer min(0)
+  totalPaymentAmount BigDecimal min(0)
+  generatedAt Instant
+  generatedBy String maxlength(100)
+  reportData TextBlob
+  notes TextBlob
+}
+
+entity ProgramListReport {
+  reportName String required maxlength(150)
+  reportType ReportType required
+  periodStartDate LocalDate required
+  periodEndDate LocalDate required
+  generatedAt Instant
+  generatedBy String maxlength(100)
+  exportFormat ExportFormat
+
+  totalPrograms Integer min(0)
+  totalAnandKaraj Integer min(0)
+  totalFuneral Integer min(0)
+  totalAkhandPath Integer min(0)
+  totalSehajPath Integer min(0)
+
+  includedCategories String maxlength(500)
+  includedLocations String maxlength(500)
+  includedGranthis String maxlength(500)
+
+  printableText TextBlob
+  reportData TextBlob
+  notes TextBlob
+}
+
+entity AuditEvent {
+  entityName String required maxlength(120)
+  entityId String maxlength(80)
+  action String required maxlength(80)
+  oldValue TextBlob
+  newValue TextBlob
+  changedBy String maxlength(100)
+  changedAt Instant
+  ipAddress String maxlength(80)
+  userAgent String maxlength(255)
+}
+
+// --------------------
+// PATHI / GRANTHI PORTAL VIEW
+// This gives each Pathi Singh a simple app screen:
+// assigned duties, accepted/declined history, and upcoming payment view.
+// --------------------
+
+entity GranthiPortalPreference {
+  loginEmail String maxlength(120)
+  allowEmailNotification Boolean
+  allowSmsNotification Boolean
+  allowWhatsappNotification Boolean
+  showUpcomingPayments Boolean
+  notes TextBlob
+}
+
+// --------------------
+// DONATION RECEIPTS
+// For tax receipt / donation receipt automation.
+// --------------------
+
+entity DonationReceipt {
+  receiptNo String required unique maxlength(80)
+  donorName String required maxlength(150)
+  donorPhone String maxlength(30)
+  donorEmail String maxlength(120)
+  donorAddress TextBlob
+  donationDate LocalDate required
+  amount BigDecimal required min(0)
+  donationCategory String maxlength(100)
+  paymentMethod String maxlength(80)
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  status DonationReceiptStatus required
+  receiptText TextBlob
+  emailedAt Instant
+  issuedBy String maxlength(100)
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// RECURRING PROGRAMS
+// For weekly Sukhmani Sahib, monthly samagams, annual Gurpurab programs.
+// --------------------
+
+entity RecurringProgram {
+  name String required maxlength(150)
+  category BookingCategory required
+  frequency RecurrenceFrequency required
+  startDate LocalDate required
+  endDate LocalDate
+  startTime String maxlength(20)
+  endTime String maxlength(20)
+  locationText String maxlength(255)
+  autoCreateBooking Boolean
+  nextRunDate LocalDate
+  active Boolean
+  notes TextBlob
+  extraData TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// VOLUNTEER DUTIES
+// Langar seva, shoe seva, parking seva, security duty, cleaning, etc.
+// --------------------
+
+entity VolunteerDuty {
+  dutyDate LocalDate required
+  startTime ZonedDateTime
+  endTime ZonedDateTime
+  volunteerName String required maxlength(150)
+  phone String maxlength(30)
+  email String maxlength(120)
+  dutyName String required maxlength(150)
+  dutyArea String maxlength(150)
+  status VolunteerStatus required
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// NOTIFICATION TEMPLATES
+// Wedding confirmation, funeral confirmation, reminders, payment notices.
+// --------------------
+
+entity NotificationTemplate {
+  templateCode String required unique maxlength(80)
+  templateName String required maxlength(150)
+  channel String required maxlength(40)
+  subjectTemplate String maxlength(255)
+  bodyTemplate TextBlob required
+  language String maxlength(20)
+  active Boolean
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// TASK CHECKLIST
+// For Anand Karaj setup, hall setup, sound setup, langar preparation, cleanup.
+// --------------------
+
+entity TaskChecklist {
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  taskName String required maxlength(150)
+  taskCategory String maxlength(100)
+  dueDate LocalDate
+  dueTime String maxlength(20)
+  assignedTo String maxlength(150)
+  status TaskStatus required
+  completedAt Instant
+  completedBy String maxlength(100)
+  notes TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// MEDIA ARCHIVE
+// Photos, posters, Hukamnama PDFs, recorded kirtan/audio/video links.
+// --------------------
+
+entity MediaArchive {
+  title String required maxlength(180)
+  UploadableMediaType UploadableMediaType required
+  mediaDate LocalDate
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  fileUrl String maxlength(500)
+  thumbnailUrl String maxlength(500)
+  speakerOrJathaName String maxlength(150)
+  description TextBlob
+  tags String maxlength(500)
+  published Boolean
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// PALKI SAHIB DISPATCH
+// For home Akhand Path / Sehaj Path / Sukhmani Sahib programs.
+// Tracks dispatch, return, seva volunteers, transport and condition.
+// --------------------
+
+entity PalkiDispatch {
+  dispatchNo String required unique maxlength(80)
+  dispatchDate LocalDate required
+  pickupTime ZonedDateTime
+  returnTime ZonedDateTime
+
+  status PalkiDispatchStatus required
+
+  requesterName String maxlength(150)
+  phone String maxlength(30)
+  address TextBlob
+
+  transportType String maxlength(80)
+  vehicleNo String maxlength(80)
+  driverName String maxlength(150)
+  driverPhone String maxlength(30)
+
+  dispatchedBy String maxlength(100)
+  receivedBy String maxlength(100)
+  returnedReceivedBy String maxlength(100)
+
+  rumaleCount Integer min(0)
+  palkiItems TextBlob
+  dispatchCondition TextBlob
+  returnCondition TextBlob
+
+  securityDeposit BigDecimal min(0)
+  damageCharge BigDecimal min(0)
+
+  notes TextBlob
+  extraData TextBlob
+
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// ANNOUNCEMENTS
+// Daily Diwan announcements, WhatsApp broadcast, website/public notices.
+// --------------------
+
+entity Announcement {
+  title String required maxlength(180)
+  language String maxlength(20)
+  announcementDate LocalDate
+  publishAt Instant
+  expireAt Instant
+  channel String maxlength(120)
+  status AnnouncementStatus required
+  message TextBlob required
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+
+
+entity CalendarViewSetting {
+  viewName String required maxlength(150)
+  viewType CalendarViewType required
+  isDefault Boolean
+  showProgramBookings Boolean
+  showAnandKarajBookings Boolean
+  showRosterDuties Boolean
+  showVolunteerDuties Boolean
+  showPalkiDispatch Boolean
+  showCancelledEvents Boolean
+  defaultStartHour Integer min(0) max(23)
+  defaultEndHour Integer min(0) max(23)
+  slotDurationMinutes Integer min(5)
+  colorProgramBooking String maxlength(30)
+  colorAnandKaraj String maxlength(30)
+  colorRosterDuty String maxlength(30)
+  colorVolunteerDuty String maxlength(30)
+  colorPalkiDispatch String maxlength(30)
+  createdBy String maxlength(100)
+  createdDate Instant
+}
+
+entity CalendarEvent {
+  eventType CalendarEventType required
+  referenceType String required maxlength(80)
+  referenceNo String required maxlength(80)
+  title String required maxlength(180)
+  description TextBlob
+  startDateTime ZonedDateTime required
+  endDateTime ZonedDateTime required
+  allDay Boolean
+  locationText String maxlength(255)
+  status String maxlength(50)
+  colorCode String maxlength(30)
+  displayOrder Integer
+  isPrivate Boolean
+  visibleToPublic Boolean
+  visibleToGranthi Boolean
+  extraData TextBlob
+  createdDate Instant
+  lastModifiedDate Instant
+}
+
+// --------------------
+// GENERIC ATTACHMENTS
+// Attach wedding cards, IDs, receipts, funeral documents, posters, PDFs.
+// Uses referenceType/referenceNo to avoid too many relationships.
+// --------------------
+
+entity Attachment {
+  fileName String required maxlength(255)
+  fileType String maxlength(100)
+  fileUrl String required maxlength(500)
+  fileSize Long
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  uploadedAt Instant
+  uploadedBy String maxlength(100)
+  notes TextBlob
+}
+
+// --------------------
+// ACTIVITY LOG
+// Human-readable timeline for each booking/payment/duty.
+// --------------------
+
+entity ActivityLog {
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  activityType String required maxlength(100)
+  description TextBlob
+  performedBy String maxlength(100)
+  performedAt Instant
+  createdDate Instant
+}
+
+// --------------------
+// MESSAGE / NOTIFICATION LOG
+// Can be used for booking confirmation email/SMS/WhatsApp.
+// Uses generic reference fields to avoid too many relationships.
+// --------------------
+
+entity MessageLog {
+  referenceType String maxlength(80)
+  referenceNo String maxlength(80)
+  channel String required maxlength(40)
+  recipientName String maxlength(150)
+  recipientAddress String maxlength(180)
+  subject String maxlength(255)
+  message TextBlob
+  status String required maxlength(40)
+  sentAt Instant
+  errorMessage TextBlob
+  createdDate Instant
+  createdBy String maxlength(100)
+}
+
+// --------------------
+// FEW RELATIONSHIPS ONLY
+// --------------------
+
+relationship ManyToOne {
+  Booking{programDefinition(nameEnglish)} to ProgramDefinition
+  Booking{location(name)} to Location
+  Booking{assignedGranthi(fullName)} to GranthiSingh
+
+  AnandKarajBooking{location(name)} to Location
+  AnandKarajBooking{assignedGranthi(fullName)} to GranthiSingh
+
+  RosterDuty{assignedGranthi(fullName) required} to GranthiSingh
+  RosterDuty{booking(referenceNo)} to Booking
+  RosterDuty{anandKarajBooking(referenceNo)} to AnandKarajBooking
+
+  PaymentLine{paymentBatch(batchNo) required} to PaymentBatch
+  PaymentLine{granthi(fullName) required} to GranthiSingh
+  PaymentLine{rosterDuty} to RosterDuty
+
+  DutyAttendance{rosterDuty} to RosterDuty
+  DutyAttendance{granthi(fullName) required} to GranthiSingh
+
+  GranthiPortalPreference{granthi(fullName) required} to GranthiSingh
+
+  RecurringProgram{programDefinition(nameEnglish)} to ProgramDefinition
+  RecurringProgram{location(name)} to Location
+
+  VolunteerDuty{booking(referenceNo)} to Booking
+  VolunteerDuty{anandKarajBooking(referenceNo)} to AnandKarajBooking
+
+  PalkiDispatch{booking(referenceNo)} to Booking
+
+CalendarEvent{booking(referenceNo)} to Booking
+  CalendarEvent{anandKarajBooking(referenceNo)} to AnandKarajBooking
+  CalendarEvent{rosterDuty} to RosterDuty
+}
+
+// --------------------
+// OPTIONS
+// --------------------
+
+paginate GranthiSingh, ProgramDefinition, Location, Booking, AnandKarajBooking, RosterDuty, DutyAttendance, PaymentBatch, PaymentLine, GranthiPortalPreference, AutomationJobLog, ReportSnapshot, ProgramListReport, AuditEvent, DonationReceipt, RecurringProgram, VolunteerDuty, NotificationTemplate, TaskChecklist, MediaArchive, PalkiDispatch, Announcement, Attachment, ActivityLog, MessageLog with pagination
+
+service * with serviceClass
+dto * with mapstruct
+filter *

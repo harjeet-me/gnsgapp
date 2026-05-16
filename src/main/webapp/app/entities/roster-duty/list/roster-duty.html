@@ -1,0 +1,366 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="RosterDutyHeading">
+      <span jhiTranslate="gnsgappApp.rosterDuty.home.title">Roster Duties</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.rosterDuty.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-roster-duty"
+        [routerLink]="['/roster-duty/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.rosterDuty.home.createLabel">Create a new Roster Duty</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (rosterDuties().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.rosterDuty.home.notFound">No Roster Duties found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.dutyDate">Duty Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.startTime">Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endTime" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.endTime">End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.dutyName">Duty Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyCategory">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.dutyCategory">Duty Category</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locationText">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.locationText">Location Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="attendanceStatus">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.attendanceStatus">Attendance Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="assignedAt" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.assignedAt">Assigned At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="respondedAt" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.respondedAt">Responded At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="declineReason" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.declineReason">Decline Reason</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rateAmount" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.rateAmount">Rate Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="calculatedAmount" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.calculatedAmount">Calculated Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentEligible" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.paymentEligible">Payment Eligible</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentGenerated" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.paymentGenerated">Payment Generated</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="completionNotes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.completionNotes">Completion Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extraData" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.extraData">Extra Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.lastModifiedDate">Last Modified Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.lastModifiedBy">Last Modified By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="archived" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.archived">Archived</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="assignedGranthi.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.assignedGranthi">Assigned Granthi</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="booking.referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.booking">Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anandKarajBooking.referenceNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.rosterDuty.anandKarajBooking">Anand Karaj Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rosterDuty of rosterDuties(); track trackId(rosterDuty)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/roster-duty', rosterDuty.id, 'view']">{{ rosterDuty.id }}</a>
+              </td>
+              <td>{{ rosterDuty.dutyDate | formatMediumDate }}</td>
+              <td>{{ rosterDuty.startTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.endTime | formatMediumDatetime }}</td>
+              <td>{{ rosterDuty.dutyName }}</td>
+              <td [jhiTranslate]="'gnsgappApp.BookingCategory.' + (rosterDuty.dutyCategory ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    AKHAND_PATH: 'AKHAND_PATH',
+                    SEHAJ_PATH: 'SEHAJ_PATH',
+                    SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                    SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                    FUNERAL: 'FUNERAL',
+                    KIRTAN: 'KIRTAN',
+                    KATHA: 'KATHA',
+                    SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                    OTHER: 'OTHER',
+                  }[rosterDuty.dutyCategory ?? 'null']
+                }}
+              </td>
+              <td>{{ rosterDuty.locationText }}</td>
+              <td [jhiTranslate]="'gnsgappApp.DutyStatus.' + (rosterDuty.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    DRAFT: 'DRAFT',
+                    ASSIGNED: 'ASSIGNED',
+                    ACCEPTED: 'ACCEPTED',
+                    DECLINED: 'DECLINED',
+                    COMPLETED: 'COMPLETED',
+                    ABSENT: 'ABSENT',
+                    CANCELLED: 'CANCELLED',
+                  }[rosterDuty.status ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.AttendanceStatus.' + (rosterDuty.attendanceStatus ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    NOT_MARKED: 'NOT_MARKED',
+                    PRESENT: 'PRESENT',
+                    LATE: 'LATE',
+                    ABSENT: 'ABSENT',
+                    EXCUSED: 'EXCUSED',
+                    COMPLETED: 'COMPLETED',
+                  }[rosterDuty.attendanceStatus ?? 'null']
+                }}
+              </td>
+              <td class="app-secondary-field">{{ rosterDuty.assignedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.respondedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.declineReason }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.rateAmount }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.calculatedAmount }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.paymentEligible }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.paymentGenerated }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.notes }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.completionNotes }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.extraData }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.createdBy }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.lastModifiedBy }}</td>
+              <td class="app-secondary-field">{{ rosterDuty.archived }}</td>
+              <td>
+                @if (rosterDuty.assignedGranthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', rosterDuty.assignedGranthi.id, 'view']">{{
+                      rosterDuty.assignedGranthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (rosterDuty.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', rosterDuty.booking.id, 'view']">{{ rosterDuty.booking.referenceNo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="app-secondary-field">
+                @if (rosterDuty.anandKarajBooking) {
+                  <div>
+                    <a [routerLink]="['/anand-karaj-booking', rosterDuty.anandKarajBooking.id, 'view']">{{
+                      rosterDuty.anandKarajBooking.referenceNo
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/roster-duty', rosterDuty.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/roster-duty', rosterDuty.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(rosterDuty)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (rosterDuties().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

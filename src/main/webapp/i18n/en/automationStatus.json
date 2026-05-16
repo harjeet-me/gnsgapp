@@ -1,0 +1,13 @@
+{
+  "gnsgappApp": {
+    "AutomationStatus": {
+      "null": "",
+      "PENDING": "PENDING",
+      "RUNNING": "RUNNING",
+      "SUCCESS": "SUCCESS",
+      "FAILED": "FAILED",
+      "SKIPPED": "SKIPPED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

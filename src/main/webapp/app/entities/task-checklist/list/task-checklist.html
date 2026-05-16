@@ -1,0 +1,209 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="TaskChecklistHeading">
+      <span jhiTranslate="gnsgappApp.taskChecklist.home.title">Task Checklists</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.taskChecklist.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-task-checklist"
+        [routerLink]="['/task-checklist/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.taskChecklist.home.createLabel">Create a new Task Checklist</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (taskChecklists().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.taskChecklist.home.notFound">No Task Checklists found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceType" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.referenceType">Reference Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taskName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.taskName">Task Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taskCategory">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.taskCategory">Task Category</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dueDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.dueDate">Due Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dueTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.dueTime">Due Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="assignedTo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.assignedTo">Assigned To</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="completedAt" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.completedAt">Completed At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="completedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.completedBy">Completed By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.taskChecklist.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (taskChecklist of taskChecklists(); track trackId(taskChecklist)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/task-checklist', taskChecklist.id, 'view']">{{ taskChecklist.id }}</a>
+              </td>
+              <td class="app-secondary-field">{{ taskChecklist.referenceType }}</td>
+              <td>{{ taskChecklist.referenceNo }}</td>
+              <td>{{ taskChecklist.taskName }}</td>
+              <td>{{ taskChecklist.taskCategory }}</td>
+              <td>{{ taskChecklist.dueDate | formatMediumDate }}</td>
+              <td>{{ taskChecklist.dueTime }}</td>
+              <td>{{ taskChecklist.assignedTo }}</td>
+              <td [jhiTranslate]="'gnsgappApp.TaskStatus.' + (taskChecklist.status ?? 'null')">
+                {{
+                  { null: '', PENDING: 'PENDING', IN_PROGRESS: 'IN_PROGRESS', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+                    taskChecklist.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td class="app-secondary-field">{{ taskChecklist.completedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ taskChecklist.completedBy }}</td>
+              <td class="app-secondary-field">{{ taskChecklist.notes }}</td>
+              <td class="app-secondary-field">{{ taskChecklist.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ taskChecklist.createdBy }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/task-checklist', taskChecklist.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/task-checklist', taskChecklist.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(taskChecklist)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (taskChecklists().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

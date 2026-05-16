@@ -1,0 +1,86 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (activityLog(); as activityLogRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="activityLogDetailsHeading">
+            <span jhiTranslate="gnsgappApp.activityLog.detail.title">Activity Log</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ activityLogRef.referenceType }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.activityType">Activity Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.activityType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.description">Description</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.description }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.performedBy">Performed By</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.performedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.activityLog.performedAt">Performed At</span></span>
+              <span class="app-detail-value">
+                <span>{{ activityLogRef.performedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by <strong><span>System</span></strong> on <span>{{ activityLogRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/activity-log', activityLogRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

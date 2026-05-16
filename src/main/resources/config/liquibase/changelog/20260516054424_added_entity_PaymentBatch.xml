@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity PaymentBatch.
+    -->
+    <changeSet id="20260516054424-1" author="jhipster">
+        <createTable tableName="payment_batch">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="batch_no" type="varchar(80)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_payment_batch__batch_no" />
+            </column>
+            <column name="period_start_date" type="date">
+                <constraints nullable="false" />
+            </column>
+            <column name="period_end_date" type="date">
+                <constraints nullable="false" />
+            </column>
+            <column name="total_lines" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="total_duties" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="total_amount" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="approved_by" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="approved_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="paid_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="payment_method" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="notes" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="last_modified_by" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="archived" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="payment_batch" columnName="approved_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="payment_batch" columnName="paid_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="payment_batch" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="payment_batch" columnName="last_modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20260516054424-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/payment_batch.csv"
+                  separator=";"
+                  tableName="payment_batch"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="batch_no" type="string"/>
+            <column name="period_start_date" type="date"/>
+            <column name="period_end_date" type="date"/>
+            <column name="total_lines" type="numeric"/>
+            <column name="total_duties" type="numeric"/>
+            <column name="total_amount" type="numeric"/>
+            <column name="status" type="string"/>
+            <column name="approved_by" type="string"/>
+            <column name="approved_date" type="date"/>
+            <column name="paid_date" type="date"/>
+            <column name="payment_method" type="string"/>
+            <column name="notes" type="clob"/>
+            <column name="created_date" type="date"/>
+            <column name="created_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="archived" type="boolean"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

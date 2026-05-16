@@ -1,0 +1,16 @@
+{
+  "gnsgappApp": {
+    "BookingCategory": {
+      "null": "",
+      "AKHAND_PATH": "AKHAND_PATH",
+      "SEHAJ_PATH": "SEHAJ_PATH",
+      "SUKHMANI_SAHIB": "SUKHMANI_SAHIB",
+      "SEHAJ_PATH_BHOG": "SEHAJ_PATH_BHOG",
+      "FUNERAL": "FUNERAL",
+      "KIRTAN": "KIRTAN",
+      "KATHA": "KATHA",
+      "SPECIAL_DIWAN": "SPECIAL_DIWAN",
+      "OTHER": "OTHER"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@if (auditEvent) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(auditEvent.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="auditEventDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirm delete operation</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p id="jhi-delete-auditEvent-heading" jhiTranslate="gnsgappApp.auditEvent.delete.question" [translateValues]="{ id: auditEvent.id }">
+        Are you sure you want to delete Audit Event {{ auditEvent.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+      </button>
+
+      <button id="jhi-confirm-delete-auditEvent" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Delete</span>
+      </button>
+    </div>
+  </form>
+}

@@ -1,0 +1,190 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (granthiSingh(); as granthiSinghRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="granthiSinghDetailsHeading">
+            <span jhiTranslate="gnsgappApp.granthiSingh.detail.title">Granthi Singh</span>
+          </h2>
+          <div class="app-detail-subtitle">
+            {{
+              {
+                null: '',
+                GRANTHI: 'GRANTHI',
+                PATHI: 'PATHI',
+                RAGI: 'RAGI',
+                FAMILY_CONTACT: 'FAMILY_CONTACT',
+                OFFICE_STAFF: 'OFFICE_STAFF',
+                VOLUNTEER: 'VOLUNTEER',
+                OTHER: 'OTHER',
+              }[granthiSinghRef.granthiType ?? 'null']
+            }}
+          </div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.granthiType">Granthi Type</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.GranthiSinghType.' + (granthiSinghRef.granthiType ?? 'null')">{{
+                  {
+                    null: '',
+                    GRANTHI: 'GRANTHI',
+                    PATHI: 'PATHI',
+                    RAGI: 'RAGI',
+                    FAMILY_CONTACT: 'FAMILY_CONTACT',
+                    OFFICE_STAFF: 'OFFICE_STAFF',
+                    VOLUNTEER: 'VOLUNTEER',
+                    OTHER: 'OTHER',
+                  }[granthiSinghRef.granthiType ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.employeeNo">Employee No</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.employeeNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.fullName">Full Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.fullName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.displayName">Display Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.displayName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.phone">Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.phone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.email">Email</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.email }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiSingh.emergencyContactName">Emergency Contact Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.emergencyContactName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiSingh.emergencyContactPhone">Emergency Contact Phone</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.emergencyContactPhone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.address">Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.address }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.skills">Skills</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.skills }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiSingh.defaultHourlyRate">Default Hourly Rate</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.defaultHourlyRate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiSingh.defaultProgramRate">Default Program Rate</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.defaultProgramRate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.paymentMethod">Payment Method</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.paymentMethod }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.granthiSingh.bankOrPaymentNote">Bank Or Payment Note</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.bankOrPaymentNote }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ granthiSinghRef.notes }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.granthiSingh.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.RecordStatus.' + (granthiSinghRef.status ?? 'null')">{{
+                  { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE', ARCHIVED: 'ARCHIVED' }[granthiSinghRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ granthiSinghRef.createdBy }}</span></strong
+              >
+              on <span>{{ granthiSinghRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by
+              <strong
+                ><span>{{ granthiSinghRef.lastModifiedBy }}</span></strong
+              >
+              on <span>{{ granthiSinghRef.lastModifiedDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/granthi-singh', granthiSinghRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

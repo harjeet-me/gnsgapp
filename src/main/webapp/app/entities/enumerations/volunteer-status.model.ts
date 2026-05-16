@@ -1,0 +1,11 @@
+export enum VolunteerStatus {
+  ASSIGNED = 'ASSIGNED',
+
+  CONFIRMED = 'CONFIRMED',
+
+  COMPLETED = 'COMPLETED',
+
+  ABSENT = 'ABSENT',
+
+  CANCELLED = 'CANCELLED',
+}

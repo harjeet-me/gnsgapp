@@ -1,0 +1,274 @@
+<div>
+  <h2 id="page-heading" data-cy="CalendarEventHeading">
+    <span jhiTranslate="gnsgappApp.calendarEvent.home.title">Calendar Events</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.calendarEvent.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-calendar-event"
+        [routerLink]="['/calendar-event/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.calendarEvent.home.createLabel">Create a new Calendar Event</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (calendarEvents().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gnsgappApp.calendarEvent.home.notFound">No Calendar Events found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="eventType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.eventType">Event Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.referenceType">Reference Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startDateTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.startDateTime">Start Date Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endDateTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.endDateTime">End Date Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="allDay">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.allDay">All Day</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locationText">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.locationText">Location Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorCode">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.colorCode">Color Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="displayOrder">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.displayOrder">Display Order</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="isPrivate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.isPrivate">Is Private</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="visibleToPublic">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.visibleToPublic">Visible To Public</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="visibleToGranthi">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.visibleToGranthi">Visible To Granthi</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extraData">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.extraData">Extra Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.lastModifiedDate">Last Modified Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="booking.referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.booking">Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anandKarajBooking.referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.anandKarajBooking">Anand Karaj Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rosterDuty.id">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarEvent.rosterDuty">Roster Duty</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (calendarEvent of calendarEvents(); track trackId(calendarEvent)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/calendar-event', calendarEvent.id, 'view']">{{ calendarEvent.id }}</a>
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.CalendarEventType.' + (calendarEvent.eventType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PROGRAM_BOOKING: 'PROGRAM_BOOKING',
+                    ANAND_KARAJ: 'ANAND_KARAJ',
+                    ROSTER_DUTY: 'ROSTER_DUTY',
+                    VOLUNTEER_DUTY: 'VOLUNTEER_DUTY',
+                    PALKI_DISPATCH: 'PALKI_DISPATCH',
+                    RECURRING_PROGRAM: 'RECURRING_PROGRAM',
+                    OTHER: 'OTHER',
+                  }[calendarEvent.eventType ?? 'null']
+                }}
+              </td>
+              <td>{{ calendarEvent.referenceType }}</td>
+              <td>{{ calendarEvent.referenceNo }}</td>
+              <td>{{ calendarEvent.title }}</td>
+              <td>{{ calendarEvent.description }}</td>
+              <td>{{ calendarEvent.startDateTime | formatMediumDatetime }}</td>
+              <td>{{ calendarEvent.endDateTime | formatMediumDatetime }}</td>
+              <td>{{ calendarEvent.allDay }}</td>
+              <td>{{ calendarEvent.locationText }}</td>
+              <td>{{ calendarEvent.status }}</td>
+              <td>{{ calendarEvent.colorCode }}</td>
+              <td>{{ calendarEvent.displayOrder }}</td>
+              <td>{{ calendarEvent.isPrivate }}</td>
+              <td>{{ calendarEvent.visibleToPublic }}</td>
+              <td>{{ calendarEvent.visibleToGranthi }}</td>
+              <td>{{ calendarEvent.extraData }}</td>
+              <td>{{ calendarEvent.createdDate | formatMediumDatetime }}</td>
+              <td>{{ calendarEvent.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (calendarEvent.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', calendarEvent.booking.id, 'view']">{{ calendarEvent.booking.referenceNo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (calendarEvent.anandKarajBooking) {
+                  <div>
+                    <a [routerLink]="['/anand-karaj-booking', calendarEvent.anandKarajBooking.id, 'view']">{{
+                      calendarEvent.anandKarajBooking.referenceNo
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (calendarEvent.rosterDuty) {
+                  <div>
+                    <a [routerLink]="['/roster-duty', calendarEvent.rosterDuty.id, 'view']">{{ calendarEvent.rosterDuty.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/calendar-event', calendarEvent.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/calendar-event', calendarEvent.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(calendarEvent)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

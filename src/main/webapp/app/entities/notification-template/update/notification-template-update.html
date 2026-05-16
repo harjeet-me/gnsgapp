@@ -1,0 +1,227 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-notification-template-heading"
+        data-cy="NotificationTemplateCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.notificationTemplate.home.createOrEditLabel"
+      >
+        Create or edit a Notification Template
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let templateCodeRef = editForm.get('templateCode')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_templateCode" jhiTranslate="gnsgappApp.notificationTemplate.templateCode"
+                >Template Code</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="templateCode"
+                id="field_templateCode"
+                data-cy="templateCode"
+                formControlName="templateCode"
+              />
+              @if (templateCodeRef.invalid && (templateCodeRef.dirty || templateCodeRef.touched)) {
+                <div>
+                  @if (editForm.get('templateCode')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('templateCode')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let templateNameRef = editForm.get('templateName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_templateName" jhiTranslate="gnsgappApp.notificationTemplate.templateName"
+                >Template Name</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="templateName"
+                id="field_templateName"
+                data-cy="templateName"
+                formControlName="templateName"
+              />
+              @if (templateNameRef.invalid && (templateNameRef.dirty || templateNameRef.touched)) {
+                <div>
+                  @if (editForm.get('templateName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('templateName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let channelRef = editForm.get('channel')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_channel" jhiTranslate="gnsgappApp.notificationTemplate.channel">Channel</label>
+              <input type="text" class="form-control" name="channel" id="field_channel" data-cy="channel" formControlName="channel" />
+              @if (channelRef.invalid && (channelRef.dirty || channelRef.touched)) {
+                <div>
+                  @if (editForm.get('channel')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('channel')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                      >This field cannot be longer than 40 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let subjectTemplateRef = editForm.get('subjectTemplate')!;
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_subjectTemplate" jhiTranslate="gnsgappApp.notificationTemplate.subjectTemplate"
+                >Subject Template</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="subjectTemplate"
+                id="field_subjectTemplate"
+                data-cy="subjectTemplate"
+                formControlName="subjectTemplate"
+              />
+              @if (subjectTemplateRef.invalid && (subjectTemplateRef.dirty || subjectTemplateRef.touched)) {
+                <div>
+                  @if (editForm.get('subjectTemplate')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                      >This field cannot be longer than 255 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let bodyTemplateRef = editForm.get('bodyTemplate')!;
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_bodyTemplate" jhiTranslate="gnsgappApp.notificationTemplate.bodyTemplate"
+                >Body Template</label
+              >
+              <textarea
+                class="form-control"
+                name="bodyTemplate"
+                id="field_bodyTemplate"
+                data-cy="bodyTemplate"
+                formControlName="bodyTemplate"
+              ></textarea>
+              @if (bodyTemplateRef.invalid && (bodyTemplateRef.dirty || bodyTemplateRef.touched)) {
+                <div>
+                  @if (editForm.get('bodyTemplate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let languageRef = editForm.get('language')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_language" jhiTranslate="gnsgappApp.notificationTemplate.language">Language</label>
+              <input type="text" class="form-control" name="language" id="field_language" data-cy="language" formControlName="language" />
+              @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
+                <div>
+                  @if (editForm.get('language')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                      >This field cannot be longer than 20 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_active" jhiTranslate="gnsgappApp.notificationTemplate.active">Active</label>
+              <input type="checkbox" class="form-check" name="active" id="field_active" data-cy="active" formControlName="active" />
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.notificationTemplate.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.notificationTemplate.createdDate"
+                >Created Date</label
+              >
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.notificationTemplate.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

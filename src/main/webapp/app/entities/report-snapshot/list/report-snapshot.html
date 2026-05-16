@@ -1,0 +1,257 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="ReportSnapshotHeading">
+      <span jhiTranslate="gnsgappApp.reportSnapshot.home.title">Report Snapshots</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.reportSnapshot.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-report-snapshot"
+        [routerLink]="['/report-snapshot/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.reportSnapshot.home.createLabel">Create a new Report Snapshot</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (reportSnapshots().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.reportSnapshot.home.notFound">No Report Snapshots found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reportType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.reportType">Report Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reportName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.reportName">Report Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="periodStartDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.periodStartDate">Period Start Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="periodEndDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.periodEndDate">Period End Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="generatedFor" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.generatedFor">Generated For</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="exportFormat" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.exportFormat">Export Format</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalBookings">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalBookings">Total Bookings</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalDuties">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalDuties">Total Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalCompletedDuties" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalCompletedDuties">Total Completed Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalDeclinedDuties" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalDeclinedDuties">Total Declined Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalAbsentDuties" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalAbsentDuties">Total Absent Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalPaymentAmount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.totalPaymentAmount">Total Payment Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="generatedAt">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.generatedAt">Generated At</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="generatedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.generatedBy">Generated By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reportData" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.reportData">Report Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.reportSnapshot.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reportSnapshot of reportSnapshots(); track trackId(reportSnapshot)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/report-snapshot', reportSnapshot.id, 'view']">{{ reportSnapshot.id }}</a>
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.ReportType.' + (reportSnapshot.reportType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    DAILY_PROGRAMS: 'DAILY_PROGRAMS',
+                    DAILY_PROGRAM_LIST: 'DAILY_PROGRAM_LIST',
+                    DAILY_DUTY_LIST: 'DAILY_DUTY_LIST',
+                    WEEKLY_PROGRAMS: 'WEEKLY_PROGRAMS',
+                    WEEKLY_ROSTER: 'WEEKLY_ROSTER',
+                    MONTHLY_BOOKINGS: 'MONTHLY_BOOKINGS',
+                    MONTHLY_PROGRAM_LIST: 'MONTHLY_PROGRAM_LIST',
+                    PAYMENT_SUMMARY: 'PAYMENT_SUMMARY',
+                    GRANTHI_PERFORMANCE: 'GRANTHI_PERFORMANCE',
+                    LOCATION_USAGE: 'LOCATION_USAGE',
+                    DECLINED_DUTIES: 'DECLINED_DUTIES',
+                    CUSTOM: 'CUSTOM',
+                  }[reportSnapshot.reportType ?? 'null']
+                }}
+              </td>
+              <td>{{ reportSnapshot.reportName }}</td>
+              <td>{{ reportSnapshot.periodStartDate | formatMediumDate }}</td>
+              <td>{{ reportSnapshot.periodEndDate | formatMediumDate }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.generatedFor }}</td>
+              <td [jhiTranslate]="'gnsgappApp.ExportFormat.' + (reportSnapshot.exportFormat ?? 'null')" class="app-secondary-field">
+                {{
+                  { null: '', PDF: 'PDF', EXCEL: 'EXCEL', CSV: 'CSV', PRINT: 'PRINT', JSON: 'JSON' }[reportSnapshot.exportFormat ?? 'null']
+                }}
+              </td>
+              <td>{{ reportSnapshot.totalBookings }}</td>
+              <td>{{ reportSnapshot.totalDuties }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.totalCompletedDuties }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.totalDeclinedDuties }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.totalAbsentDuties }}</td>
+              <td>{{ reportSnapshot.totalPaymentAmount }}</td>
+              <td>{{ reportSnapshot.generatedAt | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.generatedBy }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.reportData }}</td>
+              <td class="app-secondary-field">{{ reportSnapshot.notes }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a
+                    [routerLink]="['/report-snapshot', reportSnapshot.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/report-snapshot', reportSnapshot.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(reportSnapshot)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (reportSnapshots().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

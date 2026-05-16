@@ -1,0 +1,386 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-payment-batch-heading"
+        data-cy="PaymentBatchCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.paymentBatch.home.createOrEditLabel"
+      >
+        Create or edit a Payment Batch
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let batchNoRef = editForm.get('batchNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_batchNo" jhiTranslate="gnsgappApp.paymentBatch.batchNo">Batch No</label>
+              <input type="text" class="form-control" name="batchNo" id="field_batchNo" data-cy="batchNo" formControlName="batchNo" />
+              @if (batchNoRef.invalid && (batchNoRef.dirty || batchNoRef.touched)) {
+                <div>
+                  @if (editForm.get('batchNo')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('batchNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let periodStartDateRef = editForm.get('periodStartDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_periodStartDate" jhiTranslate="gnsgappApp.paymentBatch.periodStartDate"
+                >Period Start Date</label
+              >
+              <div class="input-group">
+                <input
+                  id="field_periodStartDate"
+                  data-cy="periodStartDate"
+                  type="text"
+                  class="form-control"
+                  name="periodStartDate"
+                  ngbDatepicker
+                  #periodStartDateDp="ngbDatepicker"
+                  formControlName="periodStartDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="periodStartDateDp.toggle()">
+                  <fa-icon icon="calendar-alt" />
+                </button>
+              </div>
+              @if (periodStartDateRef.invalid && (periodStartDateRef.dirty || periodStartDateRef.touched)) {
+                <div>
+                  @if (editForm.get('periodStartDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let periodEndDateRef = editForm.get('periodEndDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_periodEndDate" jhiTranslate="gnsgappApp.paymentBatch.periodEndDate"
+                >Period End Date</label
+              >
+              <div class="input-group">
+                <input
+                  id="field_periodEndDate"
+                  data-cy="periodEndDate"
+                  type="text"
+                  class="form-control"
+                  name="periodEndDate"
+                  ngbDatepicker
+                  #periodEndDateDp="ngbDatepicker"
+                  formControlName="periodEndDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="periodEndDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+              @if (periodEndDateRef.invalid && (periodEndDateRef.dirty || periodEndDateRef.touched)) {
+                <div>
+                  @if (editForm.get('periodEndDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let totalLinesRef = editForm.get('totalLines')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalLines" jhiTranslate="gnsgappApp.paymentBatch.totalLines">Total Lines</label>
+              <input
+                type="number"
+                class="form-control"
+                name="totalLines"
+                id="field_totalLines"
+                data-cy="totalLines"
+                formControlName="totalLines"
+              />
+              @if (totalLinesRef.invalid && (totalLinesRef.dirty || totalLinesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalLines')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalLines')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalDutiesRef = editForm.get('totalDuties')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalDuties" jhiTranslate="gnsgappApp.paymentBatch.totalDuties">Total Duties</label>
+              <input
+                type="number"
+                class="form-control"
+                name="totalDuties"
+                id="field_totalDuties"
+                data-cy="totalDuties"
+                formControlName="totalDuties"
+              />
+              @if (totalDutiesRef.invalid && (totalDutiesRef.dirty || totalDutiesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalDuties')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalDuties')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalAmountRef = editForm.get('totalAmount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalAmount" jhiTranslate="gnsgappApp.paymentBatch.totalAmount">Total Amount</label>
+              <input
+                type="number"
+                class="form-control"
+                name="totalAmount"
+                id="field_totalAmount"
+                data-cy="totalAmount"
+                formControlName="totalAmount"
+              />
+              @if (totalAmountRef.invalid && (totalAmountRef.dirty || totalAmountRef.touched)) {
+                <div>
+                  @if (editForm.get('totalAmount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalAmount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let statusRef = editForm.get('status')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.paymentBatch.status">Status</label>
+              <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+                <option [ngValue]="null">{{ 'gnsgappApp.PaymentStatus.null' | translate }}</option>
+                @for (paymentStatus of paymentStatusValues; track $index) {
+                  <option [value]="paymentStatus">{{ 'gnsgappApp.PaymentStatus.' + paymentStatus | translate }}</option>
+                }
+              </select>
+              @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                <div>
+                  @if (editForm.get('status')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let approvedByRef = editForm.get('approvedBy')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_approvedBy" jhiTranslate="gnsgappApp.paymentBatch.approvedBy">Approved By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="approvedBy"
+                id="field_approvedBy"
+                data-cy="approvedBy"
+                formControlName="approvedBy"
+              />
+              @if (approvedByRef.invalid && (approvedByRef.dirty || approvedByRef.touched)) {
+                <div>
+                  @if (editForm.get('approvedBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_approvedDate" jhiTranslate="gnsgappApp.paymentBatch.approvedDate">Approved Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_approvedDate"
+                  data-cy="approvedDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="approvedDate"
+                  formControlName="approvedDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_paidDate" jhiTranslate="gnsgappApp.paymentBatch.paidDate">Paid Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_paidDate"
+                  data-cy="paidDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="paidDate"
+                  formControlName="paidDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let paymentMethodRef = editForm.get('paymentMethod')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_paymentMethod" jhiTranslate="gnsgappApp.paymentBatch.paymentMethod"
+                >Payment Method</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="paymentMethod"
+                id="field_paymentMethod"
+                data-cy="paymentMethod"
+                formControlName="paymentMethod"
+              />
+              @if (paymentMethodRef.invalid && (paymentMethodRef.dirty || paymentMethodRef.touched)) {
+                <div>
+                  @if (editForm.get('paymentMethod')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.paymentBatch.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.paymentBatch.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.paymentBatch.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_lastModifiedDate" jhiTranslate="gnsgappApp.paymentBatch.lastModifiedDate"
+                >Last Modified Date</label
+              >
+              <div class="d-flex">
+                <input
+                  id="field_lastModifiedDate"
+                  data-cy="lastModifiedDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="lastModifiedDate"
+                  formControlName="lastModifiedDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let lastModifiedByRef = editForm.get('lastModifiedBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_lastModifiedBy" jhiTranslate="gnsgappApp.paymentBatch.lastModifiedBy"
+                >Last Modified By</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="lastModifiedBy"
+                id="field_lastModifiedBy"
+                data-cy="lastModifiedBy"
+                formControlName="lastModifiedBy"
+              />
+              @if (lastModifiedByRef.invalid && (lastModifiedByRef.dirty || lastModifiedByRef.touched)) {
+                <div>
+                  @if (editForm.get('lastModifiedBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_archived" jhiTranslate="gnsgappApp.paymentBatch.archived">Archived</label>
+              <input type="checkbox" class="form-check" name="archived" id="field_archived" data-cy="archived" formControlName="archived" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

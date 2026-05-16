@@ -1,0 +1,232 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="PaymentLineHeading">
+      <span jhiTranslate="gnsgappApp.paymentLine.home.title">Payment Lines</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.paymentLine.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-payment-line"
+        [routerLink]="['/payment-line/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.paymentLine.home.createLabel">Create a new Payment Line</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (paymentLines().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.paymentLine.home.notFound">No Payment Lines found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lineType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.lineType">Line Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lineDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.lineDate">Line Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="quantity" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.quantity">Quantity</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.rate">Rate</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="amount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.amount">Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxAmount" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.taxAmount">Tax Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="netAmount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.netAmount">Net Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="visibleToGranthi" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.visibleToGranthi">Visible To Granthi</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentBatch.batchNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.paymentBatch">Payment Batch</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="granthi.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.granthi">Granthi</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rosterDuty.id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentLine.rosterDuty">Roster Duty</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (paymentLine of paymentLines(); track trackId(paymentLine)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/payment-line', paymentLine.id, 'view']">{{ paymentLine.id }}</a>
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.PaymentLineType.' + (paymentLine.lineType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    DUTY: 'DUTY',
+                    PROGRAM: 'PROGRAM',
+                    ANAND_KARAJ: 'ANAND_KARAJ',
+                    FUNERAL: 'FUNERAL',
+                    BONUS: 'BONUS',
+                    DEDUCTION: 'DEDUCTION',
+                    ADJUSTMENT: 'ADJUSTMENT',
+                    OTHER: 'OTHER',
+                  }[paymentLine.lineType ?? 'null']
+                }}
+              </td>
+              <td>{{ paymentLine.lineDate | formatMediumDate }}</td>
+              <td>{{ paymentLine.description }}</td>
+              <td class="app-secondary-field">{{ paymentLine.quantity }}</td>
+              <td class="app-secondary-field">{{ paymentLine.rate }}</td>
+              <td>{{ paymentLine.amount }}</td>
+              <td class="app-secondary-field">{{ paymentLine.taxAmount }}</td>
+              <td>{{ paymentLine.netAmount }}</td>
+              <td class="app-secondary-field">{{ paymentLine.visibleToGranthi }}</td>
+              <td class="app-secondary-field">{{ paymentLine.notes }}</td>
+              <td>
+                @if (paymentLine.paymentBatch) {
+                  <div>
+                    <a [routerLink]="['/payment-batch', paymentLine.paymentBatch.id, 'view']">{{ paymentLine.paymentBatch.batchNo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (paymentLine.granthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', paymentLine.granthi.id, 'view']">{{ paymentLine.granthi.fullName }}</a>
+                  </div>
+                }
+              </td>
+              <td class="app-secondary-field">
+                @if (paymentLine.rosterDuty) {
+                  <div>
+                    <a [routerLink]="['/roster-duty', paymentLine.rosterDuty.id, 'view']">{{ paymentLine.rosterDuty.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/payment-line', paymentLine.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/payment-line', paymentLine.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(paymentLine)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (paymentLines().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

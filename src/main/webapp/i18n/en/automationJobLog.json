@@ -1,0 +1,37 @@
+{
+  "gnsgappApp": {
+    "automationJobLog": {
+      "home": {
+        "title": "Automation Job Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Automation Job Log",
+        "createOrEditLabel": "Create or edit a Automation Job Log",
+        "notFound": "No Automation Job Logs found"
+      },
+      "created": "A new Automation Job Log is created with identifier {{ param }}",
+      "updated": "A Automation Job Log is updated with identifier {{ param }}",
+      "deleted": "A Automation Job Log is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Automation Job Log {{ id }}?"
+      },
+      "detail": {
+        "title": "Automation Job Log"
+      },
+      "id": "ID",
+      "jobName": "Job Name",
+      "jobType": "Job Type",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "status": "Status",
+      "startedAt": "Started At",
+      "finishedAt": "Finished At",
+      "recordsProcessed": "Records Processed",
+      "successCount": "Success Count",
+      "failureCount": "Failure Count",
+      "errorMessage": "Error Message",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "createdBy": "Created By"
+    }
+  }
+}

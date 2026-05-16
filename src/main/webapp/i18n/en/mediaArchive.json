@@ -1,0 +1,36 @@
+{
+  "gnsgappApp": {
+    "mediaArchive": {
+      "home": {
+        "title": "Media Archives",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Media Archive",
+        "createOrEditLabel": "Create or edit a Media Archive",
+        "notFound": "No Media Archives found"
+      },
+      "created": "A new Media Archive is created with identifier {{ param }}",
+      "updated": "A Media Archive is updated with identifier {{ param }}",
+      "deleted": "A Media Archive is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Media Archive {{ id }}?"
+      },
+      "detail": {
+        "title": "Media Archive"
+      },
+      "id": "ID",
+      "title": "Title",
+      "uploadableMediaType": "Uploadable Media Type",
+      "mediaDate": "Media Date",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "fileUrl": "File Url",
+      "thumbnailUrl": "Thumbnail Url",
+      "speakerOrJathaName": "Speaker Or Jatha Name",
+      "description": "Description",
+      "tags": "Tags",
+      "published": "Published",
+      "createdDate": "Created Date",
+      "createdBy": "Created By"
+    }
+  }
+}

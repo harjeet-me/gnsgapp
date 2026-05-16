@@ -1,0 +1,34 @@
+{
+  "gnsgappApp": {
+    "dutyAttendance": {
+      "home": {
+        "title": "Duty Attendances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Duty Attendance",
+        "createOrEditLabel": "Create or edit a Duty Attendance",
+        "notFound": "No Duty Attendances found"
+      },
+      "created": "A new Duty Attendance is created with identifier {{ param }}",
+      "updated": "A Duty Attendance is updated with identifier {{ param }}",
+      "deleted": "A Duty Attendance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Duty Attendance {{ id }}?"
+      },
+      "detail": {
+        "title": "Duty Attendance"
+      },
+      "id": "ID",
+      "attendanceDate": "Attendance Date",
+      "checkInTime": "Check In Time",
+      "checkOutTime": "Check Out Time",
+      "status": "Status",
+      "markedBy": "Marked By",
+      "gpsLocation": "Gps Location",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "rosterDuty": "Roster Duty",
+      "granthi": "Granthi"
+    }
+  }
+}

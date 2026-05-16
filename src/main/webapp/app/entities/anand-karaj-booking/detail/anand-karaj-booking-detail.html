@@ -1,0 +1,274 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (anandKarajBooking(); as anandKarajBookingRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="anandKarajBookingDetailsHeading">
+            <span jhiTranslate="gnsgappApp.anandKarajBooking.detail.title">Anand Karaj Booking</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ anandKarajBookingRef.referenceNo }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.externalRefNo">External Ref No</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.externalRefNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.title">Title</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.title }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.anandKarajDate">Anand Karaj Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.anandKarajDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.startTime">Start Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.startTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.endTime">End Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.endTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.durationMinutes">Duration Minutes</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.durationMinutes }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.BookingStatus.' + (anandKarajBookingRef.status ?? 'null')">{{
+                  { null: '', DRAFT: 'DRAFT', PENDING: 'PENDING', CONFIRMED: 'CONFIRMED', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+                    anandKarajBookingRef.status ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.contactPerson">Contact Person</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.contactPerson }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.phone">Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.phone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.email">Email</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.email }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.locationText">Location Text</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.locationText }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.address">Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.address }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.groomName">Groom Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.groomName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.groomFatherName">Groom Father Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.groomFatherName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.groomMotherName">Groom Mother Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.groomMotherName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.groomAddress">Groom Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.groomAddress }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.brideName">Bride Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.brideName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.brideFatherName">Bride Father Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.brideFatherName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.brideMotherName">Bride Mother Name</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.brideMotherName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.brideAddress">Bride Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.brideAddress }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.amount">Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.amount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.depositPaid">Deposit Paid</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.depositPaid }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.balanceDue">Balance Due</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.balanceDue }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.paymentStatus">Payment Status</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.paymentStatus }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.receiptNo">Receipt No</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.receiptNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.sourceChannel">Source Channel</span></span>
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.sourceChannel }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.specialInstructions">Special Instructions</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ anandKarajBookingRef.specialInstructions }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.anandKarajBooking.location">Location</span></span>
+              <span class="app-detail-value">
+                @if (anandKarajBookingRef.location) {
+                  <div>
+                    <a [routerLink]="['/location', anandKarajBookingRef.location.id, 'view']">{{ anandKarajBookingRef.location.name }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.anandKarajBooking.assignedGranthi">Assigned Granthi</span></span
+              >
+              <span class="app-detail-value">
+                @if (anandKarajBookingRef.assignedGranthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', anandKarajBookingRef.assignedGranthi.id, 'view']">{{
+                      anandKarajBookingRef.assignedGranthi.fullName
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ anandKarajBookingRef.createdBy }}</span></strong
+              >
+              on <span>{{ anandKarajBookingRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by
+              <strong
+                ><span>{{ anandKarajBookingRef.lastModifiedBy }}</span></strong
+              >
+              on <span>{{ anandKarajBookingRef.lastModifiedDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Archived:
+              <strong
+                ><span>{{ anandKarajBookingRef.archived }}</span></strong
+              ></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/anand-karaj-booking', anandKarajBookingRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

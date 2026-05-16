@@ -1,0 +1,12 @@
+{
+  "gnsgappApp": {
+    "PaymentStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "UPCOMING": "UPCOMING",
+      "APPROVED": "APPROVED",
+      "PAID": "PAID",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

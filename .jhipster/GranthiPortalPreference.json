@@ -1,0 +1,50 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054431"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "loginEmail",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "120"
+    },
+    {
+      "fieldName": "allowEmailNotification",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "allowSmsNotification",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "allowWhatsappNotification",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "showUpcomingPayments",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "GranthiPortalPreference",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "granthiSingh",
+      "relationshipName": "granthi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,124 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (taskChecklist(); as taskChecklistRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="taskChecklistDetailsHeading">
+            <span jhiTranslate="gnsgappApp.taskChecklist.detail.title">Task Checklist</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ taskChecklistRef.referenceType }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.taskName">Task Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.taskName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.taskCategory">Task Category</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.taskCategory }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.dueDate">Due Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.dueDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.dueTime">Due Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.dueTime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.assignedTo">Assigned To</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.assignedTo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.TaskStatus.' + (taskChecklistRef.status ?? 'null')">{{
+                  { null: '', PENDING: 'PENDING', IN_PROGRESS: 'IN_PROGRESS', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+                    taskChecklistRef.status ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.completedAt">Completed At</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.completedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.completedBy">Completed By</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.completedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.taskChecklist.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ taskChecklistRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ taskChecklistRef.createdBy }}</span></strong
+              >
+              on <span>{{ taskChecklistRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/task-checklist', taskChecklistRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+{
+  "gnsgappApp": {
+    "DonationReceiptStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "ISSUED": "ISSUED",
+      "EMAILED": "EMAILED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

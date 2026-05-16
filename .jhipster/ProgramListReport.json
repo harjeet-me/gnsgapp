@@ -1,0 +1,112 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054429"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "reportName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "reportType",
+      "fieldType": "ReportType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DAILY_PROGRAMS,DAILY_PROGRAM_LIST,DAILY_DUTY_LIST,WEEKLY_PROGRAMS,WEEKLY_ROSTER,MONTHLY_BOOKINGS,MONTHLY_PROGRAM_LIST,PAYMENT_SUMMARY,GRANTHI_PERFORMANCE,LOCATION_USAGE,DECLINED_DUTIES,CUSTOM"
+    },
+    {
+      "fieldName": "periodStartDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "periodEndDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "generatedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "generatedBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "exportFormat",
+      "fieldType": "ExportFormat",
+      "fieldValues": "PDF,EXCEL,CSV,PRINT,JSON"
+    },
+    {
+      "fieldName": "totalPrograms",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalAnandKaraj",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalFuneral",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalAkhandPath",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalSehajPath",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "includedCategories",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "includedLocations",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "includedGranthis",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "printableText",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "reportData",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProgramListReport",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

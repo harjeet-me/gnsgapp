@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (calendarViewSetting(); as calendarViewSettingRef) {
+      <div>
+        <h2 data-cy="calendarViewSettingDetailsHeading">
+          <span jhiTranslate="gnsgappApp.calendarViewSetting.detail.title">Calendar View Setting</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.viewName">View Name</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.viewName }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.viewType">View Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'gnsgappApp.CalendarViewType.' + (calendarViewSettingRef.viewType ?? 'null')">{{
+              { null: '', DAY: 'DAY', WEEK: 'WEEK', MONTH: 'MONTH', AGENDA: 'AGENDA', LIST: 'LIST' }[
+                calendarViewSettingRef.viewType ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.isDefault">Is Default</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.isDefault }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showProgramBookings">Show Program Bookings</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showProgramBookings }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showAnandKarajBookings">Show Anand Karaj Bookings</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showAnandKarajBookings }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showRosterDuties">Show Roster Duties</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showRosterDuties }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showVolunteerDuties">Show Volunteer Duties</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showVolunteerDuties }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showPalkiDispatch">Show Palki Dispatch</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showPalkiDispatch }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.showCancelledEvents">Show Cancelled Events</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.showCancelledEvents }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.defaultStartHour">Default Start Hour</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.defaultStartHour }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.defaultEndHour">Default End Hour</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.defaultEndHour }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.slotDurationMinutes">Slot Duration Minutes</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.slotDurationMinutes }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.colorProgramBooking">Color Program Booking</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.colorProgramBooking }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.colorAnandKaraj">Color Anand Karaj</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.colorAnandKaraj }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.colorRosterDuty">Color Roster Duty</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.colorRosterDuty }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.colorVolunteerDuty">Color Volunteer Duty</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.colorVolunteerDuty }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.colorPalkiDispatch">Color Palki Dispatch</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.colorPalkiDispatch }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="gnsgappApp.calendarViewSetting.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ calendarViewSettingRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/calendar-view-setting', calendarViewSettingRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

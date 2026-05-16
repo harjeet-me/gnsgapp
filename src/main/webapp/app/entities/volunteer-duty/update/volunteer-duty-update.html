@@ -1,0 +1,292 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-volunteer-duty-heading"
+        data-cy="VolunteerDutyCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.volunteerDuty.home.createOrEditLabel"
+      >
+        Create or edit a Volunteer Duty
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let dutyDateRef = editForm.get('dutyDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_dutyDate" jhiTranslate="gnsgappApp.volunteerDuty.dutyDate">Duty Date</label>
+              <div class="input-group">
+                <input
+                  id="field_dutyDate"
+                  data-cy="dutyDate"
+                  type="text"
+                  class="form-control"
+                  name="dutyDate"
+                  ngbDatepicker
+                  #dutyDateDp="ngbDatepicker"
+                  formControlName="dutyDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="dutyDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+              @if (dutyDateRef.invalid && (dutyDateRef.dirty || dutyDateRef.touched)) {
+                <div>
+                  @if (editForm.get('dutyDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_startTime" jhiTranslate="gnsgappApp.volunteerDuty.startTime">Start Time</label>
+              <div class="d-flex">
+                <input
+                  id="field_startTime"
+                  data-cy="startTime"
+                  type="datetime-local"
+                  class="form-control"
+                  name="startTime"
+                  formControlName="startTime"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_endTime" jhiTranslate="gnsgappApp.volunteerDuty.endTime">End Time</label>
+              <div class="d-flex">
+                <input
+                  id="field_endTime"
+                  data-cy="endTime"
+                  type="datetime-local"
+                  class="form-control"
+                  name="endTime"
+                  formControlName="endTime"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let volunteerNameRef = editForm.get('volunteerName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_volunteerName" jhiTranslate="gnsgappApp.volunteerDuty.volunteerName"
+                >Volunteer Name</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="volunteerName"
+                id="field_volunteerName"
+                data-cy="volunteerName"
+                formControlName="volunteerName"
+              />
+              @if (volunteerNameRef.invalid && (volunteerNameRef.dirty || volunteerNameRef.touched)) {
+                <div>
+                  @if (editForm.get('volunteerName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('volunteerName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let phoneRef = editForm.get('phone')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_phone" jhiTranslate="gnsgappApp.volunteerDuty.phone">Phone</label>
+              <input type="text" class="form-control" name="phone" id="field_phone" data-cy="phone" formControlName="phone" />
+              @if (phoneRef.invalid && (phoneRef.dirty || phoneRef.touched)) {
+                <div>
+                  @if (editForm.get('phone')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                      >This field cannot be longer than 30 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let emailRef = editForm.get('email')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_email" jhiTranslate="gnsgappApp.volunteerDuty.email">Email</label>
+              <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+              @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+                <div>
+                  @if (editForm.get('email')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '120' }"
+                      >This field cannot be longer than 120 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let dutyNameRef = editForm.get('dutyName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_dutyName" jhiTranslate="gnsgappApp.volunteerDuty.dutyName">Duty Name</label>
+              <input type="text" class="form-control" name="dutyName" id="field_dutyName" data-cy="dutyName" formControlName="dutyName" />
+              @if (dutyNameRef.invalid && (dutyNameRef.dirty || dutyNameRef.touched)) {
+                <div>
+                  @if (editForm.get('dutyName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('dutyName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let dutyAreaRef = editForm.get('dutyArea')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_dutyArea" jhiTranslate="gnsgappApp.volunteerDuty.dutyArea">Duty Area</label>
+              <input type="text" class="form-control" name="dutyArea" id="field_dutyArea" data-cy="dutyArea" formControlName="dutyArea" />
+              @if (dutyAreaRef.invalid && (dutyAreaRef.dirty || dutyAreaRef.touched)) {
+                <div>
+                  @if (editForm.get('dutyArea')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let statusRef = editForm.get('status')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.volunteerDuty.status">Status</label>
+              <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+                <option [ngValue]="null">{{ 'gnsgappApp.VolunteerStatus.null' | translate }}</option>
+                @for (volunteerStatus of volunteerStatusValues; track $index) {
+                  <option [value]="volunteerStatus">{{ 'gnsgappApp.VolunteerStatus.' + volunteerStatus | translate }}</option>
+                }
+              </select>
+              @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                <div>
+                  @if (editForm.get('status')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.volunteerDuty.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.volunteerDuty.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.volunteerDuty.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Related Records</h3>
+          <div class="app-form-grid">
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_booking" jhiTranslate="gnsgappApp.volunteerDuty.booking">Booking</label>
+              <select
+                class="form-control"
+                id="field_booking"
+                data-cy="booking"
+                name="booking"
+                formControlName="booking"
+                [compareWith]="compareBooking"
+              >
+                <option [ngValue]="null"></option>
+                @for (bookingOption of bookingsSharedCollection(); track $index) {
+                  <option [ngValue]="bookingOption">{{ bookingOption.referenceNo }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_anandKarajBooking" jhiTranslate="gnsgappApp.volunteerDuty.anandKarajBooking"
+                >Anand Karaj Booking</label
+              >
+              <select
+                class="form-control"
+                id="field_anandKarajBooking"
+                data-cy="anandKarajBooking"
+                name="anandKarajBooking"
+                formControlName="anandKarajBooking"
+                [compareWith]="compareAnandKarajBooking"
+              >
+                <option [ngValue]="null"></option>
+                @for (anandKarajBookingOption of anandKarajBookingsSharedCollection(); track $index) {
+                  <option [ngValue]="anandKarajBookingOption">{{ anandKarajBookingOption.referenceNo }}</option>
+                }
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (donationReceipt(); as donationReceiptRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="donationReceiptDetailsHeading">
+            <span jhiTranslate="gnsgappApp.donationReceipt.detail.title">Donation Receipt</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ donationReceiptRef.receiptNo }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.receiptNo">Receipt No</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.receiptNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.donorName">Donor Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donorName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.donorPhone">Donor Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donorPhone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.donorEmail">Donor Email</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donorEmail }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.donorAddress">Donor Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donorAddress }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.donationDate">Donation Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donationDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.amount">Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.amount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.donationReceipt.donationCategory">Donation Category</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.donationCategory }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.paymentMethod">Payment Method</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.paymentMethod }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.referenceType">Reference Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.referenceType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.referenceNo">Reference No</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.referenceNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.DonationReceiptStatus.' + (donationReceiptRef.status ?? 'null')">{{
+                  { null: '', DRAFT: 'DRAFT', ISSUED: 'ISSUED', EMAILED: 'EMAILED', CANCELLED: 'CANCELLED' }[
+                    donationReceiptRef.status ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.receiptText">Receipt Text</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.receiptText }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.emailedAt">Emailed At</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.emailedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.issuedBy">Issued By</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.issuedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.donationReceipt.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ donationReceiptRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ donationReceiptRef.createdBy }}</span></strong
+              >
+              on <span>{{ donationReceiptRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/donation-receipt', donationReceiptRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

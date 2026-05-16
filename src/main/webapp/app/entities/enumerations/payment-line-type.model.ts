@@ -1,0 +1,17 @@
+export enum PaymentLineType {
+  DUTY = 'DUTY',
+
+  PROGRAM = 'PROGRAM',
+
+  ANAND_KARAJ = 'ANAND_KARAJ',
+
+  FUNERAL = 'FUNERAL',
+
+  BONUS = 'BONUS',
+
+  DEDUCTION = 'DEDUCTION',
+
+  ADJUSTMENT = 'ADJUSTMENT',
+
+  OTHER = 'OTHER',
+}

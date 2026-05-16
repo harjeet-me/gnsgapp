@@ -1,0 +1,616 @@
+<nav data-cy="navbar" class="navbar navbar-dark navbar-expand-md bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+      <span class="logo-img"></span>
+      <span class="navbar-title" jhiTranslate="global.title">Gnsgapp</span>
+      <span class="navbar-version">{{ version }}</span>
+    </a>
+    <a
+      class="navbar-toggler d-lg-none"
+      href="javascript:void(0);"
+      data-toggle="collapse"
+      data-target="#navbarResponsive"
+      aria-controls="navbarResponsive"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      (click)="isNavbarCollapsed.update(isNavbarCollapsed => !isNavbarCollapsed)"
+    >
+      <fa-icon icon="bars" />
+    </a>
+    <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link" routerLink="/" (click)="collapseNavbar()">
+            <span>
+              <fa-icon icon="home" />
+              <span jhiTranslate="global.menu.home">Home</span>
+            </span>
+          </a>
+        </li>
+        @if (account() !== null) {
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="peopleSetupMenu"
+          >
+            <a class="nav-link dropdown-toggle entity-root-toggle" ngbDropdownToggle href="javascript:void(0);" id="people-setup-menu">
+              <span>
+                <fa-icon icon="users" />
+                <span>People</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel" ngbDropdownMenu aria-labelledby="people-setup-menu">
+              <li class="entity-root-panel-title">People</li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/granthi-singh"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.granthiSingh">Granthi Singh</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/program-definition"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.programDefinition">Program Definition</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/location"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.location">Location</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/granthi-portal-preference"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.granthiPortalPreference">Granthi Portal Preference</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="bookingsDutiesMenu"
+          >
+            <a class="nav-link dropdown-toggle entity-root-toggle" ngbDropdownToggle href="javascript:void(0);" id="bookings-duties-menu">
+              <span>
+                <fa-icon icon="calendar-alt" />
+                <span>Bookings</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel" ngbDropdownMenu aria-labelledby="bookings-duties-menu">
+              <li class="entity-root-panel-title">Bookings</li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/booking"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.booking">Booking</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/anand-karaj-booking"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.anandKarajBooking">Anand Karaj Booking</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/recurring-program"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.recurringProgram">Recurring Program</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/roster-duty"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.rosterDuty">Roster Duty</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/duty-attendance"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.dutyAttendance">Duty Attendance</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/volunteer-duty"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.volunteerDuty">Volunteer Duty</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/palki-dispatch"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.palkiDispatch">Palki Dispatch</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/task-checklist"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.taskChecklist">Task Checklist</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="paymentsDonationsMenu"
+          >
+            <a
+              class="nav-link dropdown-toggle entity-root-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="payments-donations-menu"
+            >
+              <span>
+                <fa-icon icon="book" />
+                <span>Payments</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel" ngbDropdownMenu aria-labelledby="payments-donations-menu">
+              <li class="entity-root-panel-title">Payments</li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/payment-batch"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.paymentBatch">Payment Batch</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/payment-line"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.paymentLine">Payment Line</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/donation-receipt"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.donationReceipt">Donation Receipt</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="communicationContentMenu"
+          >
+            <a
+              class="nav-link dropdown-toggle entity-root-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="communication-content-menu"
+            >
+              <span>
+                <fa-icon icon="bell" />
+                <span>Messages</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel" ngbDropdownMenu aria-labelledby="communication-content-menu">
+              <li class="entity-root-panel-title">Messages</li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/notification-template"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.notificationTemplate">Notification Template</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/message-log"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.messageLog">Message Log</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/announcement"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.announcement">Announcement</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/media-archive"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.mediaArchive">Media Archive</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/attachment"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.attachment">Attachment</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="reportsActivityMenu"
+          >
+            <a class="nav-link dropdown-toggle entity-root-toggle" ngbDropdownToggle href="javascript:void(0);" id="reports-activity-menu">
+              <span>
+                <fa-icon icon="tasks" />
+                <span>Reports</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel" ngbDropdownMenu aria-labelledby="reports-activity-menu">
+              <li class="entity-root-panel-title">Reports</li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/automation-job-log"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.automationJobLog">Automation Job Log</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/report-snapshot"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.reportSnapshot">Report Snapshot</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/program-list-report"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.programListReport">Program List Report</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/audit-event"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.auditEvent">Audit Event</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item entity-menu-link"
+                  routerLink="/activity-log"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <span jhiTranslate="global.menu.entities.activityLog">Activity Log</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer entity-root-menu entity-future-menu"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-cy="entity"
+          >
+            <a class="nav-link dropdown-toggle entity-root-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu">
+              <span>
+                <fa-icon icon="th-list" />
+                <span jhiTranslate="global.menu.entities.main">Entities</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu entity-root-panel entity-future-panel" ngbDropdownMenu aria-labelledby="entity-menu">
+              <li class="entity-root-panel-title">Future Entities</li>
+              <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
+            </ul>
+          </li>
+        }
+        <li
+          *jhiHasAnyAuthority="'ROLE_ADMIN'"
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          data-cy="adminMenu"
+        >
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="admin-menu">
+            <span>
+              <fa-icon icon="users-cog" />
+              <span jhiTranslate="global.menu.admin.main">Administration</span>
+            </span>
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="admin-menu">
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/authority"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.entities.adminAuthority">Authority</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/user-management"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true" />
+                <span jhiTranslate="userManagement.home.title">User Management</span>
+              </a>
+            </li>
+            <!-- jhipster-needle-add-element-to-admin-menu - JHipster will add entities to the admin menu here -->
+            <li>
+              <a class="dropdown-item" routerLink="/admin/tracker" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="eye" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.tracker">User tracker</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/metrics" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="tachometer-alt" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.metrics">Metrics</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/health" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="heart" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.health">Health</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/configuration" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="cogs" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.configuration">Configuration</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/logs" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="tasks" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.logs">Logs</span>
+              </a>
+            </li>
+            @if (openAPIEnabled()) {
+              <li>
+                <a class="dropdown-item" routerLink="/admin/docs" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="book" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.admin.apidocs">API</span>
+                </a>
+              </li>
+            }
+            @if (!inProduction()) {
+              <li>
+                <a class="dropdown-item" href="./h2-console/" target="_tab" (click)="collapseNavbar()">
+                  <fa-icon icon="database" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.admin.database">Database</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+        @if (languages && languages.length > 1) {
+          <li ngbDropdown class="nav-item dropdown pointer" display="dynamic">
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
+              <span>
+                <fa-icon icon="flag" />
+                <span jhiTranslate="global.menu.language">Language</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
+              @for (language of languages; track $index) {
+                <li>
+                  <a
+                    class="dropdown-item"
+                    [jhiActiveMenu]="language"
+                    href="javascript:void(0);"
+                    (click)="changeLanguage(language); collapseNavbar()"
+                    >{{ language | findLanguageFromKey }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </li>
+        }
+        <li
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          data-cy="accountMenu"
+        >
+          @let accountRef = account();
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="account-menu">
+            @if (!accountRef?.imageUrl) {
+              <span>
+                <fa-icon icon="user" />
+                <span jhiTranslate="global.menu.account.main">Account</span>
+              </span>
+            } @else {
+              <span>
+                <img [src]="accountRef!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+              </span>
+            }
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+            @if (accountRef !== null) {
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/settings"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="settings"
+                >
+                  <fa-icon icon="wrench" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.settings">Settings</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/password"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="passwordItem"
+                >
+                  <fa-icon icon="lock" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.password">Password</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
+                  <fa-icon icon="sign-out-alt" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.logout">Sign out</span>
+                </a>
+              </li>
+            } @else {
+              <li>
+                <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
+                  <fa-icon icon="sign-in-alt" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.login">Sign in</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/register"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="register"
+                >
+                  <fa-icon icon="user-plus" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.register">Register</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

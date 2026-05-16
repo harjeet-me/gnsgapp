@@ -1,0 +1,241 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="PaymentBatchHeading">
+      <span jhiTranslate="gnsgappApp.paymentBatch.home.title">Payment Batches</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.paymentBatch.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-payment-batch"
+        [routerLink]="['/payment-batch/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.paymentBatch.home.createLabel">Create a new Payment Batch</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (paymentBatches().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.paymentBatch.home.notFound">No Payment Batches found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="batchNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.batchNo">Batch No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="periodStartDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.periodStartDate">Period Start Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="periodEndDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.periodEndDate">Period End Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalLines">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.totalLines">Total Lines</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalDuties">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.totalDuties">Total Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="totalAmount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.totalAmount">Total Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="approvedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.approvedBy">Approved By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="approvedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.approvedDate">Approved Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paidDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.paidDate">Paid Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentMethod" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.paymentMethod">Payment Method</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.lastModifiedDate">Last Modified Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.lastModifiedBy">Last Modified By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="archived" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.paymentBatch.archived">Archived</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (paymentBatch of paymentBatches(); track trackId(paymentBatch)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/payment-batch', paymentBatch.id, 'view']">{{ paymentBatch.id }}</a>
+              </td>
+              <td>{{ paymentBatch.batchNo }}</td>
+              <td>{{ paymentBatch.periodStartDate | formatMediumDate }}</td>
+              <td>{{ paymentBatch.periodEndDate | formatMediumDate }}</td>
+              <td>{{ paymentBatch.totalLines }}</td>
+              <td>{{ paymentBatch.totalDuties }}</td>
+              <td>{{ paymentBatch.totalAmount }}</td>
+              <td [jhiTranslate]="'gnsgappApp.PaymentStatus.' + (paymentBatch.status ?? 'null')">
+                {{
+                  { null: '', DRAFT: 'DRAFT', UPCOMING: 'UPCOMING', APPROVED: 'APPROVED', PAID: 'PAID', CANCELLED: 'CANCELLED' }[
+                    paymentBatch.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td class="app-secondary-field">{{ paymentBatch.approvedBy }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.approvedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.paidDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.paymentMethod }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.notes }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.createdBy }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.lastModifiedBy }}</td>
+              <td class="app-secondary-field">{{ paymentBatch.archived }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/payment-batch', paymentBatch.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/payment-batch', paymentBatch.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(paymentBatch)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (paymentBatches().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

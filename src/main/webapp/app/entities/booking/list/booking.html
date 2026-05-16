@@ -1,0 +1,401 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="BookingHeading">
+      <span jhiTranslate="gnsgappApp.booking.home.title">Bookings</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.booking.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-booking"
+        [routerLink]="['/booking/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.booking.home.createLabel">Create a new Booking</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (bookings().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.booking.home.notFound">No Bookings found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.referenceNo">Reference No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="externalRefNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.externalRefNo">External Ref No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="category">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.category">Category</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="requesterName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.requesterName">Requester Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contactPerson" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.contactPerson">Contact Person</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bookingDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.bookingDate">Booking Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.startTime">Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endTime" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.endTime">End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="durationMinutes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.durationMinutes">Duration Minutes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locationText">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.locationText">Location Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="amount">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.amount">Amount</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="depositPaid" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.depositPaid">Deposit Paid</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="balanceDue" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.balanceDue">Balance Due</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentStatus">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.paymentStatus">Payment Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="receiptNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.receiptNo">Receipt No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sourceChannel" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.sourceChannel">Source Channel</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="specialInstructions" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.specialInstructions">Special Instructions</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="internalNotes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.internalNotes">Internal Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="confirmationText" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.confirmationText">Confirmation Text</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extraData" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.extraData">Extra Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.lastModifiedDate">Last Modified Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.lastModifiedBy">Last Modified By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="archived" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.archived">Archived</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="programDefinition.nameEnglish" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.programDefinition">Program Definition</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="location.name" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.location">Location</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="assignedGranthi.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.booking.assignedGranthi">Assigned Granthi</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (booking of bookings(); track trackId(booking)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/booking', booking.id, 'view']">{{ booking.id }}</a>
+              </td>
+              <td>{{ booking.referenceNo }}</td>
+              <td class="app-secondary-field">{{ booking.externalRefNo }}</td>
+              <td [jhiTranslate]="'gnsgappApp.BookingCategory.' + (booking.category ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    AKHAND_PATH: 'AKHAND_PATH',
+                    SEHAJ_PATH: 'SEHAJ_PATH',
+                    SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                    SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                    FUNERAL: 'FUNERAL',
+                    KIRTAN: 'KIRTAN',
+                    KATHA: 'KATHA',
+                    SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                    OTHER: 'OTHER',
+                  }[booking.category ?? 'null']
+                }}
+              </td>
+              <td>{{ booking.title }}</td>
+              <td>{{ booking.requesterName }}</td>
+              <td class="app-secondary-field">{{ booking.contactPerson }}</td>
+              <td>{{ booking.phone }}</td>
+              <td class="app-secondary-field">{{ booking.email }}</td>
+              <td>{{ booking.bookingDate | formatMediumDate }}</td>
+              <td>{{ booking.startTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ booking.endTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ booking.durationMinutes }}</td>
+              <td [jhiTranslate]="'gnsgappApp.BookingStatus.' + (booking.status ?? 'null')">
+                {{
+                  { null: '', DRAFT: 'DRAFT', PENDING: 'PENDING', CONFIRMED: 'CONFIRMED', COMPLETED: 'COMPLETED', CANCELLED: 'CANCELLED' }[
+                    booking.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ booking.locationText }}</td>
+              <td class="app-secondary-field">{{ booking.address }}</td>
+              <td>{{ booking.amount }}</td>
+              <td class="app-secondary-field">{{ booking.depositPaid }}</td>
+              <td class="app-secondary-field">{{ booking.balanceDue }}</td>
+              <td>{{ booking.paymentStatus }}</td>
+              <td class="app-secondary-field">{{ booking.receiptNo }}</td>
+              <td class="app-secondary-field">{{ booking.sourceChannel }}</td>
+              <td class="app-secondary-field">{{ booking.specialInstructions }}</td>
+              <td class="app-secondary-field">{{ booking.internalNotes }}</td>
+              <td class="app-secondary-field">{{ booking.confirmationText }}</td>
+              <td class="app-secondary-field">{{ booking.extraData }}</td>
+              <td class="app-secondary-field">{{ booking.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ booking.createdBy }}</td>
+              <td class="app-secondary-field">{{ booking.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ booking.lastModifiedBy }}</td>
+              <td class="app-secondary-field">{{ booking.archived }}</td>
+              <td class="app-secondary-field">
+                @if (booking.programDefinition) {
+                  <div>
+                    <a [routerLink]="['/program-definition', booking.programDefinition.id, 'view']">{{
+                      booking.programDefinition.nameEnglish
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="app-secondary-field">
+                @if (booking.location) {
+                  <div>
+                    <a [routerLink]="['/location', booking.location.id, 'view']">{{ booking.location.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (booking.assignedGranthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', booking.assignedGranthi.id, 'view']">{{ booking.assignedGranthi.fullName }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/booking', booking.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/booking', booking.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(booking)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (bookings().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

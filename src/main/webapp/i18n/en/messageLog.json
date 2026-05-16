@@ -1,0 +1,35 @@
+{
+  "gnsgappApp": {
+    "messageLog": {
+      "home": {
+        "title": "Message Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Message Log",
+        "createOrEditLabel": "Create or edit a Message Log",
+        "notFound": "No Message Logs found"
+      },
+      "created": "A new Message Log is created with identifier {{ param }}",
+      "updated": "A Message Log is updated with identifier {{ param }}",
+      "deleted": "A Message Log is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Message Log {{ id }}?"
+      },
+      "detail": {
+        "title": "Message Log"
+      },
+      "id": "ID",
+      "referenceType": "Reference Type",
+      "referenceNo": "Reference No",
+      "channel": "Channel",
+      "recipientName": "Recipient Name",
+      "recipientAddress": "Recipient Address",
+      "subject": "Subject",
+      "message": "Message",
+      "status": "Status",
+      "sentAt": "Sent At",
+      "errorMessage": "Error Message",
+      "createdDate": "Created Date",
+      "createdBy": "Created By"
+    }
+  }
+}

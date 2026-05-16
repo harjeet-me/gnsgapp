@@ -1,0 +1,240 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="GranthiSinghHeading">
+      <span jhiTranslate="gnsgappApp.granthiSingh.home.title">Granthi Singhs</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.granthiSingh.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-granthi-singh"
+        [routerLink]="['/granthi-singh/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.granthiSingh.home.createLabel">Create a new Granthi Singh</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (granthiSinghs().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.granthiSingh.home.notFound">No Granthi Singhs found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="granthiType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.granthiType">Type</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="employeeNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.employeeNo">Emp No</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fullName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.fullName">Full Name</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="displayName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.displayName">Display Name</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.phone">Phone</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.email">Email</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="skills" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.skills">Skills</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="defaultHourlyRate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.defaultHourlyRate">Hourly Rate</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="defaultProgramRate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.defaultProgramRate">Program Rate</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paymentMethod" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.paymentMethod">Payment Method</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="emergencyContactName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.emergencyContactName">Emergency Contact</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.address">Address</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.notes">Notes</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.status">Status</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.lastModifiedDate">Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.granthiSingh.lastModifiedBy">Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (granthiSingh of granthiSinghs(); track trackId(granthiSingh)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/granthi-singh', granthiSingh.id, 'view']">{{ granthiSingh.id }}</a>
+              </td>
+              <td [jhiTranslate]="'gnsgappApp.GranthiSinghType.' + (granthiSingh.granthiType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    GRANTHI: 'GRANTHI',
+                    PATHI: 'PATHI',
+                    RAGI: 'RAGI',
+                    FAMILY_CONTACT: 'FAMILY_CONTACT',
+                    OFFICE_STAFF: 'OFFICE_STAFF',
+                    VOLUNTEER: 'VOLUNTEER',
+                    OTHER: 'OTHER',
+                  }[granthiSingh.granthiType ?? 'null']
+                }}
+              </td>
+              <td class="app-secondary-field">{{ granthiSingh.employeeNo }}</td>
+              <td>{{ granthiSingh.fullName }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.displayName }}</td>
+              <td>{{ granthiSingh.phone }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.email }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.skills }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.defaultHourlyRate }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.defaultProgramRate }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.paymentMethod }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.emergencyContactName }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.address }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.notes }}</td>
+              <td [jhiTranslate]="'gnsgappApp.RecordStatus.' + (granthiSingh.status ?? 'null')">
+                {{ { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE', ARCHIVED: 'ARCHIVED' }[granthiSingh.status ?? 'null'] }}
+              </td>
+              <td class="app-secondary-field">{{ granthiSingh.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.createdBy }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ granthiSingh.lastModifiedBy }}</td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/granthi-singh', granthiSingh.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/granthi-singh', granthiSingh.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(granthiSingh)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (granthiSinghs().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

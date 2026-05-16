@@ -1,0 +1,333 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-recurring-program-heading"
+        data-cy="RecurringProgramCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.recurringProgram.home.createOrEditLabel"
+      >
+        Create or edit a Recurring Program
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let nameRef = editForm.get('name')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_name" jhiTranslate="gnsgappApp.recurringProgram.name">Name</label>
+              <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+              @if (nameRef.invalid && (nameRef.dirty || nameRef.touched)) {
+                <div>
+                  @if (editForm.get('name')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('name')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let categoryRef = editForm.get('category')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_category" jhiTranslate="gnsgappApp.recurringProgram.category">Category</label>
+              <select class="form-control" name="category" formControlName="category" id="field_category" data-cy="category">
+                <option [ngValue]="null">{{ 'gnsgappApp.BookingCategory.null' | translate }}</option>
+                @for (bookingCategory of bookingCategoryValues; track $index) {
+                  <option [value]="bookingCategory">{{ 'gnsgappApp.BookingCategory.' + bookingCategory | translate }}</option>
+                }
+              </select>
+              @if (categoryRef.invalid && (categoryRef.dirty || categoryRef.touched)) {
+                <div>
+                  @if (editForm.get('category')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let frequencyRef = editForm.get('frequency')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_frequency" jhiTranslate="gnsgappApp.recurringProgram.frequency">Frequency</label>
+              <select class="form-control" name="frequency" formControlName="frequency" id="field_frequency" data-cy="frequency">
+                <option [ngValue]="null">{{ 'gnsgappApp.RecurrenceFrequency.null' | translate }}</option>
+                @for (recurrenceFrequency of recurrenceFrequencyValues; track $index) {
+                  <option [value]="recurrenceFrequency">{{ 'gnsgappApp.RecurrenceFrequency.' + recurrenceFrequency | translate }}</option>
+                }
+              </select>
+              @if (frequencyRef.invalid && (frequencyRef.dirty || frequencyRef.touched)) {
+                <div>
+                  @if (editForm.get('frequency')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let startDateRef = editForm.get('startDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_startDate" jhiTranslate="gnsgappApp.recurringProgram.startDate">Start Date</label>
+              <div class="input-group">
+                <input
+                  id="field_startDate"
+                  data-cy="startDate"
+                  type="text"
+                  class="form-control"
+                  name="startDate"
+                  ngbDatepicker
+                  #startDateDp="ngbDatepicker"
+                  formControlName="startDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="startDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+              @if (startDateRef.invalid && (startDateRef.dirty || startDateRef.touched)) {
+                <div>
+                  @if (editForm.get('startDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_endDate" jhiTranslate="gnsgappApp.recurringProgram.endDate">End Date</label>
+              <div class="input-group">
+                <input
+                  id="field_endDate"
+                  data-cy="endDate"
+                  type="text"
+                  class="form-control"
+                  name="endDate"
+                  ngbDatepicker
+                  #endDateDp="ngbDatepicker"
+                  formControlName="endDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="endDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+            </div>
+
+            @let startTimeRef = editForm.get('startTime')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_startTime" jhiTranslate="gnsgappApp.recurringProgram.startTime">Start Time</label>
+              <input
+                type="text"
+                class="form-control"
+                name="startTime"
+                id="field_startTime"
+                data-cy="startTime"
+                formControlName="startTime"
+              />
+              @if (startTimeRef.invalid && (startTimeRef.dirty || startTimeRef.touched)) {
+                <div>
+                  @if (editForm.get('startTime')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                      >This field cannot be longer than 20 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let endTimeRef = editForm.get('endTime')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_endTime" jhiTranslate="gnsgappApp.recurringProgram.endTime">End Time</label>
+              <input type="text" class="form-control" name="endTime" id="field_endTime" data-cy="endTime" formControlName="endTime" />
+              @if (endTimeRef.invalid && (endTimeRef.dirty || endTimeRef.touched)) {
+                <div>
+                  @if (editForm.get('endTime')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                      >This field cannot be longer than 20 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let locationTextRef = editForm.get('locationText')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_locationText" jhiTranslate="gnsgappApp.recurringProgram.locationText"
+                >Location Text</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="locationText"
+                id="field_locationText"
+                data-cy="locationText"
+                formControlName="locationText"
+              />
+              @if (locationTextRef.invalid && (locationTextRef.dirty || locationTextRef.touched)) {
+                <div>
+                  @if (editForm.get('locationText')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+                      >This field cannot be longer than 255 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_autoCreateBooking" jhiTranslate="gnsgappApp.recurringProgram.autoCreateBooking"
+                >Auto Create Booking</label
+              >
+              <input
+                type="checkbox"
+                class="form-check"
+                name="autoCreateBooking"
+                id="field_autoCreateBooking"
+                data-cy="autoCreateBooking"
+                formControlName="autoCreateBooking"
+              />
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_nextRunDate" jhiTranslate="gnsgappApp.recurringProgram.nextRunDate">Next Run Date</label>
+              <div class="input-group">
+                <input
+                  id="field_nextRunDate"
+                  data-cy="nextRunDate"
+                  type="text"
+                  class="form-control"
+                  name="nextRunDate"
+                  ngbDatepicker
+                  #nextRunDateDp="ngbDatepicker"
+                  formControlName="nextRunDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="nextRunDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_active" jhiTranslate="gnsgappApp.recurringProgram.active">Active</label>
+              <input type="checkbox" class="form-check" name="active" id="field_active" data-cy="active" formControlName="active" />
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.recurringProgram.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_extraData" jhiTranslate="gnsgappApp.recurringProgram.extraData">Extra Data</label>
+              <textarea
+                class="form-control"
+                name="extraData"
+                id="field_extraData"
+                data-cy="extraData"
+                formControlName="extraData"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.recurringProgram.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.recurringProgram.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Related Records</h3>
+          <div class="app-form-grid">
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_programDefinition" jhiTranslate="gnsgappApp.recurringProgram.programDefinition"
+                >Program Definition</label
+              >
+              <select
+                class="form-control"
+                id="field_programDefinition"
+                data-cy="programDefinition"
+                name="programDefinition"
+                formControlName="programDefinition"
+                [compareWith]="compareProgramDefinition"
+              >
+                <option [ngValue]="null"></option>
+                @for (programDefinitionOption of programDefinitionsSharedCollection(); track $index) {
+                  <option [ngValue]="programDefinitionOption">{{ programDefinitionOption.nameEnglish }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_location" jhiTranslate="gnsgappApp.recurringProgram.location">Location</label>
+              <select
+                class="form-control"
+                id="field_location"
+                data-cy="location"
+                name="location"
+                formControlName="location"
+                [compareWith]="compareLocation"
+              >
+                <option [ngValue]="null"></option>
+                @for (locationOption of locationsSharedCollection(); track $index) {
+                  <option [ngValue]="locationOption">{{ locationOption.name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,178 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (reportSnapshot(); as reportSnapshotRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="reportSnapshotDetailsHeading">
+            <span jhiTranslate="gnsgappApp.reportSnapshot.detail.title">Report Snapshot</span>
+          </h2>
+          <div class="app-detail-subtitle">
+            {{
+              {
+                null: '',
+                DAILY_PROGRAMS: 'DAILY_PROGRAMS',
+                DAILY_PROGRAM_LIST: 'DAILY_PROGRAM_LIST',
+                DAILY_DUTY_LIST: 'DAILY_DUTY_LIST',
+                WEEKLY_PROGRAMS: 'WEEKLY_PROGRAMS',
+                WEEKLY_ROSTER: 'WEEKLY_ROSTER',
+                MONTHLY_BOOKINGS: 'MONTHLY_BOOKINGS',
+                MONTHLY_PROGRAM_LIST: 'MONTHLY_PROGRAM_LIST',
+                PAYMENT_SUMMARY: 'PAYMENT_SUMMARY',
+                GRANTHI_PERFORMANCE: 'GRANTHI_PERFORMANCE',
+                LOCATION_USAGE: 'LOCATION_USAGE',
+                DECLINED_DUTIES: 'DECLINED_DUTIES',
+                CUSTOM: 'CUSTOM',
+              }[reportSnapshotRef.reportType ?? 'null']
+            }}
+          </div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.reportType">Report Type</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.ReportType.' + (reportSnapshotRef.reportType ?? 'null')">{{
+                  {
+                    null: '',
+                    DAILY_PROGRAMS: 'DAILY_PROGRAMS',
+                    DAILY_PROGRAM_LIST: 'DAILY_PROGRAM_LIST',
+                    DAILY_DUTY_LIST: 'DAILY_DUTY_LIST',
+                    WEEKLY_PROGRAMS: 'WEEKLY_PROGRAMS',
+                    WEEKLY_ROSTER: 'WEEKLY_ROSTER',
+                    MONTHLY_BOOKINGS: 'MONTHLY_BOOKINGS',
+                    MONTHLY_PROGRAM_LIST: 'MONTHLY_PROGRAM_LIST',
+                    PAYMENT_SUMMARY: 'PAYMENT_SUMMARY',
+                    GRANTHI_PERFORMANCE: 'GRANTHI_PERFORMANCE',
+                    LOCATION_USAGE: 'LOCATION_USAGE',
+                    DECLINED_DUTIES: 'DECLINED_DUTIES',
+                    CUSTOM: 'CUSTOM',
+                  }[reportSnapshotRef.reportType ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.reportName">Report Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.reportName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.periodStartDate">Period Start Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.periodStartDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.periodEndDate">Period End Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.periodEndDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.generatedFor">Generated For</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.generatedFor }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.exportFormat">Export Format</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.ExportFormat.' + (reportSnapshotRef.exportFormat ?? 'null')">{{
+                  { null: '', PDF: 'PDF', EXCEL: 'EXCEL', CSV: 'CSV', PRINT: 'PRINT', JSON: 'JSON' }[
+                    reportSnapshotRef.exportFormat ?? 'null'
+                  ]
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.totalBookings">Total Bookings</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalBookings }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.totalDuties">Total Duties</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalDuties }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.reportSnapshot.totalCompletedDuties">Total Completed Duties</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalCompletedDuties }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.reportSnapshot.totalDeclinedDuties">Total Declined Duties</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalDeclinedDuties }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.reportSnapshot.totalAbsentDuties">Total Absent Duties</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalAbsentDuties }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.reportSnapshot.totalPaymentAmount">Total Payment Amount</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.totalPaymentAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.generatedAt">Generated At</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.generatedAt | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.generatedBy">Generated By</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.generatedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.reportData">Report Data</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.reportData }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.reportSnapshot.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ reportSnapshotRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/report-snapshot', reportSnapshotRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

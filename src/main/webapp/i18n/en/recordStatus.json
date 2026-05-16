@@ -1,0 +1,10 @@
+{
+  "gnsgappApp": {
+    "RecordStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE",
+      "ARCHIVED": "ARCHIVED"
+    }
+  }
+}

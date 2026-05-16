@@ -1,0 +1,36 @@
+{
+  "gnsgappApp": {
+    "paymentLine": {
+      "home": {
+        "title": "Payment Lines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment Line",
+        "createOrEditLabel": "Create or edit a Payment Line",
+        "notFound": "No Payment Lines found"
+      },
+      "created": "A new Payment Line is created with identifier {{ param }}",
+      "updated": "A Payment Line is updated with identifier {{ param }}",
+      "deleted": "A Payment Line is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment Line {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment Line"
+      },
+      "id": "ID",
+      "lineType": "Line Type",
+      "lineDate": "Line Date",
+      "description": "Description",
+      "quantity": "Quantity",
+      "rate": "Rate",
+      "amount": "Amount",
+      "taxAmount": "Tax Amount",
+      "netAmount": "Net Amount",
+      "visibleToGranthi": "Visible To Granthi",
+      "notes": "Notes",
+      "paymentBatch": "Payment Batch",
+      "granthi": "Granthi",
+      "rosterDuty": "Roster Duty"
+    }
+  }
+}

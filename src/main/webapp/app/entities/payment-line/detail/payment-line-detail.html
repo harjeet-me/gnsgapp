@@ -1,0 +1,159 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (paymentLine(); as paymentLineRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="paymentLineDetailsHeading">
+            <span jhiTranslate="gnsgappApp.paymentLine.detail.title">Payment Line</span>
+          </h2>
+          <div class="app-detail-subtitle">
+            {{
+              {
+                null: '',
+                DUTY: 'DUTY',
+                PROGRAM: 'PROGRAM',
+                ANAND_KARAJ: 'ANAND_KARAJ',
+                FUNERAL: 'FUNERAL',
+                BONUS: 'BONUS',
+                DEDUCTION: 'DEDUCTION',
+                ADJUSTMENT: 'ADJUSTMENT',
+                OTHER: 'OTHER',
+              }[paymentLineRef.lineType ?? 'null']
+            }}
+          </div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.lineType">Line Type</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.PaymentLineType.' + (paymentLineRef.lineType ?? 'null')">{{
+                  {
+                    null: '',
+                    DUTY: 'DUTY',
+                    PROGRAM: 'PROGRAM',
+                    ANAND_KARAJ: 'ANAND_KARAJ',
+                    FUNERAL: 'FUNERAL',
+                    BONUS: 'BONUS',
+                    DEDUCTION: 'DEDUCTION',
+                    ADJUSTMENT: 'ADJUSTMENT',
+                    OTHER: 'OTHER',
+                  }[paymentLineRef.lineType ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.lineDate">Line Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.lineDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.description">Description</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.description }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.quantity">Quantity</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.quantity }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.rate">Rate</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.rate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.amount">Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.amount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.taxAmount">Tax Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.taxAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.netAmount">Net Amount</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.netAmount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.visibleToGranthi">Visible To Granthi</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.visibleToGranthi }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ paymentLineRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.paymentBatch">Payment Batch</span></span>
+              <span class="app-detail-value">
+                @if (paymentLineRef.paymentBatch) {
+                  <div>
+                    <a [routerLink]="['/payment-batch', paymentLineRef.paymentBatch.id, 'view']">{{
+                      paymentLineRef.paymentBatch.batchNo
+                    }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.granthi">Granthi</span></span>
+              <span class="app-detail-value">
+                @if (paymentLineRef.granthi) {
+                  <div>
+                    <a [routerLink]="['/granthi-singh', paymentLineRef.granthi.id, 'view']">{{ paymentLineRef.granthi.fullName }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.paymentLine.rosterDuty">Roster Duty</span></span>
+              <span class="app-detail-value">
+                @if (paymentLineRef.rosterDuty) {
+                  <div>
+                    <a [routerLink]="['/roster-duty', paymentLineRef.rosterDuty.id, 'view']">{{ paymentLineRef.rosterDuty.id }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/payment-line', paymentLineRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

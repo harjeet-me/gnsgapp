@@ -1,0 +1,398 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-report-snapshot-heading"
+        data-cy="ReportSnapshotCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.reportSnapshot.home.createOrEditLabel"
+      >
+        Create or edit a Report Snapshot
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let reportTypeRef = editForm.get('reportType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_reportType" jhiTranslate="gnsgappApp.reportSnapshot.reportType">Report Type</label>
+              <select class="form-control" name="reportType" formControlName="reportType" id="field_reportType" data-cy="reportType">
+                <option [ngValue]="null">{{ 'gnsgappApp.ReportType.null' | translate }}</option>
+                @for (reportType of reportTypeValues; track $index) {
+                  <option [value]="reportType">{{ 'gnsgappApp.ReportType.' + reportType | translate }}</option>
+                }
+              </select>
+              @if (reportTypeRef.invalid && (reportTypeRef.dirty || reportTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('reportType')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let reportNameRef = editForm.get('reportName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_reportName" jhiTranslate="gnsgappApp.reportSnapshot.reportName">Report Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="reportName"
+                id="field_reportName"
+                data-cy="reportName"
+                formControlName="reportName"
+              />
+              @if (reportNameRef.invalid && (reportNameRef.dirty || reportNameRef.touched)) {
+                <div>
+                  @if (editForm.get('reportName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('reportName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_periodStartDate" jhiTranslate="gnsgappApp.reportSnapshot.periodStartDate"
+                >Period Start Date</label
+              >
+              <div class="input-group">
+                <input
+                  id="field_periodStartDate"
+                  data-cy="periodStartDate"
+                  type="text"
+                  class="form-control"
+                  name="periodStartDate"
+                  ngbDatepicker
+                  #periodStartDateDp="ngbDatepicker"
+                  formControlName="periodStartDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="periodStartDateDp.toggle()">
+                  <fa-icon icon="calendar-alt" />
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_periodEndDate" jhiTranslate="gnsgappApp.reportSnapshot.periodEndDate"
+                >Period End Date</label
+              >
+              <div class="input-group">
+                <input
+                  id="field_periodEndDate"
+                  data-cy="periodEndDate"
+                  type="text"
+                  class="form-control"
+                  name="periodEndDate"
+                  ngbDatepicker
+                  #periodEndDateDp="ngbDatepicker"
+                  formControlName="periodEndDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="periodEndDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+            </div>
+
+            @let generatedForRef = editForm.get('generatedFor')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_generatedFor" jhiTranslate="gnsgappApp.reportSnapshot.generatedFor">Generated For</label>
+              <input
+                type="text"
+                class="form-control"
+                name="generatedFor"
+                id="field_generatedFor"
+                data-cy="generatedFor"
+                formControlName="generatedFor"
+              />
+              @if (generatedForRef.invalid && (generatedForRef.dirty || generatedForRef.touched)) {
+                <div>
+                  @if (editForm.get('generatedFor')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_exportFormat" jhiTranslate="gnsgappApp.reportSnapshot.exportFormat">Export Format</label>
+              <select
+                class="form-control"
+                name="exportFormat"
+                formControlName="exportFormat"
+                id="field_exportFormat"
+                data-cy="exportFormat"
+              >
+                <option [ngValue]="null">{{ 'gnsgappApp.ExportFormat.null' | translate }}</option>
+                @for (exportFormat of exportFormatValues; track $index) {
+                  <option [value]="exportFormat">{{ 'gnsgappApp.ExportFormat.' + exportFormat | translate }}</option>
+                }
+              </select>
+            </div>
+
+            @let totalBookingsRef = editForm.get('totalBookings')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalBookings" jhiTranslate="gnsgappApp.reportSnapshot.totalBookings"
+                >Total Bookings</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="totalBookings"
+                id="field_totalBookings"
+                data-cy="totalBookings"
+                formControlName="totalBookings"
+              />
+              @if (totalBookingsRef.invalid && (totalBookingsRef.dirty || totalBookingsRef.touched)) {
+                <div>
+                  @if (editForm.get('totalBookings')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalBookings')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalDutiesRef = editForm.get('totalDuties')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalDuties" jhiTranslate="gnsgappApp.reportSnapshot.totalDuties">Total Duties</label>
+              <input
+                type="number"
+                class="form-control"
+                name="totalDuties"
+                id="field_totalDuties"
+                data-cy="totalDuties"
+                formControlName="totalDuties"
+              />
+              @if (totalDutiesRef.invalid && (totalDutiesRef.dirty || totalDutiesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalDuties')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalDuties')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalCompletedDutiesRef = editForm.get('totalCompletedDuties')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalCompletedDuties" jhiTranslate="gnsgappApp.reportSnapshot.totalCompletedDuties"
+                >Total Completed Duties</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="totalCompletedDuties"
+                id="field_totalCompletedDuties"
+                data-cy="totalCompletedDuties"
+                formControlName="totalCompletedDuties"
+              />
+              @if (totalCompletedDutiesRef.invalid && (totalCompletedDutiesRef.dirty || totalCompletedDutiesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalCompletedDuties')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalCompletedDuties')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalDeclinedDutiesRef = editForm.get('totalDeclinedDuties')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalDeclinedDuties" jhiTranslate="gnsgappApp.reportSnapshot.totalDeclinedDuties"
+                >Total Declined Duties</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="totalDeclinedDuties"
+                id="field_totalDeclinedDuties"
+                data-cy="totalDeclinedDuties"
+                formControlName="totalDeclinedDuties"
+              />
+              @if (totalDeclinedDutiesRef.invalid && (totalDeclinedDutiesRef.dirty || totalDeclinedDutiesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalDeclinedDuties')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalDeclinedDuties')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalAbsentDutiesRef = editForm.get('totalAbsentDuties')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalAbsentDuties" jhiTranslate="gnsgappApp.reportSnapshot.totalAbsentDuties"
+                >Total Absent Duties</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="totalAbsentDuties"
+                id="field_totalAbsentDuties"
+                data-cy="totalAbsentDuties"
+                formControlName="totalAbsentDuties"
+              />
+              @if (totalAbsentDutiesRef.invalid && (totalAbsentDutiesRef.dirty || totalAbsentDutiesRef.touched)) {
+                <div>
+                  @if (editForm.get('totalAbsentDuties')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalAbsentDuties')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let totalPaymentAmountRef = editForm.get('totalPaymentAmount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_totalPaymentAmount" jhiTranslate="gnsgappApp.reportSnapshot.totalPaymentAmount"
+                >Total Payment Amount</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                name="totalPaymentAmount"
+                id="field_totalPaymentAmount"
+                data-cy="totalPaymentAmount"
+                formControlName="totalPaymentAmount"
+              />
+              @if (totalPaymentAmountRef.invalid && (totalPaymentAmountRef.dirty || totalPaymentAmountRef.touched)) {
+                <div>
+                  @if (editForm.get('totalPaymentAmount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('totalPaymentAmount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_generatedAt" jhiTranslate="gnsgappApp.reportSnapshot.generatedAt">Generated At</label>
+              <div class="d-flex">
+                <input
+                  id="field_generatedAt"
+                  data-cy="generatedAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="generatedAt"
+                  formControlName="generatedAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let generatedByRef = editForm.get('generatedBy')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_generatedBy" jhiTranslate="gnsgappApp.reportSnapshot.generatedBy">Generated By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="generatedBy"
+                id="field_generatedBy"
+                data-cy="generatedBy"
+                formControlName="generatedBy"
+              />
+              @if (generatedByRef.invalid && (generatedByRef.dirty || generatedByRef.touched)) {
+                <div>
+                  @if (editForm.get('generatedBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_reportData" jhiTranslate="gnsgappApp.reportSnapshot.reportData">Report Data</label>
+              <textarea
+                class="form-control"
+                name="reportData"
+                id="field_reportData"
+                data-cy="reportData"
+                formControlName="reportData"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.reportSnapshot.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

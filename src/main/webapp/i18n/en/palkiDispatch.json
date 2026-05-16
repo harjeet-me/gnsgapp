@@ -1,0 +1,49 @@
+{
+  "gnsgappApp": {
+    "palkiDispatch": {
+      "home": {
+        "title": "Palki Dispatches",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Palki Dispatch",
+        "createOrEditLabel": "Create or edit a Palki Dispatch",
+        "notFound": "No Palki Dispatches found"
+      },
+      "created": "A new Palki Dispatch is created with identifier {{ param }}",
+      "updated": "A Palki Dispatch is updated with identifier {{ param }}",
+      "deleted": "A Palki Dispatch is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Palki Dispatch {{ id }}?"
+      },
+      "detail": {
+        "title": "Palki Dispatch"
+      },
+      "id": "ID",
+      "dispatchNo": "Dispatch No",
+      "dispatchDate": "Dispatch Date",
+      "pickupTime": "Pickup Time",
+      "returnTime": "Return Time",
+      "status": "Status",
+      "requesterName": "Requester Name",
+      "phone": "Phone",
+      "address": "Address",
+      "transportType": "Transport Type",
+      "vehicleNo": "Vehicle No",
+      "driverName": "Driver Name",
+      "driverPhone": "Driver Phone",
+      "dispatchedBy": "Dispatched By",
+      "receivedBy": "Received By",
+      "returnedReceivedBy": "Returned Received By",
+      "rumaleCount": "Rumale Count",
+      "palkiItems": "Palki Items",
+      "dispatchCondition": "Dispatch Condition",
+      "returnCondition": "Return Condition",
+      "securityDeposit": "Security Deposit",
+      "damageCharge": "Damage Charge",
+      "notes": "Notes",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "booking": "Booking"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "annotations": {
+    "changelogDate": "20260516054428"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "reportType",
+      "fieldType": "ReportType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DAILY_PROGRAMS,DAILY_PROGRAM_LIST,DAILY_DUTY_LIST,WEEKLY_PROGRAMS,WEEKLY_ROSTER,MONTHLY_BOOKINGS,MONTHLY_PROGRAM_LIST,PAYMENT_SUMMARY,GRANTHI_PERFORMANCE,LOCATION_USAGE,DECLINED_DUTIES,CUSTOM"
+    },
+    {
+      "fieldName": "reportName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "periodStartDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "periodEndDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "generatedFor",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "exportFormat",
+      "fieldType": "ExportFormat",
+      "fieldValues": "PDF,EXCEL,CSV,PRINT,JSON"
+    },
+    {
+      "fieldName": "totalBookings",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalDuties",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalCompletedDuties",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalDeclinedDuties",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalAbsentDuties",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "totalPaymentAmount",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "generatedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "generatedBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "reportData",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ReportSnapshot",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

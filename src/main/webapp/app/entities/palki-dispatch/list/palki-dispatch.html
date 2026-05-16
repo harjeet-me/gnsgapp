@@ -1,0 +1,325 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="PalkiDispatchHeading">
+      <span jhiTranslate="gnsgappApp.palkiDispatch.home.title">Palki Dispatches</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.palkiDispatch.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-palki-dispatch"
+        [routerLink]="['/palki-dispatch/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.palkiDispatch.home.createLabel">Create a new Palki Dispatch</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (palkiDispatches().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.palkiDispatch.home.notFound">No Palki Dispatches found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dispatchNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.dispatchNo">Dispatch No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dispatchDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.dispatchDate">Dispatch Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pickupTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.pickupTime">Pickup Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="returnTime" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.returnTime">Return Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="requesterName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.requesterName">Requester Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="transportType" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.transportType">Transport Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="vehicleNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.vehicleNo">Vehicle No</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="driverName" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.driverName">Driver Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="driverPhone" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.driverPhone">Driver Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dispatchedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.dispatchedBy">Dispatched By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="receivedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.receivedBy">Received By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="returnedReceivedBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.returnedReceivedBy">Returned Received By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rumaleCount" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.rumaleCount">Rumale Count</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="palkiItems" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.palkiItems">Palki Items</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dispatchCondition" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.dispatchCondition">Dispatch Condition</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="returnCondition" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.returnCondition">Return Condition</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="securityDeposit" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.securityDeposit">Security Deposit</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="damageCharge" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.damageCharge">Damage Charge</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extraData" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.extraData">Extra Data</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="booking.referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.palkiDispatch.booking">Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (palkiDispatch of palkiDispatches(); track trackId(palkiDispatch)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/palki-dispatch', palkiDispatch.id, 'view']">{{ palkiDispatch.id }}</a>
+              </td>
+              <td>{{ palkiDispatch.dispatchNo }}</td>
+              <td>{{ palkiDispatch.dispatchDate | formatMediumDate }}</td>
+              <td>{{ palkiDispatch.pickupTime | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.returnTime | formatMediumDatetime }}</td>
+              <td [jhiTranslate]="'gnsgappApp.PalkiDispatchStatus.' + (palkiDispatch.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    REQUESTED: 'REQUESTED',
+                    APPROVED: 'APPROVED',
+                    DISPATCHED: 'DISPATCHED',
+                    IN_TRANSIT: 'IN_TRANSIT',
+                    DELIVERED: 'DELIVERED',
+                    RETURNED: 'RETURNED',
+                    CANCELLED: 'CANCELLED',
+                  }[palkiDispatch.status ?? 'null']
+                }}
+              </td>
+              <td>{{ palkiDispatch.requesterName }}</td>
+              <td>{{ palkiDispatch.phone }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.address }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.transportType }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.vehicleNo }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.driverName }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.driverPhone }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.dispatchedBy }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.receivedBy }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.returnedReceivedBy }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.rumaleCount }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.palkiItems }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.dispatchCondition }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.returnCondition }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.securityDeposit }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.damageCharge }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.notes }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.extraData }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ palkiDispatch.createdBy }}</td>
+              <td>
+                @if (palkiDispatch.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', palkiDispatch.booking.id, 'view']">{{ palkiDispatch.booking.referenceNo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/palki-dispatch', palkiDispatch.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/palki-dispatch', palkiDispatch.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(palkiDispatch)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (palkiDispatches().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

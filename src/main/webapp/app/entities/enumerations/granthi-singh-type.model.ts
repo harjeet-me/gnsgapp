@@ -1,0 +1,15 @@
+export enum GranthiSinghType {
+  GRANTHI = 'GRANTHI',
+
+  PATHI = 'PATHI',
+
+  RAGI = 'RAGI',
+
+  FAMILY_CONTACT = 'FAMILY_CONTACT',
+
+  OFFICE_STAFF = 'OFFICE_STAFF',
+
+  VOLUNTEER = 'VOLUNTEER',
+
+  OTHER = 'OTHER',
+}

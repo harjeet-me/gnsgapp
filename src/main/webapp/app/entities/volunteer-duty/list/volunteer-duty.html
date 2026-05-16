@@ -1,0 +1,234 @@
+<div class="app-entity-page">
+  <div class="app-page-header">
+    <h2 id="page-heading" class="app-page-title" data-cy="VolunteerDutyHeading">
+      <span jhiTranslate="gnsgappApp.volunteerDuty.home.title">Volunteer Duties</span>
+    </h2>
+
+    <div class="app-page-actions">
+      <button class="btn app-btn-secondary" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.volunteerDuty.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn app-btn-primary jh-create-entity create-volunteer-duty"
+        [routerLink]="['/volunteer-duty/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.volunteerDuty.home.createLabel">Create a new Volunteer Duty</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (volunteerDuties().length === 0) {
+    <div class="alert alert-warning app-empty-state" id="no-result">
+      <span jhiTranslate="gnsgappApp.volunteerDuty.home.notFound">No Volunteer Duties found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities app-entity-table-wrap" id="entities">
+      <table class="table table-striped app-entity-table" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.dutyDate">Duty Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="startTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.startTime">Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="endTime">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.endTime">End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="volunteerName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.volunteerName">Volunteer Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.dutyName">Duty Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dutyArea">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.dutyArea">Duty Area</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="booking.referenceNo">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.booking">Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anandKarajBooking.referenceNo" class="app-secondary-field">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.volunteerDuty.anandKarajBooking">Anand Karaj Booking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (volunteerDuty of volunteerDuties(); track trackId(volunteerDuty)) {
+            <tr data-cy="entityTable">
+              <td class="app-secondary-field">
+                <a [routerLink]="['/volunteer-duty', volunteerDuty.id, 'view']">{{ volunteerDuty.id }}</a>
+              </td>
+              <td>{{ volunteerDuty.dutyDate | formatMediumDate }}</td>
+              <td>{{ volunteerDuty.startTime | formatMediumDatetime }}</td>
+              <td>{{ volunteerDuty.endTime | formatMediumDatetime }}</td>
+              <td>{{ volunteerDuty.volunteerName }}</td>
+              <td>{{ volunteerDuty.phone }}</td>
+              <td class="app-secondary-field">{{ volunteerDuty.email }}</td>
+              <td>{{ volunteerDuty.dutyName }}</td>
+              <td>{{ volunteerDuty.dutyArea }}</td>
+              <td [jhiTranslate]="'gnsgappApp.VolunteerStatus.' + (volunteerDuty.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    ASSIGNED: 'ASSIGNED',
+                    CONFIRMED: 'CONFIRMED',
+                    COMPLETED: 'COMPLETED',
+                    ABSENT: 'ABSENT',
+                    CANCELLED: 'CANCELLED',
+                  }[volunteerDuty.status ?? 'null']
+                }}
+              </td>
+              <td class="app-secondary-field">{{ volunteerDuty.notes }}</td>
+              <td class="app-secondary-field">{{ volunteerDuty.createdDate | formatMediumDatetime }}</td>
+              <td class="app-secondary-field">{{ volunteerDuty.createdBy }}</td>
+              <td>
+                @if (volunteerDuty.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', volunteerDuty.booking.id, 'view']">{{ volunteerDuty.booking.referenceNo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="app-secondary-field">
+                @if (volunteerDuty.anandKarajBooking) {
+                  <div>
+                    <a [routerLink]="['/anand-karaj-booking', volunteerDuty.anandKarajBooking.id, 'view']">{{
+                      volunteerDuty.anandKarajBooking.referenceNo
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group app-entity-actions">
+                  <a [routerLink]="['/volunteer-duty', volunteerDuty.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/volunteer-duty', volunteerDuty.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(volunteerDuty)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (volunteerDuties().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

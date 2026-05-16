@@ -1,0 +1,42 @@
+{
+  "gnsgappApp": {
+    "calendarViewSetting": {
+      "home": {
+        "title": "Calendar View Settings",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Calendar View Setting",
+        "createOrEditLabel": "Create or edit a Calendar View Setting",
+        "notFound": "No Calendar View Settings found"
+      },
+      "created": "A new Calendar View Setting is created with identifier {{ param }}",
+      "updated": "A Calendar View Setting is updated with identifier {{ param }}",
+      "deleted": "A Calendar View Setting is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Calendar View Setting {{ id }}?"
+      },
+      "detail": {
+        "title": "Calendar View Setting"
+      },
+      "id": "ID",
+      "viewName": "View Name",
+      "viewType": "View Type",
+      "isDefault": "Is Default",
+      "showProgramBookings": "Show Program Bookings",
+      "showAnandKarajBookings": "Show Anand Karaj Bookings",
+      "showRosterDuties": "Show Roster Duties",
+      "showVolunteerDuties": "Show Volunteer Duties",
+      "showPalkiDispatch": "Show Palki Dispatch",
+      "showCancelledEvents": "Show Cancelled Events",
+      "defaultStartHour": "Default Start Hour",
+      "defaultEndHour": "Default End Hour",
+      "slotDurationMinutes": "Slot Duration Minutes",
+      "colorProgramBooking": "Color Program Booking",
+      "colorAnandKaraj": "Color Anand Karaj",
+      "colorRosterDuty": "Color Roster Duty",
+      "colorVolunteerDuty": "Color Volunteer Duty",
+      "colorPalkiDispatch": "Color Palki Dispatch",
+      "createdBy": "Created By",
+      "createdDate": "Created Date"
+    }
+  }
+}

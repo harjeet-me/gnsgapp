@@ -1,0 +1,242 @@
+<div>
+  <h2 id="page-heading" data-cy="CalendarViewSettingHeading">
+    <span jhiTranslate="gnsgappApp.calendarViewSetting.home.title">Calendar View Settings</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="gnsgappApp.calendarViewSetting.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-calendar-view-setting"
+        [routerLink]="['/calendar-view-setting/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="gnsgappApp.calendarViewSetting.home.createLabel">Create a new Calendar View Setting</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (calendarViewSettings().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="gnsgappApp.calendarViewSetting.home.notFound">No Calendar View Settings found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="viewName">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.viewName">View Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="viewType">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.viewType">View Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="isDefault">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.isDefault">Is Default</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showProgramBookings">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showProgramBookings">Show Program Bookings</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showAnandKarajBookings">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showAnandKarajBookings">Show Anand Karaj Bookings</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showRosterDuties">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showRosterDuties">Show Roster Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showVolunteerDuties">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showVolunteerDuties">Show Volunteer Duties</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showPalkiDispatch">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showPalkiDispatch">Show Palki Dispatch</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="showCancelledEvents">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.showCancelledEvents">Show Cancelled Events</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="defaultStartHour">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.defaultStartHour">Default Start Hour</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="defaultEndHour">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.defaultEndHour">Default End Hour</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="slotDurationMinutes">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.slotDurationMinutes">Slot Duration Minutes</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorProgramBooking">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.colorProgramBooking">Color Program Booking</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorAnandKaraj">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.colorAnandKaraj">Color Anand Karaj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorRosterDuty">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.colorRosterDuty">Color Roster Duty</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorVolunteerDuty">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.colorVolunteerDuty">Color Volunteer Duty</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="colorPalkiDispatch">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.colorPalkiDispatch">Color Palki Dispatch</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.createdBy">Created By</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="gnsgappApp.calendarViewSetting.createdDate">Created Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (calendarViewSetting of calendarViewSettings(); track trackId(calendarViewSetting)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/calendar-view-setting', calendarViewSetting.id, 'view']">{{ calendarViewSetting.id }}</a>
+              </td>
+              <td>{{ calendarViewSetting.viewName }}</td>
+              <td [jhiTranslate]="'gnsgappApp.CalendarViewType.' + (calendarViewSetting.viewType ?? 'null')">
+                {{
+                  { null: '', DAY: 'DAY', WEEK: 'WEEK', MONTH: 'MONTH', AGENDA: 'AGENDA', LIST: 'LIST' }[
+                    calendarViewSetting.viewType ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ calendarViewSetting.isDefault }}</td>
+              <td>{{ calendarViewSetting.showProgramBookings }}</td>
+              <td>{{ calendarViewSetting.showAnandKarajBookings }}</td>
+              <td>{{ calendarViewSetting.showRosterDuties }}</td>
+              <td>{{ calendarViewSetting.showVolunteerDuties }}</td>
+              <td>{{ calendarViewSetting.showPalkiDispatch }}</td>
+              <td>{{ calendarViewSetting.showCancelledEvents }}</td>
+              <td>{{ calendarViewSetting.defaultStartHour }}</td>
+              <td>{{ calendarViewSetting.defaultEndHour }}</td>
+              <td>{{ calendarViewSetting.slotDurationMinutes }}</td>
+              <td>{{ calendarViewSetting.colorProgramBooking }}</td>
+              <td>{{ calendarViewSetting.colorAnandKaraj }}</td>
+              <td>{{ calendarViewSetting.colorRosterDuty }}</td>
+              <td>{{ calendarViewSetting.colorVolunteerDuty }}</td>
+              <td>{{ calendarViewSetting.colorPalkiDispatch }}</td>
+              <td>{{ calendarViewSetting.createdBy }}</td>
+              <td>{{ calendarViewSetting.createdDate | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/calendar-view-setting', calendarViewSetting.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/calendar-view-setting', calendarViewSetting.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(calendarViewSetting)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

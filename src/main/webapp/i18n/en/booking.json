@@ -1,0 +1,56 @@
+{
+  "gnsgappApp": {
+    "booking": {
+      "home": {
+        "title": "Bookings",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Booking",
+        "createOrEditLabel": "Create or edit a Booking",
+        "notFound": "No Bookings found"
+      },
+      "created": "A new Booking is created with identifier {{ param }}",
+      "updated": "A Booking is updated with identifier {{ param }}",
+      "deleted": "A Booking is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Booking {{ id }}?"
+      },
+      "detail": {
+        "title": "Booking"
+      },
+      "id": "ID",
+      "referenceNo": "Reference No",
+      "externalRefNo": "External Ref No",
+      "category": "Category",
+      "title": "Title",
+      "requesterName": "Requester Name",
+      "contactPerson": "Contact Person",
+      "phone": "Phone",
+      "email": "Email",
+      "bookingDate": "Booking Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "durationMinutes": "Duration Minutes",
+      "status": "Status",
+      "locationText": "Location Text",
+      "address": "Address",
+      "amount": "Amount",
+      "depositPaid": "Deposit Paid",
+      "balanceDue": "Balance Due",
+      "paymentStatus": "Payment Status",
+      "receiptNo": "Receipt No",
+      "sourceChannel": "Source Channel",
+      "specialInstructions": "Special Instructions",
+      "internalNotes": "Internal Notes",
+      "confirmationText": "Confirmation Text",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "lastModifiedDate": "Last Modified Date",
+      "lastModifiedBy": "Last Modified By",
+      "archived": "Archived",
+      "programDefinition": "Program Definition",
+      "location": "Location",
+      "assignedGranthi": "Assigned Granthi"
+    }
+  }
+}

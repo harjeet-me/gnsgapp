@@ -1,0 +1,40 @@
+{
+  "gnsgappApp": {
+    "paymentBatch": {
+      "home": {
+        "title": "Payment Batches",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Payment Batch",
+        "createOrEditLabel": "Create or edit a Payment Batch",
+        "notFound": "No Payment Batches found"
+      },
+      "created": "A new Payment Batch is created with identifier {{ param }}",
+      "updated": "A Payment Batch is updated with identifier {{ param }}",
+      "deleted": "A Payment Batch is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Payment Batch {{ id }}?"
+      },
+      "detail": {
+        "title": "Payment Batch"
+      },
+      "id": "ID",
+      "batchNo": "Batch No",
+      "periodStartDate": "Period Start Date",
+      "periodEndDate": "Period End Date",
+      "totalLines": "Total Lines",
+      "totalDuties": "Total Duties",
+      "totalAmount": "Total Amount",
+      "status": "Status",
+      "approvedBy": "Approved By",
+      "approvedDate": "Approved Date",
+      "paidDate": "Paid Date",
+      "paymentMethod": "Payment Method",
+      "notes": "Notes",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "lastModifiedDate": "Last Modified Date",
+      "lastModifiedBy": "Last Modified By",
+      "archived": "Archived"
+    }
+  }
+}

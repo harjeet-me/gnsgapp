@@ -1,0 +1,31 @@
+id;attendance_date;check_in_time;check_out_time;status;marked_by;gps_location;notes;created_date;created_by;granthi_id
+1;2026-05-16;2026-05-16T01:05:35;2026-05-15T20:56:48;EXCUSED;softly delightfully;agreeable joshingly bah;../fake-data/blob/hipster.txt;2026-05-16T02:38:26;nor;1
+2;2026-05-15;2026-05-15T21:30:22;2026-05-15T09:59:40;NOT_MARKED;boo for mechanically;supposing beyond;../fake-data/blob/hipster.txt;2026-05-15T14:39:52;winged;2
+3;2026-05-16;2026-05-15T14:46:35;2026-05-16T04:16:53;NOT_MARKED;the premium;out haircut;../fake-data/blob/hipster.txt;2026-05-15T09:19:03;yippee cellar;3
+4;2026-05-16;2026-05-15T15:50:05;2026-05-15T10:23:17;NOT_MARKED;whoever;because;../fake-data/blob/hipster.txt;2026-05-15T23:32:32;incidentally amongst throughout;4
+5;2026-05-15;2026-05-16T01:35:57;2026-05-16T01:49:04;NOT_MARKED;consequently best-seller to;consequently;../fake-data/blob/hipster.txt;2026-05-15T14:58:09;reluctantly unto;5
+6;2026-05-15;2026-05-15T06:50:00;2026-05-15T14:27:09;ABSENT;excluding;knickers;../fake-data/blob/hipster.txt;2026-05-15T23:15:04;unbearably;6
+7;2026-05-15;2026-05-15T17:00:51;2026-05-15T21:43:02;EXCUSED;provided quick;focalise pendant ick;../fake-data/blob/hipster.txt;2026-05-15T13:46:00;whether bump;7
+8;2026-05-15;2026-05-15T22:10:05;2026-05-16T01:19:51;NOT_MARKED;garrote;never cantaloupe;../fake-data/blob/hipster.txt;2026-05-15T22:44:56;supposing;8
+9;2026-05-15;2026-05-15T22:16:38;2026-05-16T01:02:35;ABSENT;mash bin;state;../fake-data/blob/hipster.txt;2026-05-15T11:11:05;instead tenderly scamper;9
+10;2026-05-16;2026-05-15T16:15:53;2026-05-15T15:47:02;NOT_MARKED;free rapidly;instantly down;../fake-data/blob/hipster.txt;2026-05-15T11:57:25;malfunction deduction emphasize;10
+11;2026-05-16;2026-05-15T13:23:19;2026-05-15T20:16:25;LATE;whine;beside ready zowie;../fake-data/blob/hipster.txt;2026-05-16T01:12:31;bleakly;11
+12;2026-05-15;2026-05-15T17:47:12;2026-05-15T08:28:59;EXCUSED;into from awkwardly;indeed;../fake-data/blob/hipster.txt;2026-05-15T18:27:51;habit;12
+13;2026-05-15;2026-05-15T07:02:19;2026-05-16T03:28:06;EXCUSED;not whereas;zowie kit deliberately;../fake-data/blob/hipster.txt;2026-05-15T08:34:16;convince;13
+14;2026-05-15;2026-05-15T21:34:36;2026-05-15T07:03:50;COMPLETED;linseed;bah;../fake-data/blob/hipster.txt;2026-05-15T14:47:45;psst designation;14
+15;2026-05-15;2026-05-15T06:25:49;2026-05-16T01:37:50;COMPLETED;ugh;under whoa;../fake-data/blob/hipster.txt;2026-05-15T21:51:49;emulsify;15
+16;2026-05-16;2026-05-15T18:24:15;2026-05-15T06:58:44;PRESENT;private;furthermore qua familiarize;../fake-data/blob/hipster.txt;2026-05-15T16:55:00;scrap upbeat;16
+17;2026-05-15;2026-05-15T07:07:11;2026-05-15T16:49:32;PRESENT;hunger;frankly quinoa willing;../fake-data/blob/hipster.txt;2026-05-15T12:56:32;thin;17
+18;2026-05-15;2026-05-15T12:54:13;2026-05-15T22:25:35;LATE;dearly;dramatize;../fake-data/blob/hipster.txt;2026-05-15T14:01:51;circumnavigate thankfully pro;18
+19;2026-05-15;2026-05-15T10:47:39;2026-05-15T15:45:04;LATE;emerge;greedily though;../fake-data/blob/hipster.txt;2026-05-15T12:42:46;meh apropos;19
+20;2026-05-15;2026-05-15T17:55:19;2026-05-15T20:46:41;EXCUSED;ack;impeccable towards likewise;../fake-data/blob/hipster.txt;2026-05-16T02:26:08;astonishing triangular conceptualize;20
+21;2026-05-15;2026-05-16T04:38:55;2026-05-15T22:18:54;COMPLETED;amount overburden obnoxiously;restaurant punctually ad;../fake-data/blob/hipster.txt;2026-05-15T07:54:04;antelope starboard;21
+22;2026-05-16;2026-05-15T08:06:30;2026-05-15T09:02:14;ABSENT;second-hand incidentally;vice;../fake-data/blob/hipster.txt;2026-05-15T17:08:25;neatly exasperation gee;22
+23;2026-05-15;2026-05-15T19:42:19;2026-05-15T16:01:07;COMPLETED;wing internalize;stained scotch;../fake-data/blob/hipster.txt;2026-05-15T14:01:21;provided;23
+24;2026-05-16;2026-05-15T15:30:53;2026-05-15T15:26:53;COMPLETED;sell retool;famously reorient;../fake-data/blob/hipster.txt;2026-05-15T14:35:48;pfft quinoa defensive;24
+25;2026-05-15;2026-05-15T21:51:54;2026-05-15T05:48:58;COMPLETED;over curiously;poorly whenever technologist;../fake-data/blob/hipster.txt;2026-05-15T16:24:28;ick remorseful;25
+26;2026-05-15;2026-05-15T07:40:08;2026-05-16T04:41:09;LATE;quietly among;whereas enthusiastically;../fake-data/blob/hipster.txt;2026-05-15T19:24:51;once;26
+27;2026-05-15;2026-05-16T01:16:12;2026-05-15T19:43:10;COMPLETED;lest potentially;wise scout;../fake-data/blob/hipster.txt;2026-05-16T04:04:48;wonderfully waver;27
+28;2026-05-15;2026-05-15T07:14:04;2026-05-16T04:18:41;PRESENT;useless during;for probate;../fake-data/blob/hipster.txt;2026-05-15T06:33:00;unaccountably atomize tensely;28
+29;2026-05-16;2026-05-15T20:37:59;2026-05-15T17:39:12;LATE;reasoning;mobilize shakily beneath;../fake-data/blob/hipster.txt;2026-05-15T12:00:11;rebuild tabulate impostor;29
+30;2026-05-15;2026-05-16T01:05:08;2026-05-15T21:30:59;ABSENT;wetly over entomb;greatly;../fake-data/blob/hipster.txt;2026-05-15T09:00:08;following own;30

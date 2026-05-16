@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s \"http://localhost:8080/api/bookings?bookingDate.equals=2026-05-22&locationId.equals=1&sort=startTime,asc&page=0&size=50\")"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    org.gnsg.v1.config.SqlTestContainersSpringContextCustomizerFactory

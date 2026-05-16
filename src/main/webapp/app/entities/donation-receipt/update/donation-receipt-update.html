@@ -1,0 +1,401 @@
+<div class="app-form-page">
+  <div class="app-form-card">
+    <form class="app-form" name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        class="app-form-header"
+        id="jhi-donation-receipt-heading"
+        data-cy="DonationReceiptCreateUpdateHeading"
+        jhiTranslate="gnsgappApp.donationReceipt.home.createOrEditLabel"
+      >
+        Create or edit a Donation Receipt
+      </h2>
+
+      <div class="app-form-body">
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3 app-form-field app-form-hidden-field">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <section class="app-form-section">
+          <h3 class="app-form-section-title">Details</h3>
+          <div class="app-form-grid">
+            @let receiptNoRef = editForm.get('receiptNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_receiptNo" jhiTranslate="gnsgappApp.donationReceipt.receiptNo">Receipt No</label>
+              <input
+                type="text"
+                class="form-control"
+                name="receiptNo"
+                id="field_receiptNo"
+                data-cy="receiptNo"
+                formControlName="receiptNo"
+              />
+              @if (receiptNoRef.invalid && (receiptNoRef.dirty || receiptNoRef.touched)) {
+                <div>
+                  @if (editForm.get('receiptNo')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('receiptNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let donorNameRef = editForm.get('donorName')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donorName" jhiTranslate="gnsgappApp.donationReceipt.donorName">Donor Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="donorName"
+                id="field_donorName"
+                data-cy="donorName"
+                formControlName="donorName"
+              />
+              @if (donorNameRef.invalid && (donorNameRef.dirty || donorNameRef.touched)) {
+                <div>
+                  @if (editForm.get('donorName')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('donorName')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '150' }"
+                      >This field cannot be longer than 150 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let donorPhoneRef = editForm.get('donorPhone')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donorPhone" jhiTranslate="gnsgappApp.donationReceipt.donorPhone">Donor Phone</label>
+              <input
+                type="text"
+                class="form-control"
+                name="donorPhone"
+                id="field_donorPhone"
+                data-cy="donorPhone"
+                formControlName="donorPhone"
+              />
+              @if (donorPhoneRef.invalid && (donorPhoneRef.dirty || donorPhoneRef.touched)) {
+                <div>
+                  @if (editForm.get('donorPhone')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '30' }"
+                      >This field cannot be longer than 30 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let donorEmailRef = editForm.get('donorEmail')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donorEmail" jhiTranslate="gnsgappApp.donationReceipt.donorEmail">Donor Email</label>
+              <input
+                type="text"
+                class="form-control"
+                name="donorEmail"
+                id="field_donorEmail"
+                data-cy="donorEmail"
+                formControlName="donorEmail"
+              />
+              @if (donorEmailRef.invalid && (donorEmailRef.dirty || donorEmailRef.touched)) {
+                <div>
+                  @if (editForm.get('donorEmail')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '120' }"
+                      >This field cannot be longer than 120 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donorAddress" jhiTranslate="gnsgappApp.donationReceipt.donorAddress"
+                >Donor Address</label
+              >
+              <textarea
+                class="form-control"
+                name="donorAddress"
+                id="field_donorAddress"
+                data-cy="donorAddress"
+                formControlName="donorAddress"
+              ></textarea>
+            </div>
+
+            @let donationDateRef = editForm.get('donationDate')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donationDate" jhiTranslate="gnsgappApp.donationReceipt.donationDate"
+                >Donation Date</label
+              >
+              <div class="input-group">
+                <input
+                  id="field_donationDate"
+                  data-cy="donationDate"
+                  type="text"
+                  class="form-control"
+                  name="donationDate"
+                  ngbDatepicker
+                  #donationDateDp="ngbDatepicker"
+                  formControlName="donationDate"
+                />
+                <button type="button" class="btn btn-secondary" (click)="donationDateDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+              </div>
+              @if (donationDateRef.invalid && (donationDateRef.dirty || donationDateRef.touched)) {
+                <div>
+                  @if (editForm.get('donationDate')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            @let amountRef = editForm.get('amount')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_amount" jhiTranslate="gnsgappApp.donationReceipt.amount">Amount</label>
+              <input type="number" class="form-control" name="amount" id="field_amount" data-cy="amount" formControlName="amount" />
+              @if (amountRef.invalid && (amountRef.dirty || amountRef.touched)) {
+                <div>
+                  @if (editForm.get('amount')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                  @if (editForm.get('amount')?.errors?.min) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                      >This field should be at least 0.</small
+                    >
+                  }
+                  <small
+                    class="form-text text-danger"
+                    [hidden]="!editForm.get('amount')?.errors?.number"
+                    jhiTranslate="entity.validation.number"
+                    >This field should be a number.</small
+                  >
+                </div>
+              }
+            </div>
+
+            @let donationCategoryRef = editForm.get('donationCategory')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_donationCategory" jhiTranslate="gnsgappApp.donationReceipt.donationCategory"
+                >Donation Category</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="donationCategory"
+                id="field_donationCategory"
+                data-cy="donationCategory"
+                formControlName="donationCategory"
+              />
+              @if (donationCategoryRef.invalid && (donationCategoryRef.dirty || donationCategoryRef.touched)) {
+                <div>
+                  @if (editForm.get('donationCategory')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let paymentMethodRef = editForm.get('paymentMethod')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_paymentMethod" jhiTranslate="gnsgappApp.donationReceipt.paymentMethod"
+                >Payment Method</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="paymentMethod"
+                id="field_paymentMethod"
+                data-cy="paymentMethod"
+                formControlName="paymentMethod"
+              />
+              @if (paymentMethodRef.invalid && (paymentMethodRef.dirty || paymentMethodRef.touched)) {
+                <div>
+                  @if (editForm.get('paymentMethod')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceTypeRef = editForm.get('referenceType')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceType" jhiTranslate="gnsgappApp.donationReceipt.referenceType"
+                >Reference Type</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="referenceType"
+                id="field_referenceType"
+                data-cy="referenceType"
+                formControlName="referenceType"
+              />
+              @if (referenceTypeRef.invalid && (referenceTypeRef.dirty || referenceTypeRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceType')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let referenceNoRef = editForm.get('referenceNo')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_referenceNo" jhiTranslate="gnsgappApp.donationReceipt.referenceNo">Reference No</label>
+              <input
+                type="text"
+                class="form-control"
+                name="referenceNo"
+                id="field_referenceNo"
+                data-cy="referenceNo"
+                formControlName="referenceNo"
+              />
+              @if (referenceNoRef.invalid && (referenceNoRef.dirty || referenceNoRef.touched)) {
+                <div>
+                  @if (editForm.get('referenceNo')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                      >This field cannot be longer than 80 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            @let statusRef = editForm.get('status')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_status" jhiTranslate="gnsgappApp.donationReceipt.status">Status</label>
+              <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+                <option [ngValue]="null">{{ 'gnsgappApp.DonationReceiptStatus.null' | translate }}</option>
+                @for (donationReceiptStatus of donationReceiptStatusValues; track $index) {
+                  <option [value]="donationReceiptStatus">
+                    {{ 'gnsgappApp.DonationReceiptStatus.' + donationReceiptStatus | translate }}
+                  </option>
+                }
+              </select>
+              @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+                <div>
+                  @if (editForm.get('status')?.errors?.required) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_receiptText" jhiTranslate="gnsgappApp.donationReceipt.receiptText">Receipt Text</label>
+              <textarea
+                class="form-control"
+                name="receiptText"
+                id="field_receiptText"
+                data-cy="receiptText"
+                formControlName="receiptText"
+              ></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_emailedAt" jhiTranslate="gnsgappApp.donationReceipt.emailedAt">Emailed At</label>
+              <div class="d-flex">
+                <input
+                  id="field_emailedAt"
+                  data-cy="emailedAt"
+                  type="datetime-local"
+                  class="form-control"
+                  name="emailedAt"
+                  formControlName="emailedAt"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let issuedByRef = editForm.get('issuedBy')!;
+            <div class="mb-3 app-form-field">
+              <label class="form-label" for="field_issuedBy" jhiTranslate="gnsgappApp.donationReceipt.issuedBy">Issued By</label>
+              <input type="text" class="form-control" name="issuedBy" id="field_issuedBy" data-cy="issuedBy" formControlName="issuedBy" />
+              @if (issuedByRef.invalid && (issuedByRef.dirty || issuedByRef.touched)) {
+                <div>
+                  @if (editForm.get('issuedBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3 app-form-field app-form-field-wide">
+              <label class="form-label" for="field_notes" jhiTranslate="gnsgappApp.donationReceipt.notes">Notes</label>
+              <textarea class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdDate" jhiTranslate="gnsgappApp.donationReceipt.createdDate">Created Date</label>
+              <div class="d-flex">
+                <input
+                  id="field_createdDate"
+                  data-cy="createdDate"
+                  type="datetime-local"
+                  class="form-control"
+                  name="createdDate"
+                  formControlName="createdDate"
+                  placeholder="YYYY-MM-DD HH:mm"
+                />
+              </div>
+            </div>
+
+            @let createdByRef = editForm.get('createdBy')!;
+            <div class="mb-3 app-form-field app-form-hidden-field">
+              <label class="form-label" for="field_createdBy" jhiTranslate="gnsgappApp.donationReceipt.createdBy">Created By</label>
+              <input
+                type="text"
+                class="form-control"
+                name="createdBy"
+                id="field_createdBy"
+                data-cy="createdBy"
+                formControlName="createdBy"
+              />
+              @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+                <div>
+                  @if (editForm.get('createdBy')?.errors?.maxlength) {
+                    <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                      >This field cannot be longer than 100 characters.</small
+                    >
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-form-actions">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

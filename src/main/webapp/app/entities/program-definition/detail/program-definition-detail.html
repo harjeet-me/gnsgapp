@@ -1,0 +1,108 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (programDefinition(); as programDefinitionRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="programDefinitionDetailsHeading">
+            <span jhiTranslate="gnsgappApp.programDefinition.detail.title">Program Definition</span>
+          </h2>
+          <div class="app-detail-subtitle">
+            {{
+              {
+                null: '',
+                AKHAND_PATH: 'AKHAND_PATH',
+                SEHAJ_PATH: 'SEHAJ_PATH',
+                SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                FUNERAL: 'FUNERAL',
+                KIRTAN: 'KIRTAN',
+                KATHA: 'KATHA',
+                SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                OTHER: 'OTHER',
+              }[programDefinitionRef.category ?? 'null']
+            }}
+          </div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.category">Category</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.BookingCategory.' + (programDefinitionRef.category ?? 'null')">{{
+                  {
+                    null: '',
+                    AKHAND_PATH: 'AKHAND_PATH',
+                    SEHAJ_PATH: 'SEHAJ_PATH',
+                    SUKHMANI_SAHIB: 'SUKHMANI_SAHIB',
+                    SEHAJ_PATH_BHOG: 'SEHAJ_PATH_BHOG',
+                    FUNERAL: 'FUNERAL',
+                    KIRTAN: 'KIRTAN',
+                    KATHA: 'KATHA',
+                    SPECIAL_DIWAN: 'SPECIAL_DIWAN',
+                    OTHER: 'OTHER',
+                  }[programDefinitionRef.category ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.nameEnglish">Name English</span></span>
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.nameEnglish }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.namePunjabi">Name Punjabi</span></span>
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.namePunjabi }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.programDefinition.defaultDurationMinutes">Default Duration Minutes</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.defaultDurationMinutes }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.defaultRate">Default Rate</span></span>
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.defaultRate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.active">Active</span></span>
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.active }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.programDefinition.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ programDefinitionRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/program-definition', programDefinitionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

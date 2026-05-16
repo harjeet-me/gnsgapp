@@ -1,0 +1,40 @@
+{
+  "gnsgappApp": {
+    "recurringProgram": {
+      "home": {
+        "title": "Recurring Programs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Recurring Program",
+        "createOrEditLabel": "Create or edit a Recurring Program",
+        "notFound": "No Recurring Programs found"
+      },
+      "created": "A new Recurring Program is created with identifier {{ param }}",
+      "updated": "A Recurring Program is updated with identifier {{ param }}",
+      "deleted": "A Recurring Program is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Recurring Program {{ id }}?"
+      },
+      "detail": {
+        "title": "Recurring Program"
+      },
+      "id": "ID",
+      "name": "Name",
+      "category": "Category",
+      "frequency": "Frequency",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "locationText": "Location Text",
+      "autoCreateBooking": "Auto Create Booking",
+      "nextRunDate": "Next Run Date",
+      "active": "Active",
+      "notes": "Notes",
+      "extraData": "Extra Data",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "programDefinition": "Program Definition",
+      "location": "Location"
+    }
+  }
+}

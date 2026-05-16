@@ -1,0 +1,216 @@
+<div class="app-detail-page">
+  <div class="app-detail-card">
+    @if (palkiDispatch(); as palkiDispatchRef) {
+      <div class="app-detail-header">
+        <div>
+          <h2 class="app-detail-title" data-cy="palkiDispatchDetailsHeading">
+            <span jhiTranslate="gnsgappApp.palkiDispatch.detail.title">Palki Dispatch</span>
+          </h2>
+          <div class="app-detail-subtitle">{{ palkiDispatchRef.dispatchNo }}</div>
+        </div>
+      </div>
+
+      <div class="app-detail-body">
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Details</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.dispatchNo">Dispatch No</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.dispatchNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.dispatchDate">Dispatch Date</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.dispatchDate | formatMediumDate }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.pickupTime">Pickup Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.pickupTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.returnTime">Return Time</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.returnTime | formatMediumDatetime }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.status">Status</span></span>
+              <span class="app-detail-value">
+                <span [jhiTranslate]="'gnsgappApp.PalkiDispatchStatus.' + (palkiDispatchRef.status ?? 'null')">{{
+                  {
+                    null: '',
+                    REQUESTED: 'REQUESTED',
+                    APPROVED: 'APPROVED',
+                    DISPATCHED: 'DISPATCHED',
+                    IN_TRANSIT: 'IN_TRANSIT',
+                    DELIVERED: 'DELIVERED',
+                    RETURNED: 'RETURNED',
+                    CANCELLED: 'CANCELLED',
+                  }[palkiDispatchRef.status ?? 'null']
+                }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.requesterName">Requester Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.requesterName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.phone">Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.phone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.address">Address</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.address }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.transportType">Transport Type</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.transportType }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.vehicleNo">Vehicle No</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.vehicleNo }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.driverName">Driver Name</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.driverName }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.driverPhone">Driver Phone</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.driverPhone }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.dispatchedBy">Dispatched By</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.dispatchedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.receivedBy">Received By</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.receivedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.palkiDispatch.returnedReceivedBy">Returned Received By</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.returnedReceivedBy }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.rumaleCount">Rumale Count</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.rumaleCount }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.palkiItems">Palki Items</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.palkiItems }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"
+                ><span jhiTranslate="gnsgappApp.palkiDispatch.dispatchCondition">Dispatch Condition</span></span
+              >
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.dispatchCondition }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.returnCondition">Return Condition</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.returnCondition }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.securityDeposit">Security Deposit</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.securityDeposit }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.damageCharge">Damage Charge</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.damageCharge }}</span>
+              </span>
+            </div>
+            <div class="app-detail-field app-detail-field-wide">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.notes">Notes</span></span>
+              <span class="app-detail-value">
+                <span>{{ palkiDispatchRef.notes }}</span>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section">
+          <h3 class="app-detail-section-title">Related Records</h3>
+          <div class="app-detail-grid">
+            <div class="app-detail-field">
+              <span class="app-detail-label"><span jhiTranslate="gnsgappApp.palkiDispatch.booking">Booking</span></span>
+              <span class="app-detail-value">
+                @if (palkiDispatchRef.booking) {
+                  <div>
+                    <a [routerLink]="['/booking', palkiDispatchRef.booking.id, 'view']">{{ palkiDispatchRef.booking.referenceNo }}</a>
+                  </div>
+                }
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="app-detail-section app-detail-audit">
+          <h3 class="app-detail-section-title">Audit</h3>
+          <div class="app-detail-audit-line">
+            <span
+              >Created by
+              <strong
+                ><span>{{ palkiDispatchRef.createdBy }}</span></strong
+              >
+              on <span>{{ palkiDispatchRef.createdDate | formatMediumDatetime }}</span></span
+            >
+            <span
+              >Updated by <strong><span>System</span></strong> on <span></span
+            ></span>
+            <span
+              >Archived: <strong><span>No</span></strong></span
+            >
+          </div>
+        </section>
+      </div>
+
+      <div class="app-detail-actions">
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/palki-dispatch', palkiDispatchRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
